@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ourshop-majid.netlify.app/sitemap.xml
