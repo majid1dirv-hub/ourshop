@@ -823,7 +823,9 @@
             <p><b>OurShop takes part in affiliate marketing programs.</b> Some links on this site are affiliate links: if you click through and make a purchase on the retailer's website, OurShop may earn a commission from the retailer. This never changes the price you pay — you pay the retailer's normal price, and the commission comes out of the retailer's side, not your pocket.</p>
             <h3>5. Product information</h3>
             <p>We work to keep product names, images, ratings and prices accurate, but we cannot guarantee that every detail matches the retailer's live listing. Always check the final details on the retailer's page before paying.</p>
-            <h3>6. Changes to these terms</h3>
+            <h3>6. Privacy and visitor counting</h3>
+            <p>OurShop counts visits in aggregate to understand how many people use the store and which pages are popular. This uses a random per-tab session ID kept in your browser's session storage, together with the page path, the referring page and your browser type. We do not collect your name, email address or IP address for this counting, and the session ID is cleared when you close the tab.</p>
+            <h3>7. Changes to these terms</h3>
             <p>These terms may be updated from time to time. The version published on this page is the one that applies.</p>
           </div>
         </section>
@@ -2141,6 +2143,45 @@
       /* Built-in catalogue is already on screen; swap in live Supabase
          products if the backend returns any. */
       loadBackendProducts();
+    </script>
+    <!-- OurShop visitor beacon: anonymous visit counting for the admin
+         Reports section. Random per-tab session id only; no IP, name or
+         email is collected. See Terms of Service section 6. -->
+    <script data-os-beacon="1">
+      (function () {
+        if (window.__osBeacon) return; /* guard against double-inclusion */
+        window.__osBeacon = 1;
+        try {
+          if (typeof SUPABASE_URL === "undefined" || typeof SUPABASE_ANON_KEY === "undefined") return;
+          var sid = null;
+          try { sid = sessionStorage.getItem("os_sid"); } catch (e) {}
+          if (!sid) {
+            sid = Math.random().toString(36).slice(2) + Date.now().toString(36);
+            try { sessionStorage.setItem("os_sid", sid); } catch (e) {}
+          }
+          function send(type) {
+            fetch(SUPABASE_URL + "/rest/v1/site_visits", {
+              method: "POST",
+              keepalive: true,
+              headers: {
+                "apikey": SUPABASE_ANON_KEY,
+                "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+                "Content-Type": "application/json",
+                "Prefer": "return=minimal"
+              },
+              body: JSON.stringify({
+                session_id: sid,
+                event_type: type,
+                path: location.pathname,
+                referrer: document.referrer || null,
+                user_agent: navigator.userAgent.slice(0, 200)
+              })
+            }).catch(function () {});
+          }
+          send("pageview");
+          setInterval(function () { if (!document.hidden) send("heartbeat"); }, 60000);
+        } catch (e) {}
+      })();
     </script>
   </body>
 </html>
