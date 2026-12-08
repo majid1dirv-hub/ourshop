@@ -1,1 +1,1 @@
-/product/* /index.html 200
+# No rewrites: static product/category pages serve directly; unknown URLs return proper 404 (expert SEO, 8 Dec 2026).
