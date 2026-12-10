@@ -551,8 +551,8 @@
       /* ---------- Footer & Terms of Service ---------- */
       .site-foot { margin-top: 30px; border-top: 1px solid var(--line); padding: 20px 4px 2px; text-align: center; }
       .foot-links { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: center; }
-      .foot-links button { border: none; background: none; color: var(--ink); font-weight: 800; font-size: 0.88rem; padding: 8px 4px; }
-      .foot-links button:hover { color: var(--orange-deep); }
+      .foot-links button, .foot-links a { border: none; background: none; color: var(--ink); font-weight: 800; font-size: 0.88rem; padding: 8px 4px; text-decoration: none; }
+      .foot-links button:hover, .foot-links a:hover { color: var(--orange-deep); }
       .site-foot p { color: var(--muted); font-weight: 600; font-size: 0.8rem; line-height: 1.55; margin: 10px 0 0; }
       .legal { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px; box-shadow: var(--shadow-sm); }
       .legal h3 { margin: 20px 0 7px; font-size: 1.02rem; font-weight: 900; }
@@ -660,6 +660,15 @@
         }, 4000);
       });
     </script>
+<link rel="alternate" type="application/rss+xml" title="OurShop RSS Feed" href="https://ourshop.pages.dev/feed.xml">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CDBZGZKLK9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CDBZGZKLK9');
+</script>
 </head>
   <body>
     <div class="app">
@@ -847,12 +856,7 @@
           </div>
         </section>
 
-        <section class="seo-related" style="max-width:900px;margin:24px auto;padding:0 16px">
-      <h2>More Accessories picks</h2><ul><li><a href="/product/thermal-socks/">Unisex Winter Thermal Socks Thick Fleece Lined (3 Pairs)</a> — $4.19</li><li><a href="/product/winter-beanie/">Men Winter Knitted Hat Plush Warmth Peaked Cap with Earmuff</a> — $3.49</li><li><a href="/product/winter-scarf/">Women Winter Scarf</a> — $4.59</li><li><a href="/product/heated-gloves/">Heated Gloves Winter</a> — $12.49</li></ul>
-      <p><a href="/category/accessories/">Shop all Accessories at OurShop</a></p>
-      <h2>Questions about this item</h2><h3>Where does the Buy Now button go?</h3><p>Buy Now opens the retailer&#x27;s product page, where you complete checkout. OurShop may earn a commission at no extra cost to you.</p><h3>Is the price shown here final?</h3><p>The price shown is the retailer&#x27;s listed price when we last checked. The final price, shipping and any discounts are confirmed on the retailer&#x27;s page at checkout.</p></section>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where does the Buy Now button go?", "acceptedAnswer": {"@type": "Answer", "text": "Buy Now opens the retailer's product page, where you complete checkout. OurShop may earn a commission at no extra cost to you."}}, {"@type": "Question", "name": "Is the price shown here final?", "acceptedAnswer": {"@type": "Answer", "text": "The price shown is the retailer's listed price when we last checked. The final price, shipping and any discounts are confirmed on the retailer's page at checkout."}}]}</script>
-      <footer class="site-foot">
+        <footer class="site-foot">
           <nav class="foot-links" aria-label="Shop categories">
           <a href="/category/winter/">Winter Fashion</a>
           <a href="/category/fashion/">Fashion</a>
@@ -866,6 +870,7 @@
             
             <button id="footShare">Share</button>
             <button data-go="legal">Terms of Service</button>
+            <a href="/privacy/">Privacy Policy</a>
           </div>
           <p>© 2026 OurShop — Shop Smart • Live Better.<br />Prices are confirmed by the retailer at checkout.</p>
           <p>Affiliate disclosure: Buy Now links take you to the retailer, and OurShop may earn a commission at no extra cost to you.</p>
