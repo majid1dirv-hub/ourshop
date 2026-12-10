@@ -304,14 +304,14 @@
       .wish-btn svg { width: 18px; height: 18px; }
       .wish-btn.loved { color: var(--red); }
       .wish-btn.loved svg { fill: var(--red); }
-      .card-body { padding: 9px 11px 11px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
+      .card-body { padding: 8px 11px 10px; display: flex; flex-direction: column; gap: 2px; flex: 1; }
       .card-name { font-weight: 800; font-size: 0.86rem; line-height: 1.22; cursor: pointer; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-      .stars { display: flex; align-items: center; gap: 5px; font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+      .stars { display: flex; align-items: center; gap: 5px; font-size: 0.78rem; font-weight: 800; color: var(--muted); line-height: 1.15; white-space: nowrap; }
       .stars .svgs { display: inline-flex; gap: 1px; color: var(--star); }
       .stars .svgs svg { width: 13px; height: 13px; }
-      .price-row { display: flex; align-items: baseline; gap: 7px; margin-top: auto; padding-top: 3px; }
-      .price { color: var(--orange-deep); font-weight: 900; font-size: 1.13rem; }
-      .price-old { color: var(--muted); font-weight: 700; font-size: 0.82rem; text-decoration: line-through; }
+      .price-row { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 6px; row-gap: 0; margin-top: 1px; margin-bottom: 7px; line-height: 1.15; }
+      .price { color: var(--orange-deep); font-weight: 900; font-size: 1.02rem; white-space: nowrap; letter-spacing: -0.02em; }
+      .price-old { color: var(--muted); font-weight: 700; font-size: 0.74rem; text-decoration: line-through; white-space: nowrap; }
       .add-btn {
         margin-top: 9px; border: none; border-radius: 999px; height: 42px;
         background: var(--grad-btn); color: #fff; font-weight: 900; font-size: 0.9rem;
@@ -358,6 +358,30 @@
       .row-arrows button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--orange-deep);font-weight:900;cursor:pointer}
       @media(min-width:760px){.hrow .card{flex-basis:23%}.row-party .hrow .card{flex-basis:30%}.row-foot .hrow .card{flex-basis:20%}.row-acc .hrow .card{flex-basis:17%}}
 
+
+      .row-acc .price{font-size:.86rem}.row-acc .price-old{font-size:.66rem}
+      .row-foot .price{font-size:.95rem}
+      /* ---------- Mid-page promo / category / benefit sections ---------- */
+      .mid-promo{margin-top:24px;border-radius:24px;padding:20px 18px;color:#fff;position:relative;overflow:hidden}
+      .mid-promo h3{margin:0;font-size:1.35rem;font-weight:900;line-height:1.15}
+      .mid-promo p{margin:5px 0 12px;font-weight:700;font-size:.86rem;opacity:.92;line-height:1.4}
+      .mid-promo button{border:none;border-radius:999px;background:#fff;color:#5b1ec4;font-weight:900;font-size:.85rem;padding:9px 18px;cursor:pointer}
+      .mid-party{background:linear-gradient(120deg,#2b1650,#7b2ff7 55%,#e83e9e)}
+      .mid-deals{background:linear-gradient(120deg,#ff7a18,#e83e9e)}
+      .mid-deals button{color:#c2410c}
+      .mid-cats-sec{margin-top:24px}
+      .mid-cats{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+      .mid-cats::-webkit-scrollbar{display:none}
+      .mid-cat{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:74px;padding:12px 6px 10px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow-sm);font-weight:800;font-size:.7rem;color:var(--ink);cursor:pointer}
+      .mid-cat .ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center}
+      .mid-cat .ic svg{width:21px;height:21px}
+      .mid-benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+      .mid-benefits .b{border-radius:18px;padding:14px 10px;text-align:center;color:#fff;font-weight:900;font-size:.8rem;line-height:1.25}
+      .mid-benefits .b small{display:block;font-weight:700;opacity:.88;font-size:.68rem;margin-top:3px}
+      .mid-benefits .b1{background:linear-gradient(130deg,#0ea5e9,#2563eb)}
+      .mid-benefits .b2{background:linear-gradient(130deg,#7b2ff7,#e83e9e)}
+      .mid-benefits .b3{background:linear-gradient(130deg,#ff7a18,#db2777)}
+
       /* ---------- Trust strip ---------- */
       .trust { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
       .trust .t {
@@ -399,7 +423,7 @@
       .thumb.on { border-color: var(--orange); box-shadow: 0 0 0 1.5px var(--orange); }
       .detail-body { padding: 16px 2px 0; }
       .detail-body h2 { margin: 0 0 8px; font-size: 1.3rem; font-weight: 900; line-height: 1.25; }
-      .detail-price { display: flex; align-items: center; gap: 10px; margin: 10px 0 4px; flex-wrap: wrap; }
+      .detail-price { display: flex; align-items: baseline; gap: 8px; margin: 8px 0 4px; flex-wrap: wrap; line-height: 1.15; }
       .detail-price .price { font-size: 1.6rem; }
       .detail-price .price-old { font-size: 1rem; }
       .off-pill { background: #ffe9dc; color: var(--orange-deep); font-weight: 900; font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; }
@@ -439,7 +463,7 @@
       .winter-tag { background: #ffe9dc; color: var(--orange-deep); font-weight: 900; font-size: 0.78rem; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
       @media (prefers-color-scheme: dark) { .winter-tag { background: #3d2412; } }
       .winter-sub { margin: -4px 0 12px; color: var(--muted); font-weight: 700; font-size: 0.88rem; line-height: 1.5; }
-      .sold-line { font-size: 0.76rem; font-weight: 800; color: var(--green); }
+      .sold-line { font-size: 0.76rem; font-weight: 800; color: var(--green); line-height: 1.15; }
 
       /* ---------- Cart & wishlist ---------- */
       .cart-item {
@@ -561,7 +585,7 @@
 
       /* ---------- Card action (Buy Now only, full width) ---------- */
       .buy-card-btn {
-        margin-top: 9px; width: 100%; height: 42px; border: none; border-radius: 999px; padding: 0 10px;
+        margin-top: auto; width: 100%; height: 42px; border: none; border-radius: 999px; padding: 0 10px;
         background: linear-gradient(92deg, #5b1ec4, #7b2ff7); color: #fff;
         font-weight: 900; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; gap: 7px;
       }
@@ -1519,7 +1543,7 @@
         }
         return { sym: "$", rate: 1 };
       })();
-      function money(n) { return CURRENCY.sym + (n * CURRENCY.rate).toFixed(2); }
+      function money(n) { return CURRENCY.sym + (n * CURRENCY.rate).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
       function byId(id) { for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i]; return null; }
       function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
 
@@ -1674,13 +1698,23 @@
         var foot=PRODUCTS.filter(function(p){return p.category==="footwear"||/boot|sneaker|slipper|shoe/i.test(p.name);});
         var acc=PRODUCTS.filter(function(p){return p.category==="accessories"||/glove|beanie|hat|scarf|earmuff|balaclava|neck|socks|earring/i.test(p.name);});
         var deals=PRODUCTS.slice().sort(function(a,b){return b.off-a.off;}).slice(0,10);
+        var partyPromo='<section class="mid-promo mid-party"><h3>Party Season Edit</h3><p>Christmas sweaters, New Year dresses and evening looks — the styles everyone is searching for right now.</p><button data-scrollto=".row-party">Shop Party Looks</button></section>';
+        var catStrip='<section class="mid-cats-sec"><div class="hrow-head"><div><h2>Shop by Category</h2><span class="sub">Jump straight to what you need</span></div><span class="hrow-tag" style="background:linear-gradient(120deg,#ff7a18,#e83e9e)">All Categories</span></div><div class="mid-cats">'+ALL_CATS.map(function(c){return '<button class="mid-cat" data-midcat="'+c.key+'"><span class="ic" style="background:'+c.color+'1f;color:'+c.color+'">'+ICONS[c.icon]+'</span>'+esc(c.label)+'</button>';}).join("")+'</div></section>';
+        var benefits='<section class="mid-benefits"><div class="b b1">Big Sale<small>Up to 76% OFF</small></div><div class="b b2">New Finds<small>Added regularly</small></div><div class="b b3">Clear Prices<small>Confirmed at retailer</small></div></section>';
+        var dealsPromo='<section class="mid-promo mid-deals"><h3>Biggest Price Drops</h3><p>Hand-picked deals with the deepest discounts on OurShop today — before they are gone.</p><button data-scrollto=".row-deals">See the Deals</button></section>';
         wrap.innerHTML=
           rowHtml("row-winter","Trending Winter Fashion","Warm layers shoppers search for most","Top Winter Finds",winter)+
+          partyPromo+
           rowHtml("row-party","Dresses & Party Looks","Christmas, New Year and evening styles","Party Season",party)+
+          catStrip+
           rowHtml("row-foot","Footwear","Boots, sneakers and cosy slippers","Step In Style",foot)+
+          benefits+
           rowHtml("row-acc","Accessories & Warm Extras","Gloves, hats, scarves and more","Finishing Touch",acc)+
+          dealsPromo+
           rowHtml("row-deals","Big Discount Deals","The biggest price drops right now","Up to 76% OFF",deals);
         bindCards(wrap);
+        Array.prototype.forEach.call(wrap.querySelectorAll("[data-scrollto]"),function(b){b.addEventListener("click",function(){var t=document.querySelector(b.getAttribute("data-scrollto"));if(t)t.scrollIntoView({behavior:"smooth",block:"start"});});});
+        Array.prototype.forEach.call(wrap.querySelectorAll("[data-midcat]"),function(b){b.addEventListener("click",function(){setCategory(b.getAttribute("data-midcat"));var t=$("productsTitle");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});});});
       }
       function renderProducts() {
         var list = visibleProducts();
