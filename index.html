@@ -489,6 +489,34 @@
       }
       .empty b { display: block; color: var(--ink); font-size: 1rem; margin-bottom: 5px; }
 
+
+      /* ---------- Home horizontal scroll rows ---------- */
+      .hrow-sec{margin-top:22px}
+      .hrow{display:flex;gap:13px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 2px 12px;scroll-behavior:smooth}
+      .hrow::-webkit-scrollbar{display:none}
+      .hrow .card{flex:0 0 46%;scroll-snap-align:start}
+      .hrow-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+      .hrow-head h2{margin:0;font-size:1.22rem;font-weight:900}
+      .hrow-head .sub{display:block;font-size:.78rem;color:var(--muted);font-weight:700;margin-top:2px}
+      .hrow-tag{font-weight:900;font-size:.75rem;padding:5px 11px;border-radius:999px;white-space:nowrap;color:#fff}
+      .row-winter .hrow-tag{background:linear-gradient(120deg,#0ea5e9,#7b2ff7)}
+      .row-party{background:linear-gradient(135deg,#2b1650,#7b2ff7 60%,#e83e9e);border-radius:24px;padding:16px 14px 6px;color:#fff}
+      .row-party .sub{color:rgba(255,255,255,.85)}
+      .row-party .hrow-tag{background:#ff7a18}
+      .row-party .hrow .card{flex-basis:58%}
+      .row-party .card-media img{aspect-ratio:3/4}
+      .row-foot .hrow-tag{background:linear-gradient(120deg,#db2777,#ff7a18)}
+      .row-foot .hrow .card{flex-basis:40%}
+      .row-acc .hrow-tag{background:linear-gradient(120deg,#7c3aed,#2563eb)}
+      .row-acc .hrow .card{flex-basis:34%}
+      .row-acc .card-body{padding:7px 8px 9px}
+      .row-deals{background:#fff3e8;border:1px solid #ffd9bd;border-radius:24px;padding:16px 14px 6px}
+      @media (prefers-color-scheme:dark){.row-deals{background:#2a1a0e;border-color:#4a2c14}}
+      .row-deals .hrow-tag{background:var(--orange)}
+      .row-arrows{display:flex;gap:6px}
+      .row-arrows button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--orange-deep);font-weight:900;cursor:pointer}
+      @media(min-width:760px){.hrow .card{flex-basis:23%}.row-party .hrow .card{flex-basis:30%}.row-foot .hrow .card{flex-basis:20%}.row-acc .hrow .card{flex-basis:17%}}
+
       /* ---------- Trust strip ---------- */
       .trust { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
       .trust .t {
@@ -886,24 +914,9 @@
             <button class="see-all" id="seeAllBtn">See All →</button>
           </div>
           <p class="affil-note" id="resultsNote" hidden></p>
-          <div class="grid" id="productGrid"></div>
+          <div class="hrow" id="productGrid"></div>
 
-          <div id="winterSection">
-            <div class="sec-head">
-              <h2>Trending Winter Fashion</h2>
-              <span class="winter-tag">Top 10 Winter Finds</span>
-            </div>
-            <p class="winter-sub">The winter gloves, hoodies, slippers, puffer jacket, cardigan, thermal socks, beanie, sneakers, sleepwear and polo shirts shoppers are searching for most — prices checked 6 Dec 2026.</p>
-            <div class="grid" id="winterGrid"></div>
-          </div>
-
-          <div id="discountSection">
-            <div class="sec-head">
-              <h2>Big Discount Deals</h2>
-              <span class="winter-tag">Up to 76% OFF</span>
-            </div>
-            <div class="grid" id="discountGrid"></div>
-          </div>
+          <div id="homeRows"></div>
 
           <div class="trust">
             <div class="t t1">
@@ -1809,6 +1822,26 @@
         });
         wireFallbacks(root);
       }
+
+      function rowHtml(cls,title,sub,tag,list){
+        if(!list.length) return "";
+        return '<section class="hrow-sec '+cls+'"><div class="hrow-head"><div><h2>'+title+'</h2>'+(sub?'<span class="sub">'+sub+'</span>':'')+'</div><span class="hrow-tag">'+tag+'</span></div><div class="hrow">'+list.map(function(p){return cardHtml(p,false);}).join("")+'</div></section>';
+      }
+      function renderHomeRows(){
+        var wrap=$("homeRows"); if(!wrap) return;
+        var winter=PRODUCTS.filter(function(p){return p.category==="winter";});
+        var party=PRODUCTS.filter(function(p){return /dress|skirt|velvet|satin|christmas|new year|earring/i.test(p.name+" "+(p.kw||""));});
+        var foot=PRODUCTS.filter(function(p){return p.category==="footwear"||/boot|sneaker|slipper|shoe/i.test(p.name);});
+        var acc=PRODUCTS.filter(function(p){return p.category==="accessories"||/glove|beanie|hat|scarf|earmuff|balaclava|neck|socks|earring/i.test(p.name);});
+        var deals=PRODUCTS.slice().sort(function(a,b){return b.off-a.off;}).slice(0,10);
+        wrap.innerHTML=
+          rowHtml("row-winter","Trending Winter Fashion","Warm layers shoppers search for most","Top Winter Finds",winter)+
+          rowHtml("row-party","Dresses & Party Looks","Christmas, New Year and evening styles","Party Season",party)+
+          rowHtml("row-foot","Footwear","Boots, sneakers and cosy slippers","Step In Style",foot)+
+          rowHtml("row-acc","Accessories & Warm Extras","Gloves, hats, scarves and more","Finishing Touch",acc)+
+          rowHtml("row-deals","Big Discount Deals","The biggest price drops right now","Up to 76% OFF",deals);
+        bindCards(wrap);
+      }
       function renderProducts() {
         var list = visibleProducts();
         var browsing = !state.query && !state.filtersActive && state.category === "all";
@@ -1826,8 +1859,7 @@
         } else note.hidden = true;
 
         var grid = $("productGrid");
-        var wsec = $("winterSection");
-        var wgrid = $("winterGrid");
+        var wsec = $("homeRows");
 
         if (!list.length) {
           grid.innerHTML = '<div class="empty"><b>No products found</b>Nothing matches here yet — new deals are added to OurShop regularly. Try another category or clear the filters.</div>';
@@ -1835,14 +1867,14 @@
           return;
         }
 
+        grid.className = browsing ? "hrow" : "grid";
         if (browsing) {
           /* Default home: Featured picks on top, then the full winter grid to scroll through */
           var featured = list.filter(function (p) { return p.featured; });
           grid.innerHTML = featured.map(function (p) { return cardHtml(p, false); }).join("");
           bindCards(grid);
           wsec.style.display = "";
-          wgrid.innerHTML = list.map(function (p) { return cardHtml(p, false); }).join("");
-          bindCards(wgrid);
+          renderHomeRows();
         } else {
           /* Search / filter / category: every match in the main grid */
           grid.innerHTML = list.map(function (p) { return cardHtml(p, false); }).join("");
@@ -1862,6 +1894,7 @@
         renderProducts();
         renderCatProducts();
         renderDeals();
+        renderHomeRows();
         renderWishlist();
         syncDetailWish();
       }
