@@ -2414,7 +2414,7 @@
         box.style.cssText = "position:fixed;inset:0;background:rgba(20,12,40,.72);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px";
         box.innerHTML = '<div style="background:#fff;border-radius:20px;padding:26px;max-width:380px;width:100%;font-family:inherit">' +
           '<h2 style="margin:0 0 6px;font-size:1.25rem">Set New Password</h2>' +
-          '<p style="margin:0 0 16px;color:#6b6486;font-size:.9rem">Apna naya admin password likhein. Agli baar sirf isi password se panel khulega, email nahi aayegi.</p>' +
+          '<p style="margin:0 0 16px;color:#6b6486;font-size:.9rem">Apna naya management password likhein. Agli baar sirf isi password se panel khulega, email nahi aayegi.</p>' +
           '<input id="recPass" type="password" placeholder="New password" style="width:100%;padding:13px 14px;border:1.5px solid #ddd6f3;border-radius:12px;font-size:1rem;box-sizing:border-box" />' +
           '<p id="recErr" style="color:#dc2626;font-size:.85rem;min-height:1.1em;margin:8px 0 0"></p>' +
           '<button id="recSave" style="width:100%;margin-top:10px;padding:14px;border:0;border-radius:12px;background:linear-gradient(135deg,#7c3aed,#f97316);color:#fff;font-size:1rem;font-weight:700;cursor:pointer">Save Password</button></div>';
@@ -2430,7 +2430,7 @@
             body: JSON.stringify({ password: pw })
           }).then(function (r) {
             if (!r.ok) throw new Error("failed");
-            box.innerHTML = '<div style="background:#fff;border-radius:20px;padding:26px;max-width:380px;width:100%;text-align:center"><h2 style="margin:0 0 8px">Password set ho gaya ✅</h2><p style="color:#6b6486;margin:0">Ab admin panel mein apne Gmail aur isi password se login karein.</p></div>';
+            box.innerHTML = '<div style="background:#fff;border-radius:20px;padding:26px;max-width:380px;width:100%;text-align:center"><h2 style="margin:0 0 8px">Password set ho gaya ✅</h2><p style="color:#6b6486;margin:0">Ab management panel mein apne Gmail aur isi password se login karein.</p></div>';
             try { history.replaceState(null, "", location.pathname); } catch (e) {}
           }).catch(function () { err.textContent = "Link expire ho gaya hoga. Nayi email mangwayein."; });
         });
