@@ -1,0 +1,1271 @@
+      "use strict";
+
+      /* ---------------- Data (from the OurShop design reference) ---------------- */
+      var PRODUCTS = [
+        {
+          id: "gloves",
+          name: "Winter Warm Gloves Touchscreen Fleece Lining",
+          img: "https://ae-pic-a1.aliexpress-media.com/kf/A6e952460265549b19897bb7c461fb33ck.jpg_960x960q75.jpg_.avif",
+          alt: "Black winter gloves with plush fur cuffs and fleece lining",
+          price: 4.85, old: 9.71, off: 50,
+          rating: 4.9, reviews: "324", reviewsFull: "324",
+          sold: "2,000+ sold",
+          link: "https://s.click.aliexpress.com/e/_c3IZkrQv",
+          kw: "winter gloves touchscreen fleece",
+          category: "winter", featured: true,
+          variants: [
+            { name: "Black", hex: "#17171c", img: "https://ae-pic-a1.aliexpress-media.com/kf/A6e952460265549b19897bb7c461fb33ck.jpg_960x960q75.jpg_.avif" },
+            { name: "Grey", hex: "#8f8f96", img: "https://ae-pic-a1.aliexpress-media.com/kf/A6e952460265549b19897bb7c461fb33ck.jpg_960x960q75.jpg_.avif" }
+          ],
+          freeShip: true, fast: false, sale: true, stock: true
+        },
+        {
+          id: "hoodie",
+          name: "Zipper Hoodies Men's Long Sleeve Hooded Sweatshirt",
+          img: "https://ae-pic-a1.aliexpress-media.com/kf/S63465b8fd9104000a3a0b3f36b321440M.jpg_960x960q75.jpg_.avif",
+          alt: "Men's grey zipper hoodie hooded sweatshirt — front and back",
+          price: 7.99, old: 17.36, off: 54,
+          rating: 4.9, reviews: "1,821", reviewsFull: "1,821",
+          sold: "10,000+ sold", welcome: "1.09",
+          link: "https://s.click.aliexpress.com/e/_c300BipL",
+          kw: "hoodies zipper hooded sweatshirt men",
+          category: "winter", featured: true,
+          variants: [
+            { name: "Grey — Front & Back", hex: "#b9b9be", img: "https://ae-pic-a1.aliexpress-media.com/kf/S63465b8fd9104000a3a0b3f36b321440M.jpg_960x960q75.jpg_.avif" },
+            { name: "Black — Front & Back", hex: "#232329", img: "https://ae-pic-a1.aliexpress-media.com/kf/S63465b8fd9104000a3a0b3f36b321440M.jpg_960x960q75.jpg_.avif" },
+            { name: "White — Front & Back", hex: "#f2f2f0", img: "https://ae-pic-a1.aliexpress-media.com/kf/S63465b8fd9104000a3a0b3f36b321440M.jpg_960x960q75.jpg_.avif" },
+            { name: "Grey — Front", hex: "#a8a8ae", img: "https://ae-pic-a1.aliexpress-media.com/kf/S63465b8fd9104000a3a0b3f36b321440M.jpg_960x960q75.jpg_.avif" },
+            { name: "White — Front", hex: "#e9e9e6", img: "https://ae-pic-a1.aliexpress-media.com/kf/S63465b8fd9104000a3a0b3f36b321440M.jpg_960x960q75.jpg_.avif" },
+            { name: "Black — Front", hex: "#17171c", img: "https://ae-pic-a1.aliexpress-media.com/kf/S63465b8fd9104000a3a0b3f36b321440M.jpg_960x960q75.jpg_.avif" }
+          ],
+          freeShip: true, fast: false, sale: true, stock: true
+        },
+        {
+          id: "slippers",
+          name: "Fashion Women Fluffy Slippers Winter Indoor",
+          img: "https://ae-pic-a1.aliexpress-media.com/kf/S5d776477437c40fc93ab1c7114ac449aY.jpg_960x960q75.jpg_.avif",
+          alt: "Women's beige fluffy winter indoor slippers with faux fur trim",
+          price: 6.39, old: 15.86, off: 60,
+          rating: 4.9, reviews: "3,938", reviewsFull: "3,938",
+          sold: "10,000+ sold", welcome: "1.09",
+          link: "https://s.click.aliexpress.com/e/_c3GK9Twv",
+          kw: "slippers fluffy winter indoor women",
+          category: "footwear", featured: true,
+          variants: [
+            { name: "Beige", hex: "#e8dcc4", img: "https://ae-pic-a1.aliexpress-media.com/kf/S5d776477437c40fc93ab1c7114ac449aY.jpg_960x960q75.jpg_.avif" },
+            { name: "Black", hex: "#26262b", img: "https://ae-pic-a1.aliexpress-media.com/kf/S5d776477437c40fc93ab1c7114ac449aY.jpg_960x960q75.jpg_.avif" },
+            { name: "Gray", hex: "#a9a9b0", img: "https://ae-pic-a1.aliexpress-media.com/kf/S5d776477437c40fc93ab1c7114ac449aY.jpg_960x960q75.jpg_.avif" },
+            { name: "Pink", hex: "#eec3cd", img: "https://ae-pic-a1.aliexpress-media.com/kf/S5d776477437c40fc93ab1c7114ac449aY.jpg_960x960q75.jpg_.avif" },
+            { name: "Khaki", hex: "#c9bd9d", img: "https://ae-pic-a1.aliexpress-media.com/kf/S5d776477437c40fc93ab1c7114ac449aY.jpg_960x960q75.jpg_.avif" },
+            { name: "Coffee", hex: "#7b5a43", img: "https://ae-pic-a1.aliexpress-media.com/kf/S5d776477437c40fc93ab1c7114ac449aY.jpg_960x960q75.jpg_.avif" }
+          ],
+          freeShip: true, fast: false, sale: true, stock: true
+        },
+        {
+          id: "bomber",
+          name: "SLTNX Women's Bomber Jacket Zip Puffed Varsity",
+          img: "https://ae-pic-a1.aliexpress-media.com/kf/S1cf641fea9fb47d38d5ca8620b39e42eT.jpg_960x960q75.jpg_.avif",
+          alt: "Women's white puffed bomber jacket — puffer jacket with front zip",
+          price: 21.39, old: 58.77, off: 64,
+          rating: 4.9, reviews: "148", reviewsFull: "148",
+          sold: "1,000+ sold",
+          link: "https://s.click.aliexpress.com/e/_c3jIpHhP",
+          kw: "puffer jacket bomber jacket women winter coat",
+          category: "winter", featured: true,
+          variants: [
+            { name: "White", hex: "#f5f5f2", img: "https://ae-pic-a1.aliexpress-media.com/kf/S1cf641fea9fb47d38d5ca8620b39e42eT.jpg_960x960q75.jpg_.avif" },
+            { name: "Beige", hex: "#e3d3b8", img: "https://ae-pic-a1.aliexpress-media.com/kf/S1cf641fea9fb47d38d5ca8620b39e42eT.jpg_960x960q75.jpg_.avif" },
+            { name: "Black", hex: "#1b1b1f", img: "https://ae-pic-a1.aliexpress-media.com/kf/S1cf641fea9fb47d38d5ca8620b39e42eT.jpg_960x960q75.jpg_.avif" },
+            { name: "Blue", hex: "#2b4a8f", img: "https://ae-pic-a1.aliexpress-media.com/kf/S1cf641fea9fb47d38d5ca8620b39e42eT.jpg_960x960q75.jpg_.avif" },
+            { name: "Sky Blue", hex: "#8fc3e8", img: "https://ae-pic-a1.aliexpress-media.com/kf/S1cf641fea9fb47d38d5ca8620b39e42eT.jpg_960x960q75.jpg_.avif" },
+            { name: "Brown", hex: "#7a5230", img: "https://ae-pic-a1.aliexpress-media.com/kf/S1cf641fea9fb47d38d5ca8620b39e42eT.jpg_960x960q75.jpg_.avif" },
+            { name: "Grey", hex: "#9a9aa2", img: "https://ae-pic-a1.aliexpress-media.com/kf/S1cf641fea9fb47d38d5ca8620b39e42eT.jpg_960x960q75.jpg_.avif" },
+            { name: "Black 1", hex: "#26262c", img: "https://ae-pic-a1.aliexpress-media.com/kf/S1cf641fea9fb47d38d5ca8620b39e42eT.jpg_960x960q75.jpg_.avif" },
+            { name: "Army Green", hex: "#556b2f", img: "https://ae-pic-a1.aliexpress-media.com/kf/S1cf641fea9fb47d38d5ca8620b39e42eT.jpg_960x960q75.jpg_.avif" },
+            { name: "Khaki", hex: "#c2b280", img: "https://ae-pic-a1.aliexpress-media.com/kf/S1cf641fea9fb47d38d5ca8620b39e42eT.jpg_960x960q75.jpg_.avif" },
+            { name: "Light Pink", hex: "#f2c4ce", img: "https://ae-pic-a1.aliexpress-media.com/kf/S1cf641fea9fb47d38d5ca8620b39e42eT.jpg_960x960q75.jpg_.avif" },
+            { name: "Taupe", hex: "#b8a89a", img: "https://ae-pic-a1.aliexpress-media.com/kf/S1cf641fea9fb47d38d5ca8620b39e42eT.jpg_960x960q75.jpg_.avif" },
+            { name: "Pink", hex: "#ef7fa8", img: "https://ae-pic-a1.aliexpress-media.com/kf/S1cf641fea9fb47d38d5ca8620b39e42eT.jpg_960x960q75.jpg_.avif" },
+            { name: "Red", hex: "#c1272d", img: "https://ae-pic-a1.aliexpress-media.com/kf/S1cf641fea9fb47d38d5ca8620b39e42eT.jpg_960x960q75.jpg_.avif" },
+            { name: "Yellow", hex: "#f2c230", img: "https://ae-pic-a1.aliexpress-media.com/kf/S1cf641fea9fb47d38d5ca8620b39e42eT.jpg_960x960q75.jpg_.avif" },
+            { name: "Dark Blue 2", hex: "#1f3355", img: "https://ae-pic-a1.aliexpress-media.com/kf/S1cf641fea9fb47d38d5ca8620b39e42eT.jpg_960x960q75.jpg_.avif" },
+            { name: "Dark Blue 1", hex: "#24365e", img: "https://ae-pic-a1.aliexpress-media.com/kf/S1cf641fea9fb47d38d5ca8620b39e42eT.jpg_960x960q75.jpg_.avif" },
+            { name: "Wine", hex: "#722f37", img: "https://ae-pic-a1.aliexpress-media.com/kf/S1cf641fea9fb47d38d5ca8620b39e42eT.jpg_960x960q75.jpg_.avif" },
+            { name: "Coffee", hex: "#6f4e37", img: "https://ae-pic-a1.aliexpress-media.com/kf/S1cf641fea9fb47d38d5ca8620b39e42eT.jpg_960x960q75.jpg_.avif" }
+          ],
+          freeShip: true, fast: false, sale: true, stock: true
+        },
+        {
+          id: "cardigan",
+          name: "Solid Color Knitted Women Cardigan Korean Single Breasted Jumper",
+          img: "https://ae-pic-a1.aliexpress-media.com/kf/S82601037767f4c16bf4026e986bb4755B.jpg_960x960q75.jpg_.avif",
+          alt: "Women's white knitted cardigan jumper with buttons",
+          price: 6.33, old: 17.35, off: 64,
+          rating: 4.9, reviews: "460", reviewsFull: "460",
+          sold: "5,000+ sold",
+          note: "Also shown at $8.33 (51% off $17.35) on the retailer's product page.",
+          link: "https://s.click.aliexpress.com/e/_c3s7mkN3",
+          kw: "cardigan knitted jumper women sweater",
+          category: "fashion",
+          variants: [
+            { name: "White", hex: "#f4f4f2", img: "https://ae-pic-a1.aliexpress-media.com/kf/S82601037767f4c16bf4026e986bb4755B.jpg_960x960q75.jpg_.avif" },
+            { name: "Grey", hex: "#b5b5bb", img: "https://ae-pic-a1.aliexpress-media.com/kf/S82601037767f4c16bf4026e986bb4755B.jpg_960x960q75.jpg_.avif" },
+            { name: "Oatmeal", hex: "#ddd3bd", img: "https://ae-pic-a1.aliexpress-media.com/kf/S82601037767f4c16bf4026e986bb4755B.jpg_960x960q75.jpg_.avif" },
+            { name: "Black", hex: "#1e1e23", img: "https://ae-pic-a1.aliexpress-media.com/kf/S82601037767f4c16bf4026e986bb4755B.jpg_960x960q75.jpg_.avif" },
+            { name: "Beige", hex: "#e6dbc6", img: "https://ae-pic-a1.aliexpress-media.com/kf/S82601037767f4c16bf4026e986bb4755B.jpg_960x960q75.jpg_.avif" },
+            { name: "Light Green", hex: "#bcd6ae", img: "https://ae-pic-a1.aliexpress-media.com/kf/S82601037767f4c16bf4026e986bb4755B.jpg_960x960q75.jpg_.avif" },
+            { name: "Blue", hex: "#7d9cc4", img: "https://ae-pic-a1.aliexpress-media.com/kf/S82601037767f4c16bf4026e986bb4755B.jpg_960x960q75.jpg_.avif" },
+            { name: "Khaki", hex: "#c2b280", img: "https://ae-pic-a1.aliexpress-media.com/kf/S82601037767f4c16bf4026e986bb4755B.jpg_960x960q75.jpg_.avif" },
+            { name: "Dark Green", hex: "#2e4a38", img: "https://ae-pic-a1.aliexpress-media.com/kf/S82601037767f4c16bf4026e986bb4755B.jpg_960x960q75.jpg_.avif" }
+          ],
+          freeShip: true, fast: false, sale: true, stock: true
+        },
+        {
+          id: "socks",
+          name: "4 Pairs Merino Wool Thermal Socks",
+          img: "https://ae01.alicdn.com/kf/S77cb5b5f1b6b4ba2bddaba333cd5d1c6r.jpg",
+          alt: "4 pairs merino wool thermal winter socks in dark gray, black, khaki and light gray",
+          price: 10.61, old: 10.61, off: 0,
+          rating: 4.8, reviews: "537", reviewsFull: "537",
+          sold: "3,000+ sold",
+          link: "https://s.click.aliexpress.com/e/_c4VQ9Dtf",
+          kw: "merino wool thermal socks winter warm",
+          category: "accessories",
+          variants: [
+            { name: "Dark Gray", hex: "#4a4a4f", img: "https://ae01.alicdn.com/kf/S77cb5b5f1b6b4ba2bddaba333cd5d1c6r.jpg" },
+            { name: "Multi", hex: "#8a7a5c", img: "https://ae01.alicdn.com/kf/Sd1ce6a75fa0340c4b3d4bf55c57b6d1bv.jpg" },
+            { name: "Black", hex: "#1d1d21", img: "https://ae01.alicdn.com/kf/S06af0fd2c3f54620862f649d288fe95dZ.jpg" },
+            { name: "2 Dark Gray + 2 Black", hex: "#3a3a3f", img: "https://ae01.alicdn.com/kf/Sd3f0c746d2c147279d419ee65841ed71T.jpg" },
+            { name: "2 Khaki + 2 Black", hex: "#6b5d43", img: "https://ae01.alicdn.com/kf/S28a3a53c3be44229802998d0888dd19eI.jpg" },
+            { name: "2 Light Gray + 2 Black", hex: "#9a9aa1", img: "https://ae01.alicdn.com/kf/S26d6ec780d044bc9a6b28d08747cbed4i.jpg" },
+            { name: "Khaki", hex: "#a08c5a", img: "https://ae01.alicdn.com/kf/S5090d72fa7244404a6a4011af51b9913Q.jpg" },
+            { name: "2 Dark Gray + 2 Light Gray", hex: "#6e6e73", img: "https://ae01.alicdn.com/kf/S570f3807ad10422594e9fef817a92023b.jpg" },
+            { name: "Light Gray", hex: "#ced0d3", img: "https://ae01.alicdn.com/kf/S4e34d35af2d948d08d5f170cf17e43fbi.jpg" }
+          ],
+          gallery: [
+            { src: "https://ae01.alicdn.com/kf/S77cb5b5f1b6b4ba2bddaba333cd5d1c6r.jpg", label: "Dark Gray" },
+            { src: "https://ae01.alicdn.com/kf/Sd1ce6a75fa0340c4b3d4bf55c57b6d1bv.jpg", label: "Multi" },
+            { src: "https://ae01.alicdn.com/kf/S06af0fd2c3f54620862f649d288fe95dZ.jpg", label: "Black" },
+            { src: "https://ae01.alicdn.com/kf/Sd3f0c746d2c147279d419ee65841ed71T.jpg", label: "2 Dark Gray + 2 Black" },
+            { src: "https://ae01.alicdn.com/kf/S28a3a53c3be44229802998d0888dd19eI.jpg", label: "2 Khaki + 2 Black" },
+            { src: "https://ae01.alicdn.com/kf/S26d6ec780d044bc9a6b28d08747cbed4i.jpg", label: "2 Light Gray + 2 Black" },
+            { src: "https://ae01.alicdn.com/kf/S5090d72fa7244404a6a4011af51b9913Q.jpg", label: "Khaki" },
+            { src: "https://ae01.alicdn.com/kf/S570f3807ad10422594e9fef817a92023b.jpg", label: "2 Dark Gray + 2 Light Gray" },
+            { src: "https://ae01.alicdn.com/kf/S4e34d35af2d948d08d5f170cf17e43fbi.jpg", label: "Light Gray" }
+          ],
+          freeShip: true, fast: false, sale: true, stock: true
+        },
+        {
+          id: "beanie",
+          name: "Men Winter Knitted Hat Plush Warmth Peaked Cap with Earmuff",
+          img: "https://ae-pic-a1.aliexpress-media.com/kf/Sb722d82ac1a74b019702952e475b7d52O.jpg_960x960q75.jpg_.avif",
+          alt: "Men's grey knitted winter beanie hat with earmuff flaps",
+          price: 3.49, old: 7.27, off: 51,
+          rating: 4.9, reviews: "1,853", reviewsFull: "1,853",
+          sold: "10,000+ sold",
+          link: "https://s.click.aliexpress.com/e/_c3Mo9rpJ",
+          kw: "beanie winter knitted hat earmuff men",
+          category: "winter",
+          variants: [
+            { name: "Gray", hex: "#9a9aa1", img: "https://ae-pic-a1.aliexpress-media.com/kf/Sb722d82ac1a74b019702952e475b7d52O.jpg_960x960q75.jpg_.avif" },
+            { name: "Dark Blue", hex: "#27324e", img: "https://ae-pic-a1.aliexpress-media.com/kf/Sb722d82ac1a74b019702952e475b7d52O.jpg_960x960q75.jpg_.avif" },
+            { name: "Black", hex: "#1d1d21", img: "https://ae-pic-a1.aliexpress-media.com/kf/Sb722d82ac1a74b019702952e475b7d52O.jpg_960x960q75.jpg_.avif" }
+          ],
+          freeShip: true, fast: false, sale: true, stock: true
+        },
+        {
+          id: "sneakers",
+          name: "Men Casual Sport Shoes Breathable Lightweight Sneakers",
+          img: "https://ae-pic-a1.aliexpress-media.com/kf/S55fe5794bb084af2987747b4fd53e78cD.jpg_960x960q75.jpg_.avif",
+          alt: "Men's breathable lightweight casual sport sneakers",
+          price: 7.89, old: 33.10, off: 76,
+          rating: 4.9, reviews: "2,539", reviewsFull: "2,539",
+          sold: "10,000+ sold",
+          link: "https://s.click.aliexpress.com/e/_c4XCEF7b",
+          kw: "sneakers men sport shoes breathable lightweight",
+          category: "footwear",
+          variants: [
+            { name: "Mianhuatang", hex: "#cfc4b4", img: "https://ae-pic-a1.aliexpress-media.com/kf/S55fe5794bb084af2987747b4fd53e78cD.jpg_960x960q75.jpg_.avif" },
+            { name: "White", hex: "#f4f4f2", img: "https://ae-pic-a1.aliexpress-media.com/kf/S55fe5794bb084af2987747b4fd53e78cD.jpg_960x960q75.jpg_.avif" },
+            { name: "White Green", hex: "#dfe9dc", img: "https://ae-pic-a1.aliexpress-media.com/kf/S55fe5794bb084af2987747b4fd53e78cD.jpg_960x960q75.jpg_.avif" },
+            { name: "Pink", hex: "#f0c4cf", img: "https://ae-pic-a1.aliexpress-media.com/kf/S55fe5794bb084af2987747b4fd53e78cD.jpg_960x960q75.jpg_.avif" },
+            { name: "White Purple", hex: "#e6ddf2", img: "https://ae-pic-a1.aliexpress-media.com/kf/S55fe5794bb084af2987747b4fd53e78cD.jpg_960x960q75.jpg_.avif" },
+            { name: "Red", hex: "#c23b3b", img: "https://ae-pic-a1.aliexpress-media.com/kf/S55fe5794bb084af2987747b4fd53e78cD.jpg_960x960q75.jpg_.avif" },
+            { name: "Black White", hex: "#3a3a40", img: "https://ae-pic-a1.aliexpress-media.com/kf/S55fe5794bb084af2987747b4fd53e78cD.jpg_960x960q75.jpg_.avif" },
+            { name: "White Orange Blue", hex: "#e8e4da", img: "https://ae-pic-a1.aliexpress-media.com/kf/S55fe5794bb084af2987747b4fd53e78cD.jpg_960x960q75.jpg_.avif" },
+            { name: "All Black", hex: "#17171b", img: "https://ae-pic-a1.aliexpress-media.com/kf/S55fe5794bb084af2987747b4fd53e78cD.jpg_960x960q75.jpg_.avif" },
+            { name: "Baiyue", hex: "#eef0ea", img: "https://ae-pic-a1.aliexpress-media.com/kf/S55fe5794bb084af2987747b4fd53e78cD.jpg_960x960q75.jpg_.avif" }
+          ],
+          freeShip: true, fast: false, sale: true, stock: true
+        },
+        {
+          id: "pajamas",
+          name: "Women's Autumn Winter Thermal Pajamas Sets Coral Velvet Loungewear",
+          img: "https://ae-pic-a1.aliexpress-media.com/kf/S2d2b33e864b9465c96a094a9c3add5d3v.png_960x960.png_.avif",
+          alt: "Women's coral velvet thermal pajama set — winter sleepwear loungewear, Style 4",
+          price: 11.79, old: 24.56, off: 51,
+          rating: 4.9, reviews: "1,211", reviewsFull: "1,211",
+          sold: "5,000+ sold",
+          link: "https://s.click.aliexpress.com/e/_c4e4TYe9",
+          kw: "sleepwear thermal pajamas loungewear women winter",
+          category: "home",
+          variants: [
+            { name: "Style 4", hex: "#d9b8a6", img: "https://ae-pic-a1.aliexpress-media.com/kf/S2d2b33e864b9465c96a094a9c3add5d3v.png_960x960.png_.avif" },
+            { name: "Style 1", hex: "#e8cfc0", img: "https://ae-pic-a1.aliexpress-media.com/kf/S2d2b33e864b9465c96a094a9c3add5d3v.png_960x960.png_.avif" },
+            { name: "Style 2", hex: "#cfd8e4", img: "https://ae-pic-a1.aliexpress-media.com/kf/S2d2b33e864b9465c96a094a9c3add5d3v.png_960x960.png_.avif" },
+            { name: "Style 3", hex: "#e4cfd8", img: "https://ae-pic-a1.aliexpress-media.com/kf/S2d2b33e864b9465c96a094a9c3add5d3v.png_960x960.png_.avif" },
+            { name: "Style 5", hex: "#cfe0d2", img: "https://ae-pic-a1.aliexpress-media.com/kf/S2d2b33e864b9465c96a094a9c3add5d3v.png_960x960.png_.avif" },
+            { name: "Style 6", hex: "#ddd6c8", img: "https://ae-pic-a1.aliexpress-media.com/kf/S2d2b33e864b9465c96a094a9c3add5d3v.png_960x960.png_.avif" }
+          ],
+          freeShip: true, fast: false, sale: true, stock: true
+        },
+        {
+          id: "polo",
+          name: "Men's Business Casual Short Sleeved POLO Shirt",
+          img: "https://ae-pic-a1.aliexpress-media.com/kf/Sea8499b05b574c3eaf1a14729150683aN.jpg_960x960q75.jpg_.avif",
+          alt: "Men's khaki short sleeved polo shirt — business casual",
+          price: 4.42, old: 16.33, off: 73,
+          rating: 4.9, reviews: "3,399", reviewsFull: "3,399",
+          sold: "10,000+ sold", welcome: "1.16",
+          link: "https://s.click.aliexpress.com/e/_c2QWgNfj",
+          kw: "polo shirt men business casual short sleeve",
+          category: "fashion",
+          variants: [
+            { name: "Khaki", hex: "#c2b280", img: "https://ae-pic-a1.aliexpress-media.com/kf/Sea8499b05b574c3eaf1a14729150683aN.jpg_960x960q75.jpg_.avif" },
+            { name: "Black", hex: "#1d1d21", img: "https://ae-pic-a1.aliexpress-media.com/kf/Sea8499b05b574c3eaf1a14729150683aN.jpg_960x960q75.jpg_.avif" },
+            { name: "Blue", hex: "#33549c", img: "https://ae-pic-a1.aliexpress-media.com/kf/Sea8499b05b574c3eaf1a14729150683aN.jpg_960x960q75.jpg_.avif" },
+            { name: "Gray", hex: "#a7a9ac", img: "https://ae-pic-a1.aliexpress-media.com/kf/Sea8499b05b574c3eaf1a14729150683aN.jpg_960x960q75.jpg_.avif" },
+            { name: "Green", hex: "#3f7a4e", img: "https://ae-pic-a1.aliexpress-media.com/kf/Sea8499b05b574c3eaf1a14729150683aN.jpg_960x960q75.jpg_.avif" },
+            { name: "White", hex: "#f4f4f2", img: "https://ae-pic-a1.aliexpress-media.com/kf/Sea8499b05b574c3eaf1a14729150683aN.jpg_960x960q75.jpg_.avif" }
+          ],
+          freeShip: true, fast: false, sale: true, stock: true
+        }
+      ];
+      var WINTER_IDS = ["gloves", "hoodie", "slippers", "bomber", "cardigan", "socks", "beanie", "sneakers", "pajamas", "polo"];
+      /* The catalogue above is the built-in fallback: the store always renders
+         from it first, and only swaps to live backend data when Supabase
+         returns products (see the Supabase section below). */
+      var BUILTIN_PRODUCTS = PRODUCTS;
+
+      var COLOR_NAMES = {};
+      var FILTER_COLORS = [];
+      function rebuildColorIndex() {
+        COLOR_NAMES = {};
+        PRODUCTS.forEach(function (p) { p.variants.forEach(function (v) { COLOR_NAMES[v.hex] = v.name; }); });
+        FILTER_COLORS = Object.keys(COLOR_NAMES);
+      }
+      rebuildColorIndex();
+
+      /* ---------------- Supabase backend ----------------
+         Products added or edited in the OurShop management panel are fetched from
+         Supabase on load. If the fetch fails or returns nothing, the built-in
+         catalogue above stays on screen — the store never breaks or empties. */
+      var PRODUCT_DESCS = {"cable-knit-sweater": "A women's cable knit sweater with classic textured stitching, a cosy staple for winter wardrobes. Available in apricot, dark green, khaki and red.", "christmas-sweater": "A women's Christmas sweater for festive parties, family photos and holiday gatherings. Six colours are listed, including green, royal blue, orange and black.", "earmuffs": "Women's winter earmuffs that keep ears warm on cold, windy days without flattening your hair like a hat can. Available in coffee, black, cream and pink.", "faux-fur-coat": "A women's long faux fur coat for a warm, statement outer layer in winter. Listed in a rice white colourway.", "fleece-leggings": "Women's fleece-lined leggings made for warmth in cold weather, worn on their own or as a base layer under dresses and skirts. Seven colours are listed, including black, navy, wine and grey.", "fluffy-slippers": "Women's fluffy indoor slippers for keeping feet warm at home through winter. The soft, cosy style comes in six colours including beige, black, grey, pink, khaki and coffee.", "gold-earrings-set": "A women's gold-tone earrings set for finishing everyday and occasion outfits. Six styles are listed; check the retailer's page for the exact pieces included in each style.", "heated-gloves": "Heated winter gloves made for very cold days when regular gloves are not enough. Two styles are listed; check the retailer's page for heating details and battery information before ordering.", "knit-hat": "A women's winter knit hat for cold-weather outfits, from casual walks to winter travel. Nine colours are available, including navy, black, grey, khaki and red.", "knitted-balaclava": "A women's knitted balaclava that covers the head and neck for serious cold and wind protection. Eleven colours are available, including coffee, black, dark grey, red and white.", "knitted-cardigan": "A women's solid-colour knitted cardigan in a Korean single-breasted jumper style, easy to layer over dresses and tops. Nine colours are listed, including white, oatmeal, black, beige and dark green.", "lace-corset-dress": "A women's lace corset dress with a fitted, occasion-ready silhouette for parties and evenings out. Five options are listed, including white, yellow, blue, floral and black.", "leg-warmers": "Women's winter leg warmers worn over leggings, tights or boots for extra warmth and a layered look. Eight styles are listed to choose from.", "neck-warmer": "A winter fleece neck warmer that covers the neck and lower face area against cold wind. Twelve colours are available, from black and navy blue to hot pink and royal blue.", "new-year-eve-dress": "A women's New Year Eve dress made for countdown parties and celebration nights. Seven colours are available, including black, red, gold, silver and champagne.", "pointed-toe-boots": "Women's pointed-toe knee-high boots that dress up winter outfits, from midi skirts to skinny jeans. Available in brown and black.", "polo-shirt": "A men's short-sleeved polo shirt in a business-casual style that works for office days and smart-casual outings. Six colours are available, including khaki, black, blue, grey, green and white.", "puffer-jacket": "A women's zip-up puffed bomber jacket in a varsity style, made as a warm outer layer for cold weather. It has one of the widest colour ranges in the store, with 19 options from white and beige to wine and army green.", "satin-midi-skirt": "A women's satin midi skirt with a smooth, flowing drape that works for both day and evening looks. Five colours are listed, including khaki, white, purple, beige and green.", "sneakers": "Men's casual sport sneakers with a breathable, lightweight build for daily wear and walking. Ten colourways are listed, from classic white and black to brighter pink and cotton-candy options.", "sweater-dress": "A women's winter sweater dress that pairs knit warmth with a one-piece outfit for colder days. Available in beige and black.", "thermal-leggings": "Women's thermal leggings made as a warm base layer for winter outfits, worn under dresses, skirts or trousers. Seven colours are listed, including black, dark grey, navy blue and coffee.", "thermal-pajamas": "A women's autumn and winter thermal pajama set in coral velvet loungewear fabric, made for warm, comfortable nights and relaxed days at home. Six styles are listed to choose from.", "thermal-socks": "A 4-pair pack of merino wool thermal crew socks made for cold winter days. The thick, warm knit comes in nine colour combinations, so you can match pairs to boots, trainers or everyday outfits.", "thermal-underwear": "A women's thermal underwear set made as a warm base layer under winter clothing. Five colours are listed: black, brown, grey, pink and purple.", "turtleneck-sweater": "A women's turtleneck sweater with a high neck for extra warmth, easy to style with jeans, skirts and trousers. Seven colours are listed, including dark brown, black, oatmeal and white.", "velvet-midi-dress": "A women's velvet midi dress for parties and evening occasions, with the rich look velvet gives under evening light. Available in burgundy, black and green.", "winter-beanie": "A men's winter knitted hat with plush warmth, a peaked cap front and earmuff coverage for cold, windy days. Available in grey, dark blue and black.", "winter-boots": "Women's waterproof winter boots made for wet, cold days and everyday winter wear. Nine colours are available, including yellow, red, blue, black and brown.", "winter-gloves": "Winter warm gloves with a fleece lining and touchscreen-friendly fingertips, so you can use your phone without taking them off. Available in black and grey.", "winter-scarf": "A women's winter scarf for adding warmth and colour to coats and knitwear in cold weather. Available in pink, khaki and black.", "zipper-hoodie": "A men's long-sleeve hooded sweatshirt with a front zipper, easy to layer over tees in cooler weather. Available in three everyday colours: black, grey and white."};
+      var SUPABASE_URL = "https://xgnrzmqobixmcdvlevzx.supabase.co";
+      var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhnbnJ6bXFvYml4bWNkdmxldnp4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NzkxNTcsImV4cCI6MjExMjE1NTE1N30.LXRyTLurePRoVq30NXufa2uOrk93j8ChEUJk-_GaaKA";
+
+      function countOf(v) {
+        if (v === null || v === undefined) return 0;
+        var n = parseInt(String(v).replace(/[^0-9]/g, ""), 10);
+        return isNaN(n) ? 0 : n;
+      }
+      function fmtCount(n) { return Number(n).toLocaleString("en-US"); }
+      function soldText(n) {
+        n = countOf(n);
+        if (!n) return "";
+        if (n >= 1000) return fmtCount(Math.floor(n / 1000) * 1000) + "+ sold";
+        return fmtCount(n) + " sold";
+      }
+      /* Backend categories use their own slugs ("winter-fashion", "home-living");
+         map them onto the store's category keys, by slug first, then by name. */
+      var BACKEND_CAT_ALIAS = { "winter-fashion": "winter", "home-living": "home" };
+      function mapBackendCategory(cat) {
+        if (!cat) return "fashion";
+        var slug = String(cat.slug || "").toLowerCase();
+        if (CAT_LABEL[slug]) return slug;
+        if (BACKEND_CAT_ALIAS[slug]) return BACKEND_CAT_ALIAS[slug];
+        var nm = String(cat.name || "").toLowerCase();
+        for (var k in CAT_LABEL) if (CAT_LABEL[k].toLowerCase() === nm) return k;
+        if (slug.indexOf("winter") !== -1) return "winter";
+        if (slug.indexOf("home") !== -1) return "home";
+        if (slug.indexOf("shoe") !== -1 || slug.indexOf("foot") !== -1) return "footwear";
+        if (slug.indexOf("accessor") !== -1) return "accessories";
+        if (slug.indexOf("electron") !== -1) return "electronics";
+        if (slug.indexOf("beaut") !== -1) return "beauty";
+        if (slug.indexOf("sport") !== -1) return "sports";
+        return "fashion";
+      }
+      /* Backend colours carry a name and a photo, no swatch hex — derive one
+         from the built-in colour names first, then a small name table. */
+      var NAME_HEX = {
+        black: "#1d1d21", white: "#f4f4f2", grey: "#9a9aa1", gray: "#9a9aa1",
+        red: "#c1272d", blue: "#33549c", navy: "#26304f", green: "#3f7a4e",
+        pink: "#eec3cd", beige: "#e3d3b8", khaki: "#c2b280", brown: "#7a5230",
+        coffee: "#6f4e37", yellow: "#f2c230", purple: "#7c5cbf", orange: "#e07b2a",
+        silver: "#c9ccd1", gold: "#c9a227", wine: "#722f37", taupe: "#b8a89a",
+        oatmeal: "#ddd3bd", charcoal: "#585b61", cream: "#f1ead9"
+      };
+      var HEX_SHADES = ["#3a3a40", "#6b6b72", "#a8a8ae", "#d8d8d4", "#54443a", "#8d84a8"];
+      function hexForColour(name, used) {
+        var nm = String(name || "").trim().toLowerCase();
+        var hex = null;
+        for (var h in COLOR_NAMES) if (String(COLOR_NAMES[h]).toLowerCase() === nm) { hex = h; break; }
+        if (!hex && NAME_HEX[nm]) hex = NAME_HEX[nm];
+        if (!hex) for (var k in NAME_HEX) if (nm.indexOf(k) !== -1) { hex = NAME_HEX[k]; break; }
+        if (!hex) hex = "#8d84a8";
+        if (used) {
+          var i = 0;
+          while (used[hex] && i < HEX_SHADES.length) { hex = HEX_SHADES[i]; i++; }
+          used[hex] = true;
+        }
+        return hex;
+      }
+      function bySlugValue(slug) {
+        for (var i = 0; i < BUILTIN_PRODUCTS.length; i++) {
+          if (SLUGS[BUILTIN_PRODUCTS[i].id] === slug) return BUILTIN_PRODUCTS[i];
+        }
+        return null;
+      }
+      function fromBackend(row) {
+        var slug = String(row.slug || "").trim() || ("product-" + row.id);
+        /* A backend product whose slug matches a built-in product reuses the
+           built-in id (deep links, wishlist and cart keep working). All photos
+           are remote URLs — the built-in catalogue carries the same AliExpress
+           photo URLs the backend stores, so nothing is bundled in this file. */
+        var builtin = bySlugValue(slug);
+        if (!builtin) for (var i = 0; i < BUILTIN_PRODUCTS.length; i++) if (BUILTIN_PRODUCTS[i].id === slug) builtin = BUILTIN_PRODUCTS[i];
+        var pid = builtin ? builtin.id : slug;
+        if (!builtin) SLUGS[pid] = slug;
+        var price = parseFloat(row.price) || 0;
+        var was = parseFloat(row.was_price) || 0;
+        var off = was > price ? Math.round((1 - price / was) * 100) : 0;
+        var usedHex = {};
+        var colours = (row.product_colours || []).slice().sort(function (a, b) { return (a.sort_order || 0) - (b.sort_order || 0); });
+        var variants = colours.map(function (c) {
+          return { name: c.colour_name || "Standard", hex: hexForColour(c.colour_name, usedHex), img: c.image_url || row.main_image_url || "", price: parseFloat(c.price) || null };
+        });
+        if (!variants.length) variants = [{ name: "Standard", hex: hexForColour("", usedHex), img: row.main_image_url || "" }];
+        var photos = (row.product_photos || []).slice().sort(function (a, b) { return (a.sort_order || 0) - (b.sort_order || 0); });
+        var gallery = photos.filter(function (g) { return g.image_url; }).map(function (g) {
+          return { src: g.image_url, label: g.label || row.name };
+        });
+        var reviews = countOf(row.reviews);
+        return {
+          id: pid, backend: true, builtin: builtin || null,
+          name: row.name,
+          img: row.main_image_url || variants[0].img || (gallery[0] && gallery[0].src) || "",
+          alt: row.name,
+          price: price, old: was > price ? was : price, off: off,
+          rating: parseFloat(row.rating) || 0,
+          reviews: fmtCount(reviews), reviewsFull: fmtCount(reviews),
+          sold: soldText(row.sold_count),
+          link: row.affiliate_url || "",
+          kw: (row.name + " " + ((row.categories && row.categories.name) || "")).toLowerCase(),
+          category: mapBackendCategory(row.categories),
+          featured: !!row.is_featured, desc: row.description || "",
+          variants: variants, gallery: gallery,
+          freeShip: true, fast: false, sale: off > 0, stock: true
+        };
+      }
+      /* If a backend photo fails to load and the product matches a built-in
+         one, swap in the built-in photo URL (matched by colour name). */
+      function productFallback(p, src) {
+        if (!p || !p.builtin) return null;
+        var b = p.builtin;
+        if (!src || src === p.img) return b.img;
+        for (var i = 0; i < p.variants.length; i++) {
+          if (p.variants[i].img === src) {
+            for (var j = 0; j < b.variants.length; j++) {
+              if (b.variants[j].img && b.variants[j].name.toLowerCase() === p.variants[i].name.toLowerCase()) return b.variants[j].img;
+            }
+            return b.img;
+          }
+        }
+        return b.img;
+      }
+      function wireFallbacks(root) {
+        if (!root || !root.querySelectorAll) return;
+        Array.prototype.forEach.call(root.querySelectorAll("img[data-pid]"), function (img) {
+          if (img._fbWired) return;
+          img._fbWired = true;
+          var apply = function () {
+            var p = byId(img.getAttribute("data-pid"));
+            var fb = productFallback(p, img.getAttribute("src"));
+            if (fb && img.getAttribute("src") !== fb) img.src = fb;
+          };
+          img.addEventListener("error", apply);
+          if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) apply();
+        });
+      }
+      function loadBackendProducts() {
+        if (!window.fetch) return;
+        var url = SUPABASE_URL + "/rest/v1/products?select=*,categories(name,slug),product_colours(colour_name,image_url,sort_order,price),product_photos(image_url,label,sort_order)&is_active=eq.true&order=created_at.asc";
+        var ctrl = window.AbortController ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 9000) : null;
+        fetch(url, {
+          headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY },
+          signal: ctrl ? ctrl.signal : undefined
+        }).then(function (r) {
+          if (!r.ok) throw new Error("Supabase " + r.status);
+          return r.json();
+        }).then(function (rows) {
+          if (timer) clearTimeout(timer);
+          if (!rows || !rows.length) return; /* empty backend: built-ins stay */
+          var mapped = [];
+          rows.forEach(function (row) { if (row && row.name) mapped.push(fromBackend(row)); });
+          if (!mapped.length) return;
+          PRODUCTS = mapped;
+          rebuildColorIndex();
+          renderChips();
+          renderFilterColors();
+          renderProducts();
+          renderCatProducts();
+          renderDeals();
+          renderWishlist();
+            updateBadges();
+          if (state.view === "detail") {
+            if (byId(state.detailId)) openDetail(state.detailId);
+            else showView("home");
+          }
+          routeFromHash();
+        }).catch(function () { if (timer) clearTimeout(timer); /* fetch failed: built-ins stay */ });
+      }
+
+      var ICONS = {
+        grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+        headphones: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2z"/><path d="M21 14h-3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h1a2 2 0 0 0 2-2z"/></svg>',
+        shirt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>',
+        home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>',
+        ball: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 7l3.5 2.5-1.3 4.1h-4.4L8.5 9.5z"/><path d="M12 2v5M19 6l-3.5 3.5M21.5 14l-5.3-.4M16 21l-2.2-4.4M8 21l2.2-4.4M2.5 14l5.3-.4M5 6l3.5 3.5"/></svg>',
+        snowflake: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M12 2v20"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></svg>',
+        shoe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15.5V18a1.5 1.5 0 0 0 1.5 1.5h16A1.5 1.5 0 0 0 22 18v-1.2c0-.9-.6-1.7-1.4-2-2.9-1.1-5.6-2.8-7.4-5.2C11.7 7.6 10.5 5.7 10 4H6.8A1.8 1.8 0 0 0 5 5.8v6.7c-1.2.7-2 1.8-2 3Z"/><path d="m7.2 8.2 2.3 1.1M7.7 11l2.3 1.1"/></svg>',
+        glasses: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="15" r="4"/><circle cx="18" cy="15" r="4"/><path d="M14 15a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M2.5 13 5 7c.7-1.3 1.4-2 3-2"/><path d="M21.5 13 19 7c-.7-1.3-1.4-2-3-2"/></svg>',
+        sparkles: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.8L18.7 9.7l-4.8 1.9L12 16.4l-1.9-4.8L5.3 9.7l4.8-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>',
+        heartPulse: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg>',
+        gamepad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="13.5" r="0.6" fill="currentColor"/><circle cx="18" cy="10.5" r="0.6" fill="currentColor"/><path d="M17.32 5H6.68a4.68 4.68 0 0 0-4.6 5.6L3.6 19a2.4 2.4 0 0 0 4.1 1.3L9.5 18h5l1.8 2.3A2.4 2.4 0 0 0 20.4 19l1.52-8.4A4.68 4.68 0 0 0 17.32 5z"/></svg>',
+        wrench: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+        more: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="5" r="2.2"/><circle cx="12" cy="5" r="2.2"/><circle cx="19" cy="5" r="2.2"/><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="12" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/></svg>',
+        heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
+        cart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>',
+        trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+        star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>'
+      };
+
+      var CHIP_CATS = [
+        { key: "all", label: "All Products", icon: "grid", color: "#ff7a18" },
+        { key: "winter", label: "Winter Fashion", icon: "snowflake", color: "#0ea5e9" },
+        { key: "fashion", label: "Fashion", icon: "shirt", color: "#2563eb" },
+        { key: "footwear", label: "Footwear", icon: "shoe", color: "#db2777" },
+        { key: "accessories", label: "Accessories", icon: "glasses", color: "#7c3aed" },
+        { key: "electronics", label: "Electronics", icon: "headphones", color: "#4f46e5" },
+        { key: "home", label: "Home & Living", icon: "home", color: "#f59e0b" },
+        { key: "sports", label: "Sports", icon: "ball", color: "#16a34a" },
+        { key: "beauty", label: "Beauty", icon: "sparkles", color: "#ec4899" }
+      ];
+      var ALL_CATS = CHIP_CATS.slice(1);
+      var CAT_LABEL = {};
+      ALL_CATS.forEach(function (c) { CAT_LABEL[c.key] = c.label; });
+
+      /* ---------------- State ---------------- */
+      var cart = {};            // id -> qty (this visit only)
+      var cartSelected = null;  // id chosen for affiliate checkout
+      var wishlist = [];
+      try {
+        var saved = localStorage.getItem("ourshop-wishlist");
+        if (saved) wishlist = JSON.parse(saved) || [];
+      } catch (e) { wishlist = []; }
+      var state = {
+        view: "home",
+        category: "all",
+        query: "",
+        filters: { maxPrice: 100, color: null, rating: 0, ship: false, fast: false, sale: false },
+        filtersActive: false,
+        detailId: "bomber",
+        detailQty: 1,
+        detailColor: "#1b1b1f",
+        prevView: "home"
+      };
+
+      function $(id) { return document.getElementById(id); }
+      var CURRENCY = (function () {
+        var loc = (navigator.language || "en-US").toLowerCase();
+        var tz = "";
+        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+        var MAP = [
+          ["en-gb", "London", "£", 0.79], ["en-ca", "Toronto", "C$", 1.36],
+          ["ur", "Karachi", "Rs ", 280], ["hi", "Kolkata", "₹", 84],
+          ["bn", "Dhaka", "৳", 110], ["ar-ae", "Dubai", "AED ", 3.67],
+          ["ar-sa", "Riyadh", "SAR ", 3.75], ["en-au", "Sydney", "A$", 1.52],
+          ["de", "Berlin", "€", 0.92], ["fr", "Paris", "€", 0.92],
+          ["es", "Madrid", "€", 0.92], ["it", "Rome", "€", 0.92],
+          ["nl", "Amsterdam", "€", 0.92], ["pt", "Lisbon", "€", 0.92]
+        ];
+        for (var i = 0; i < MAP.length; i++) {
+          if (loc.indexOf(MAP[i][0]) === 0 || tz.indexOf(MAP[i][1]) !== -1)
+            return { sym: MAP[i][2], rate: MAP[i][3] };
+        }
+        return { sym: "$", rate: 1 };
+      })();
+      function money(n) { return CURRENCY.sym + (n * CURRENCY.rate).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+      function byId(id) { for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i]; return null; }
+      function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
+      var toastTimer = null;
+      function toast(msg) {
+        var t = $("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2400);
+      }
+
+      /* ---------------- Views ---------------- */
+      function showView(name) {
+        state.view = name;
+        var sf = $("searchForm"); if (sf) sf.style.display = name === "detail" ? "none" : "";
+        ["home", "categories", "deals", "detail", "wishlist", "legal"].forEach(function (v) {
+          $("view-" + v).classList.toggle("active", v === name);
+        });
+        ["home", "categories", "deals", "wishlist"].forEach(function (v) {
+          var b = $("nav-" + v);
+          if (b) b.classList.toggle("on", v === name || (name === "detail" && v === "home"));
+        });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-dnav]"), function (b) {
+          var k = b.getAttribute("data-dnav");
+          b.classList.toggle("on", k === name || (name === "detail" && k === "home"));
+        });
+        if (name !== "detail" && ((location.hash || "").indexOf("#product-") === 0 || /^\/product\//.test(location.pathname))) {
+          try { history.replaceState(null, "", "/"); } catch (e) {}
+          updatePageMeta(null);
+        }
+        window.scrollTo({ top: 0 });
+      }
+
+      /* ---------------- Rendering: chips & categories ---------------- */
+      function renderChips() {
+        if (!$("chipRow")) return;
+        $("chipRow").innerHTML = CHIP_CATS.map(function (c) {
+          var active = state.category === c.key;
+          return '<button class="chip' + (active ? " on" : "") + '" data-cat="' + c.key + '" role="tab" aria-selected="' + active + '">' +
+            '<span class="ic"' + (active ? '' : ' style="background:' + c.color + '1f"') + '><span style="color:' + c.color + ';display:contents">' + ICONS[c.icon] + '</span></span>' + esc(c.label) + '</button>';
+        }).join("");
+        Array.prototype.forEach.call($("chipRow").querySelectorAll(".chip"), function (b) {
+          b.addEventListener("click", function () { setCategory(b.getAttribute("data-cat")); });
+        });
+      }
+      function renderCatGrid() {
+        $("catGrid").innerHTML = ALL_CATS.map(function (c) {
+          return '<button class="cat-tile' + (state.category === c.key ? " on" : "") + '" data-cat="' + c.key + '">' +
+            '<span class="ic" style="background:' + c.color + '1f;color:' + c.color + '">' + ICONS[c.icon] + '</span>' + esc(c.label) + '</button>';
+        }).join("");
+        Array.prototype.forEach.call($("catGrid").querySelectorAll(".cat-tile"), function (b) {
+          b.addEventListener("click", function () {
+            var key = b.getAttribute("data-cat");
+            if (key === "more") { toast("More categories are coming soon"); return; }
+            state.category = key;
+            renderCatGrid();
+            renderCatProducts();
+          });
+        });
+      }
+      function renderCatProducts() {
+        var wrap = $("catProducts");
+        if (!wrap) return;
+        var list = state.category === "all" ? PRODUCTS : PRODUCTS.filter(function (p) { return p.category === state.category; });
+        $("catProductsTitle").textContent = state.category === "all" ? "All Products" : (CAT_LABEL[state.category] || "Products");
+        wrap.innerHTML = list.length ? list.map(function (p) { return cardHtml(p, false); }).join("")
+          : '<div class="empty"><b>No products yet</b>New products in this category are coming soon.</div>';
+        bindCards(wrap);
+      }
+      function renderDeals() {
+        var sorted = PRODUCTS.slice().sort(function (a, b) { return b.off - a.off; });
+        var dg = $("dealsGrid");
+        if (dg) { dg.innerHTML = sorted.map(function (p) { return cardHtml(p, false); }).join(""); bindCards(dg); }
+        var hg = $("discountGrid");
+        if (hg) { hg.innerHTML = sorted.slice(0, 6).map(function (p) { return cardHtml(p, false); }).join(""); bindCards(hg); }
+      }
+      function setCategory(key) {
+        state.category = key;
+        renderChips();
+        renderProducts();
+        try { var u = key === "all" ? "/" : "/category/" + key + "/"; if (location.pathname !== u && location.pathname.indexOf("/product/") !== 0) history.replaceState(null, "", u); } catch (e) {}
+      }
+
+      /* ---------------- Rendering: products ---------------- */
+      function starsHtml(rating, reviews) {
+        var s = "";
+        for (var i = 0; i < 5; i++) s += ICONS.star;
+        return '<span class="svgs">' + s + '</span> ' + rating.toFixed(1) + ' (' + reviews + ')';
+      }
+      function visibleProducts() {
+        return PRODUCTS.filter(function (p) {
+          if (state.category !== "all" && p.category !== state.category) return false;
+          if (state.query) {
+            var hay = (p.name + " " + (p.kw || "") + " " + (CAT_LABEL[p.category] || "")).toLowerCase();
+            if (hay.indexOf(state.query.toLowerCase()) === -1) return false;
+          }
+          var f = state.filters;
+          if (state.filtersActive) {
+            if (p.price > f.maxPrice) return false;
+            if (f.color && !p.variants.some(function (v) { return v.hex === f.color; })) return false;
+            if (f.rating && p.rating < f.rating) return false;
+            if (f.ship && !p.freeShip) return false;
+            if (f.fast && !p.fast) return false;
+            if (f.sale && !p.sale) return false;
+          }
+          return true;
+        });
+      }
+      function imgUrl(u,size){return u?String(u).replace(/_\d+x\d+q\d+/,"_"+size+"x"+size+"q75"):u;}
+      function cardHtml(p, wide, eager) {
+        var loved = wishlist.indexOf(p.id) !== -1;
+        return '<article class="card' + (wide ? " wide-card" : "") + '">' +
+          '<div class="card-media">' +
+            '<a href="/product/' + ((typeof SLUGS !== "undefined" && SLUGS[p.id]) || p.id) + '" data-open="' + p.id + '" aria-label="View ' + esc(p.name) + '" style="display:block">' +
+            '<img src="' + imgUrl(p.img,350) + '" alt="' + esc(p.alt) + '" width="350" height="350" ' + (eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" data-pid="' + p.id + '" data-cycle="' + esc((p.variants || []).map(function (v) { return imgUrl(v.img,350); }).filter(Boolean).join("|")) + '" /></a>' +
+            '<span class="badge-off">-' + p.off + '%</span>' +
+            '<button class="wish-btn' + (loved ? " loved" : "") + '" data-wish="' + p.id + '" aria-label="Save ' + esc(p.name) + ' to wishlist">' + ICONS.heart + '</button>' +
+          '</div>' +
+          '<div class="card-body">' +
+            '<span class="stars">' + starsHtml(p.rating, p.reviews) + '</span>' +
+            (p.sold ? '<span class="sold-line">' + esc(p.sold) + '</span>' : '') +
+            (wide ? '<span class="stock-pill">● In Stock</span>' : '') +
+            '<span class="price-row"><span class="price">' + money(p.price) + '</span><span class="price-old">' + money(p.old) + '</span></span>' +
+            (p.link
+              ? '<a class="buy-card-btn" style="text-decoration:none" href="' + esc(p.link) + '" target="_blank" rel="sponsored nofollow noopener" data-buy="' + p.id + '"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> Buy Now</a>'
+              : '<button class="buy-card-btn" data-buy="' + p.id + '"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> Buy Now</button>') +
+          '</div></article>';
+      }
+      function bindCards(root) {
+        Array.prototype.forEach.call(root.querySelectorAll("[data-open]"), function (el) {
+          el.addEventListener("click", function (e) { e.preventDefault(); openDetail(el.getAttribute("data-open")); });
+        });
+        Array.prototype.forEach.call(root.querySelectorAll("[data-add]"), function (el) {
+          el.addEventListener("click", function () { addToCart(el.getAttribute("data-add"), 1); });
+        });
+        Array.prototype.forEach.call(root.querySelectorAll("[data-buy]"), function (el) {
+          el.addEventListener("click", function (e) { if (el.tagName === "A" && el.getAttribute("href")) return; e.preventDefault(); buyNow(el.getAttribute("data-buy"), 1); });
+        });
+        Array.prototype.forEach.call(root.querySelectorAll("[data-wish]"), function (el) {
+          el.addEventListener("click", function () { toggleWish(el.getAttribute("data-wish")); });
+        });
+        wireFallbacks(root);
+      }
+
+      function rowHtml(cls,title,sub,tag,list){
+        if(!list.length) return "";
+        return '<section class="hrow-sec '+cls+'"><div class="hrow-head"><div><h2>'+title+'</h2>'+(sub?'<span class="sub">'+sub+'</span>':'')+'</div><span class="hrow-tag">'+tag+'</span></div><div class="hrow">'+list.map(function(p){return cardHtml(p,false);}).join("")+'</div></section>';
+      }
+      function renderHomeRows(){
+        var wrap=$("homeRows"); if(!wrap) return;
+        var winter=PRODUCTS.filter(function(p){return p.category==="winter";});
+        var party=PRODUCTS.filter(function(p){return /dress|skirt|velvet|satin|christmas|new year|earring/i.test(p.name+" "+(p.kw||""));});
+        var foot=PRODUCTS.filter(function(p){return p.category==="footwear"||/boot|sneaker|slipper|shoe/i.test(p.name);});
+        var acc=PRODUCTS.filter(function(p){return p.category==="accessories"||/glove|beanie|hat|scarf|earmuff|balaclava|neck|socks|earring/i.test(p.name);});
+        var deals=PRODUCTS.slice().sort(function(a,b){return b.off-a.off;}).slice(0,10);
+        var partyPromo='<section class="mid-promo mid-party"><h3>Party Season Edit</h3><p>Christmas sweaters, New Year dresses and evening looks — the styles everyone is searching for right now.</p><button data-scrollto=".row-party">Shop Party Looks</button></section>';
+        var catStrip='<section class="mid-cats-sec"><div class="hrow-head"><div><h2>Shop by Category</h2><span class="sub">Jump straight to what you need</span></div><span class="hrow-tag" style="background:linear-gradient(120deg,#c2410c,#c2185b)">All Categories</span></div><div class="mid-cats">'+ALL_CATS.map(function(c){return '<button class="mid-cat" data-midcat="'+c.key+'"><span class="ic" style="background:'+c.color+'1f;color:'+c.color+'">'+ICONS[c.icon]+'</span>'+esc(c.label)+'</button>';}).join("")+'</div></section>';
+        var benefits='<section class="mid-benefits"><div class="b b1">Big Sale<small>Up to 76% OFF</small></div><div class="b b2">New Finds<small>Added regularly</small></div><div class="b b3">Clear Prices<small>Confirmed at retailer</small></div></section>';
+        var dealsPromo='<section class="mid-promo mid-deals"><h3>Biggest Price Drops</h3><p>Hand-picked deals with the deepest discounts on OurShop today — before they are gone.</p><button data-scrollto=".row-deals">See the Deals</button></section>';
+        wrap.innerHTML=
+          rowHtml("row-winter","Trending Winter Fashion","Warm layers shoppers search for most","Top Winter Finds",winter)+
+          partyPromo+
+          rowHtml("row-party","Dresses & Party Looks","Christmas, New Year and evening styles","Party Season",party)+
+          catStrip+
+          rowHtml("row-foot","Footwear","Boots, sneakers and cosy slippers","Step In Style",foot)+
+          benefits+
+          rowHtml("row-acc","Accessories & Warm Extras","Gloves, hats, scarves and more","Finishing Touch",acc)+
+          dealsPromo+
+          rowHtml("row-deals","Big Discount Deals","The biggest price drops right now","Up to 76% OFF",deals);
+        bindCards(wrap);
+        Array.prototype.forEach.call(wrap.querySelectorAll("[data-scrollto]"),function(b){b.addEventListener("click",function(){var t=document.querySelector(b.getAttribute("data-scrollto"));if(t)t.scrollIntoView({behavior:"smooth",block:"start"});});});
+        Array.prototype.forEach.call(wrap.querySelectorAll("[data-midcat]"),function(b){b.addEventListener("click",function(){setCategory(b.getAttribute("data-midcat"));var t=$("productsTitle");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});});});
+      }
+      function renderProducts() {
+        var list = visibleProducts();
+        var browsing = !state.query && !state.filtersActive && state.category === "all";
+        var title = "Featured Products";
+        if (state.query) title = "Search Results";
+        else if (state.filtersActive) title = "Filtered Products";
+        else if (state.category !== "all") title = CAT_LABEL[state.category] || "Products";
+        $("productsTitle").textContent = title;
+
+        var note = $("resultsNote");
+        if (!browsing) {
+          note.hidden = false;
+          note.textContent = list.length + (list.length === 1 ? " product" : " products") + " found" +
+            (state.query ? ' for "' + state.query + '"' : "") + ".";
+        } else note.hidden = true;
+
+        var grid = $("productGrid");
+        var wsec = $("homeRows");
+
+        if (!list.length) {
+          grid.innerHTML = '<div class="empty"><b>No products found</b>Nothing matches here yet — new deals are added to OurShop regularly. Try another category or clear the filters.</div>';
+          wsec.style.display = "none";
+          return;
+        }
+
+        grid.className = browsing ? "hrow" : "grid";
+        if (browsing) {
+          /* Default home: Featured picks on top, then the full winter grid to scroll through */
+          var featured = list.filter(function (p) { return p.featured; });
+          grid.innerHTML = featured.map(function (p, i) { return cardHtml(p, false, i < 4); }).join("");
+          bindCards(grid);
+          wsec.style.display = "";
+          renderHomeRows();
+        } else {
+          /* Search / filter / category: every match in the main grid */
+          grid.innerHTML = list.map(function (p) { return cardHtml(p, false); }).join("");
+          bindCards(grid);
+          wsec.style.display = "none";
+        }
+      }
+
+      /* ---------------- Wishlist ---------------- */
+      function saveWish() { try { localStorage.setItem("ourshop-wishlist", JSON.stringify(wishlist)); } catch (e) {} }
+      function toggleWish(id) {
+        var i = wishlist.indexOf(id);
+        if (i === -1) { wishlist.push(id); toast("Saved to your wishlist"); }
+        else { wishlist.splice(i, 1); toast("Removed from wishlist"); }
+        saveWish();
+        updateBadges();
+        renderProducts();
+        renderCatProducts();
+        renderDeals();
+        renderHomeRows();
+        renderWishlist();
+        syncDetailWish();
+      }
+      function renderWishlist() {
+        var wrap = $("wishList");
+        if (!wishlist.length) {
+          wrap.innerHTML = '<div class="empty"><b>Your wishlist is empty</b>Tap the heart on any product and it will be saved here in this browser — no account needed.</div>';
+          return;
+        }
+        wrap.innerHTML = wishlist.map(function (id) {
+          var p = byId(id);
+          if (!p) return "";
+          return '<div class="cart-item">' +
+            '<img src="' + imgUrl(p.img,220) + '" alt="' + esc(p.alt) + '" width="220" height="220" loading="lazy" decoding="async" data-pid="' + p.id + '" />' +
+            '<div class="info"><div class="nm">' + esc(p.name) + '</div><div class="pr">' + money(p.price) + '</div>' +
+            '<div class="row2">' + (p.link
+              ? '<a class="buy-btn" style="margin-top:0;width:auto;padding:0 18px;height:40px;text-decoration:none" href="' + esc(p.link) + '" target="_blank" rel="sponsored nofollow noopener">Buy Now</a>'
+              : '<button class="buy-btn" style="margin-top:0;width:auto;padding:0 18px;height:40px" data-wbuy="' + p.id + '">Buy Now</button>') + '</div></div>' +
+            '<button class="rm-btn" data-wrm="' + p.id + '" aria-label="Remove from wishlist">' + ICONS.trash + '</button></div>';
+        }).join("");
+        Array.prototype.forEach.call(wrap.querySelectorAll("[data-wbuy]"), function (b) {
+          b.addEventListener("click", function () { var p = byId(b.getAttribute("data-wbuy")); if (p && p.url) window.open(p.url, "_blank", "noopener"); });
+        });
+        Array.prototype.forEach.call(wrap.querySelectorAll("[data-wrm]"), function (b) {
+          b.addEventListener("click", function () { toggleWish(b.getAttribute("data-wrm")); });
+        });
+        wireFallbacks(wrap);
+      }
+
+      /* ---------------- Cart ---------------- */
+      function cartCount() { var n = 0; for (var k in cart) n += cart[k]; return n; }
+      function addToCart(id, qty) {
+        cart[id] = (cart[id] || 0) + qty;
+        if (!cartSelected) cartSelected = id;
+        updateBadges();
+        toast("Added to cart — " + byId(id).name);
+      }
+      function buyNow(id, qty) {
+        var p = byId(id);
+        if (p.link) { window.open(p.link, "_blank", "noopener"); return; }
+        $("retailerProdName").textContent = p.name;
+        openSheet("retailerModal");
+      }
+      function updateBadges() {
+        $("wishBadge").hidden = wishlist.length === 0; $("wishBadge").textContent = wishlist.length;
+      }
+      function renderCart() {
+        var wrap = $("cartList");
+        var ids = Object.keys(cart);
+        if (!ids.length) {
+          wrap.innerHTML = '<div class="empty"><b>Your cart is empty</b>Add a deal you like, then select one item here to continue to the retailer.</div>';
+          $("cartSummaryWrap").innerHTML = "";
+          return;
+        }
+        wrap.innerHTML = ids.map(function (id) {
+          var p = byId(id);
+          var sel = cartSelected === id;
+          return '<div class="cart-item">' +
+            '<img src="' + imgUrl(p.img,220) + '" alt="' + esc(p.alt) + '" width="220" height="220" loading="lazy" decoding="async" data-pid="' + p.id + '" />' +
+            '<div class="info"><div class="nm">' + esc(p.name) + '</div><div class="pr">' + money(p.price) + '</div>' +
+            '<label class="pick' + (sel ? " sel" : "") + '"><input type="radio" name="pickOne" data-pick="' + id + '"' + (sel ? " checked" : "") + ' /> Select One for checkout</label>' +
+            '<div class="row2"><span class="qty sm"><button data-dec="' + id + '" aria-label="Decrease quantity">−</button><span class="n">' + cart[id] + '</span><button data-inc="' + id + '" aria-label="Increase quantity">+</button></span></div></div>' +
+            '<button class="rm-btn" data-rm="' + id + '" aria-label="Remove from cart">' + ICONS.trash + '</button></div>';
+        }).join("");
+        wireFallbacks(wrap);
+        Array.prototype.forEach.call(wrap.querySelectorAll("[data-pick]"), function (r) {
+          r.addEventListener("change", function () { cartSelected = r.getAttribute("data-pick"); renderCart(); });
+        });
+        Array.prototype.forEach.call(wrap.querySelectorAll("[data-inc]"), function (b) {
+          b.addEventListener("click", function () { cart[b.getAttribute("data-inc")]++; updateBadges(); renderCart(); });
+        });
+        Array.prototype.forEach.call(wrap.querySelectorAll("[data-dec]"), function (b) {
+          b.addEventListener("click", function () {
+            var id = b.getAttribute("data-dec");
+            cart[id]--;
+            if (cart[id] <= 0) { delete cart[id]; if (cartSelected === id) cartSelected = null; }
+            updateBadges(); renderCart();
+          });
+        });
+        Array.prototype.forEach.call(wrap.querySelectorAll("[data-rm]"), function (b) {
+          b.addEventListener("click", function () {
+            var id = b.getAttribute("data-rm");
+            delete cart[id];
+            if (cartSelected === id) cartSelected = null;
+            updateBadges(); renderCart(); toast("Removed from cart");
+          });
+        });
+
+        var subtotal = ids.reduce(function (sum, id) { return sum + byId(id).price * cart[id]; }, 0);
+        $("cartSummaryWrap").innerHTML =
+          '<div class="summary">' +
+            '<div class="line"><span>Subtotal:</span><b>' + money(subtotal) + '</b></div>' +
+            '<div class="line"><span>Shipping:</span><span class="free">Free</span></div>' +
+            '<div class="total"><span>Total:</span><b>' + money(subtotal) + '</b></div>' +
+            '<button class="checkout-btn" id="checkoutBtn"' + (cartSelected ? "" : " disabled") + '>Proceed to Checkout ' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>' +
+          '</div>' +
+          '<p class="affil-note"><b>How checkout works:</b> OurShop does not take payment. Select <b>one</b> item above, then Proceed to Checkout opens that product on the retailer\'s website, where you pay and arrange delivery. Repeat for each item you want.</p>';
+        $("checkoutBtn").addEventListener("click", function () {
+          if (!cartSelected) { toast("Select one item first"); return; }
+          var sp = byId(cartSelected);
+          if (sp.link) { window.open(sp.link, "_blank", "noopener"); return; }
+          $("retailerProdName").textContent = sp.name;
+          openSheet("retailerModal");
+        });
+      }
+
+      /* ---------------- Product detail ---------------- */
+      function openDetail(id) {
+        var p = byId(id);
+        if (!p) return;
+        state.prevView = state.view;
+        state.detailId = id;
+        state.detailQty = 1;
+        state.detailColor = p.variants[0].hex;
+        $("detailImg").src = p.img;
+        $("detailImg").alt = p.alt;
+        $("detailImg").setAttribute("data-pid", p.id);
+        wireFallbacks($("detailImg").parentNode);
+        var gal = [{ src: p.img, label: p.variants[0].name }];
+        p.variants.forEach(function (v) {
+          if (v.img && !gal.some(function (g) { return g.src === v.img; })) gal.push({ src: v.img, label: v.name });
+        });
+        (p.gallery || []).forEach(function (g) {
+          if (!gal.some(function (x) { return x.src === g.src; })) gal.push(g);
+        });
+        state.detailGallery = gal;
+        state.detailImgSrc = p.img;
+        renderThumbs();
+        $("detailOff").textContent = "-" + p.off + "%";
+        $("detailName").textContent = p.name;
+        $("detailBuy").setAttribute("href", p.link || "#");
+        $("detailStars").innerHTML = starsHtml(p.rating, p.reviewsFull + " reviews");
+        var extra = "";
+        if (p.sold) extra += "<b>" + esc(p.sold) + "</b> on the retailer's site.";
+        if (p.welcome) extra += " New shoppers: <b>Welcome deal $" + p.welcome + "</b> (max 1 pc) may apply on the retailer's site — the regular price above is the standard listing price.";
+        if (p.note) extra += " " + esc(p.note);
+        $("detailExtra").innerHTML = extra;
+        var _dd = (typeof PRODUCT_DESCS !== "undefined" && PRODUCT_DESCS[SLUGS[id] || id]) || p.desc || "";
+        $("detailDesc").textContent = _dd;
+        $("detailPrice").textContent = money(p.price);
+        $("detailOld").textContent = money(p.old);
+        $("detailOffPill").textContent = p.off + "% OFF";
+        renderDetailSwatches();
+        syncDetailWish();
+        try { history.replaceState(null, "", "/product/" + (SLUGS[id] || id) + "/"); } catch (e) {}
+        updatePageMeta(p);
+        showView("detail");
+      }
+      function renderDetailSwatches() {
+        var p = byId(state.detailId);
+        var sel = null;
+        p.variants.forEach(function (v) { if (v.hex === state.detailColor) sel = v; });
+        if (!sel) sel = p.variants[0];
+        $("detailColorName").textContent = sel.name;
+        if (sel.price) $("detailPrice").textContent = money(sel.price);
+        var hasPhotos = p.variants.some(function (v) { return v.img; });
+        $("detailColorCount").textContent = p.variants.length + (p.variants.length === 1 ? " colour" : " colours") + (hasPhotos ? " — tap to preview each colour photo. Choose your final colour on AliExpress after Buy Now." : " — as shown in the retailer's listing photo");
+        $("detailSwatches").innerHTML = p.variants.map(function (v) {
+          var on = state.detailColor === v.hex;
+          return '<button class="color-chip' + (on ? " on" : "") + '" data-color="' + v.hex + '" aria-pressed="' + on + '" aria-label="Colour ' + esc(v.name) + '">' +
+            '<span class="dotc" style="background:' + v.hex + '"></span>' + esc(v.name) + '</button>';
+        }).join("");
+        Array.prototype.forEach.call($("detailSwatches").querySelectorAll(".color-chip"), function (b) {
+          b.addEventListener("click", function () {
+            state.detailColor = b.getAttribute("data-color");
+            renderDetailSwatches();
+            var v = null;
+            p.variants.forEach(function (x) { if (x.hex === state.detailColor) v = x; });
+            if (v && v.img) setDetailImage(v.img);
+          });
+        });
+      }
+      function renderThumbs() {
+        var gal = state.detailGallery || [];
+        var wrap = $("detailThumbs");
+        if (!wrap) return;
+        if (gal.length <= 1) { wrap.innerHTML = ""; wrap.style.display = "none"; return; }
+        wrap.style.display = "";
+        wrap.innerHTML = gal.map(function (g) {
+          var on = state.detailImgSrc === g.src;
+          return '<button class="thumb' + (on ? " on" : "") + '" data-thumb="' + g.src + '" aria-label="View photo: ' + esc(g.label) + '" aria-pressed="' + on + '"><img src="' + g.src + '" alt="' + esc(g.label) + '" width="120" height="120" loading="lazy" decoding="async" data-pid="' + state.detailId + '" /></button>';
+        }).join("");
+        Array.prototype.forEach.call(wrap.querySelectorAll("[data-thumb]"), function (b) {
+          b.addEventListener("click", function () { setDetailImage(b.getAttribute("data-thumb")); });
+        });
+        wireFallbacks(wrap);
+      }
+      function setDetailImage(src) {
+        state.detailImgSrc = src;
+        $("detailImg").src = imgUrl(src,750);
+        var p = byId(state.detailId);
+        if (p) {
+          var match = null;
+          p.variants.forEach(function (v) { if (v.img === src) match = v; });
+          if (match && state.detailColor !== match.hex) {
+            state.detailColor = match.hex;
+            renderDetailSwatches();
+          }
+        }
+        renderThumbs();
+      }
+      function syncDetailWish() {
+        var loved = wishlist.indexOf(state.detailId) !== -1;
+        var b = $("detailWish");
+        b.style.color = loved ? "#f43f5e" : "#8d84a8";
+        b.querySelector("svg").style.fill = loved ? "#f43f5e" : "none";
+      }
+
+      /* ---------------- Sheets ---------------- */
+      function openSheet(id) { $(id).classList.add("open"); }
+      function closeSheets() { Array.prototype.forEach.call(document.querySelectorAll(".overlay"), function (o) { o.classList.remove("open"); }); }
+      Array.prototype.forEach.call(document.querySelectorAll(".overlay"), function (o) {
+        o.addEventListener("click", function (e) { if (e.target === o) closeSheets(); });
+      });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-close]"), function (b) {
+        b.addEventListener("click", closeSheets);
+      });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheets(); });
+
+      /* ---------------- Filters ---------------- */
+      function renderFilterColors() {
+        $("fColors").innerHTML = FILTER_COLORS.map(function (c) {
+          return '<button class="swatch' + (state.filters.color === c ? " on" : "") + '" data-fcolor="' + c + '" style="background:' + c + '" aria-label="Filter by color ' + (COLOR_NAMES[c] || c) + '"></button>';
+        }).join("");
+        Array.prototype.forEach.call($("fColors").querySelectorAll("[data-fcolor]"), function (b) {
+          b.addEventListener("click", function () {
+            var c = b.getAttribute("data-fcolor");
+            state.filters.color = state.filters.color === c ? null : c;
+            renderFilterColors();
+          });
+        });
+      }
+      function resetFilters() {
+        state.filters = { maxPrice: 100, color: null, rating: 0, ship: false, fast: false, sale: false };
+        state.filtersActive = false;
+        $("fPrice").value = 100; $("fPriceVal").textContent = "$100+";
+        $("fFast").checked = false; $("fSale").checked = false;
+        Array.prototype.forEach.call($("fRatings").querySelectorAll(".rate-chip"), function (c) {
+          c.classList.toggle("on", c.getAttribute("data-rate") === "0");
+        });
+        renderFilterColors();
+      }
+
+      /* ---------------- Share & deep links ---------------- */
+      var SITE_URL = "https://ourshop.pages.dev";
+      var SLUGS = {
+        gloves: "winter-gloves", hoodie: "zipper-hoodie", slippers: "fluffy-slippers",
+        bomber: "puffer-jacket", cardigan: "knitted-cardigan", socks: "thermal-socks",
+        beanie: "winter-beanie", sneakers: "sneakers", pajamas: "thermal-pajamas", polo: "polo-shirt"
+      };
+      var STORE_SHARE_TEXT = "Big Sale — Up to 50% OFF at OurShop — Shop Smart, Live Better: " + SITE_URL + "/";
+      function productUrl(p) { return SITE_URL + "/product/" + (SLUGS[p.id] || p.id) + "/"; }
+      function productShareText(p) {
+        return p.name + " — " + money(p.price) + " (was " + money(p.old) + ", -" + p.off + "% OFF)" +
+          " — Big Sale Up to 50% OFF at OurShop — Shop now: " + productUrl(p);
+      }
+      var shareCtx = null; // product id when sharing a product, null for the whole store
+      function currentShare() {
+        var p = shareCtx ? byId(shareCtx) : null;
+        if (p) return { title: p.name + " — OurShop", text: productShareText(p), url: productUrl(p) };
+        return { title: "OurShop — Shop Smart, Live Better", text: STORE_SHARE_TEXT, url: SITE_URL + "/" };
+      }
+      function openShare(productId) {
+        shareCtx = productId || null;
+        var p = shareCtx ? byId(shareCtx) : null;
+        $("shareTitle").textContent = p ? "Share Product" : "Share OurShop";
+        $("shareSub").textContent = p
+          ? p.name + " — " + money(p.price) + " (was " + money(p.old) + ", -" + p.off + "% OFF). The link opens this product directly."
+          : "Share this amazing store with your friends!";
+        openSheet("shareSheet");
+      }
+      /* Older shared links used these short slugs; send them to the same product
+         (openDetail rewrites the address bar to the correct slug). */
+      var LEGACY_SLUGS = { "cardigan": "cardigan", "pajamas": "pajamas", "beanie-hat": "beanie" };
+      var HOME_TITLE = document.title;
+      function updatePageMeta(p) {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var ogUrl = document.querySelector('meta[property="og:url"]');
+        var desc = document.querySelector('meta[name="description"]');
+        if (p) {
+          document.title = p.name + " — OurShop";
+          if (canon) canon.setAttribute("href", productUrl(p));
+          if (ogUrl) ogUrl.setAttribute("content", productUrl(p));
+          if (desc) desc.setAttribute("content", p.name + " at OurShop — " + money(p.price) + (p.old > p.price ? " (was " + money(p.old) + ")" : "") + ". Big Sale up to 50% OFF.");
+        } else {
+          document.title = HOME_TITLE;
+          if (canon) canon.setAttribute("href", SITE_URL + "/");
+          if (ogUrl) ogUrl.setAttribute("content", SITE_URL + "/");
+        }
+      }
+      /* Clean product URLs (/product/<slug>) are canonical; old shared
+         #product-<slug> links keep working and are rewritten to clean URLs
+         by openDetail. */
+      function routeFromHash() {
+        var cm = /^\/category\/([a-z-]+)\/?$/.exec(location.pathname || "");
+        if (cm) { setCategory(cm[1]); showView("home"); return; }
+        var qm = /[?&]q=([^&]+)/.exec(location.search || "");
+        if (qm) { state.query = decodeURIComponent(qm[1].replace(/\+/g, " ")); var si = $("searchInput"); if (si) si.value = state.query; renderProducts(); return; }
+
+        var m = /^\/product\/([a-z0-9-]+)\/?$/.exec(location.pathname || "") ||
+                /^#product-([a-z0-9-]+)$/.exec(location.hash || "");
+        if (!m) return;
+        for (var id in SLUGS) {
+          if (SLUGS[id] === m[1]) { openDetail(id); return; }
+        }
+        if (LEGACY_SLUGS[m[1]]) openDetail(LEGACY_SLUGS[m[1]]);
+      }
+      function copyText(text, done) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, done);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta); done();
+        }
+      }
+
+      /* ---------------- Events ---------------- */
+      Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (b) {
+        b.addEventListener("click", function () { showView(b.getAttribute("data-go")); });
+      });
+      $("headFavBtn").addEventListener("click", function () { showView("wishlist"); });
+      $("bellBtn").addEventListener("click", function () { openSheet("notifSheet"); $("bellDot").hidden = true; });
+      $("nav-share").addEventListener("click", function () { openShare(null); });
+      $("dnavShare").addEventListener("click", function () { openShare(null); });
+      $("footShare").addEventListener("click", function () { openShare(null); });
+      $("detailShare").addEventListener("click", function () { openShare(state.detailId); });
+      $("shopNowBtn").addEventListener("click", function () {
+        showView("home");
+        var target = $("winterSection");
+        if (target) target.scrollIntoView({ block: "start" });
+      });
+      $("seeAllBtn").addEventListener("click", function () {
+        state.category = "all"; state.query = ""; $("searchInput").value = "";
+        resetFilters(); renderChips(); renderProducts();
+        toast("Showing all products");
+      });
+      $("searchForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        state.query = $("searchInput").value.trim();
+        showView("home");
+        renderProducts();
+      });
+      $("searchInput").addEventListener("input", function () {
+        state.query = $("searchInput").value.trim();
+        if (state.view !== "home") showView("home");
+        renderProducts();
+      });
+      $("filterBtn").addEventListener("click", function () { openSheet("filterSheet"); });
+      $("fPrice").addEventListener("input", function () {
+        var v = parseInt($("fPrice").value, 10);
+        $("fPriceVal").textContent = v >= 100 ? "$100+" : "$" + v;
+      });
+      Array.prototype.forEach.call($("fRatings").querySelectorAll(".rate-chip"), function (c) {
+        c.addEventListener("click", function () {
+          Array.prototype.forEach.call($("fRatings").querySelectorAll(".rate-chip"), function (x) { x.classList.remove("on"); });
+          c.classList.add("on");
+        });
+      });
+      $("filterReset").addEventListener("click", function () { resetFilters(); renderProducts(); toast("Filters reset"); });
+      $("filterApply").addEventListener("click", function () {
+        var rateBtn = $("fRatings").querySelector(".rate-chip.on");
+        state.filters.maxPrice = parseInt($("fPrice").value, 10);
+        state.filters.rating = rateBtn ? parseInt(rateBtn.getAttribute("data-rate"), 10) : 0;
+        state.filters.ship = false;
+        state.filters.fast = $("fFast").checked;
+        state.filters.sale = $("fSale").checked;
+        state.filtersActive = true;
+        closeSheets();
+        showView("home");
+        renderProducts();
+        toast("Filters applied");
+      });
+      $("detailBack").addEventListener("click", function () { showView(state.prevView === "detail" ? "home" : state.prevView); });
+                        $("detailBuy").addEventListener("click", function (e) { var p = byId(state.detailId); if (p && p.link) return; e.preventDefault(); buyNow(state.detailId, state.detailQty); });
+      $("detailWish").addEventListener("click", function () { toggleWish(state.detailId); });
+      $("wishClear").addEventListener("click", function () {
+        wishlist = []; saveWish(); updateBadges(); renderProducts(); renderWishlist(); syncDetailWish();
+        toast("Wishlist cleared");
+      });
+            $("shareWhats").addEventListener("click", function () {
+        window.open("https://wa.me/?text=" + encodeURIComponent(currentShare().text), "_blank", "noopener");
+      });
+      $("shareFb").addEventListener("click", function () {
+        var s = currentShare();
+        window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(s.url) + "&quote=" + encodeURIComponent(s.text), "_blank", "noopener");
+      });
+      $("shareTw").addEventListener("click", function () {
+        window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(currentShare().text), "_blank", "noopener");
+      });
+      $("shareMore").addEventListener("click", function () {
+        var s = currentShare();
+        if (navigator.share) {
+          navigator.share({ title: s.title, text: s.text }).catch(function () {});
+        } else {
+          window.open("https://wa.me/?text=" + encodeURIComponent(s.text), "_blank", "noopener");
+        }
+      });
+
+      /* Colour preview rotation: card photos cycle through colours */
+      setInterval(function () {
+        Array.prototype.forEach.call(document.querySelectorAll("img[data-cycle]"), function (img) {
+          var list = (img.getAttribute("data-cycle") || "").split("|").filter(Boolean);
+          if (list.length < 2) return;
+          var i = list.indexOf(img.getAttribute("src"));
+          var next = list[(i + 1) % list.length];
+          img.style.transform = "translateX(-22px)";
+          img.style.opacity = "0";
+          setTimeout(function () {
+            img.style.transition = "none";
+            img.src = next;
+            img.style.transform = "translateX(22px)";
+            requestAnimationFrame(function () {
+              img.style.transition = "";
+              img.style.transform = "translateX(0)";
+              img.style.opacity = "1";
+            });
+          }, 300);
+        });
+      }, 7000);
+
+
+      /* Password recovery: email link lands here with #access_token=...&type=recovery */
+      (function () {
+        var hash = location.hash || "";
+        if (hash.indexOf("type=recovery") === -1) return;
+        var m = hash.match(/access_token=([^&]+)/);
+        if (!m) return;
+        var token = decodeURIComponent(m[1]);
+        var box = document.createElement("div");
+        box.style.cssText = "position:fixed;inset:0;background:rgba(20,12,40,.72);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px";
+        box.innerHTML = '<div style="background:#fff;border-radius:20px;padding:26px;max-width:380px;width:100%;font-family:inherit">' +
+          '<h2 style="margin:0 0 6px;font-size:1.25rem">Set New Password</h2>' +
+          '<p style="margin:0 0 16px;color:#6b6486;font-size:.9rem">Apna naya management password likhein. Agli baar sirf isi password se panel khulega, email nahi aayegi.</p>' +
+          '<input id="recPass" type="password" placeholder="New password" style="width:100%;padding:13px 14px;border:1.5px solid #ddd6f3;border-radius:12px;font-size:1rem;box-sizing:border-box" />' +
+          '<p id="recErr" style="color:#dc2626;font-size:.85rem;min-height:1.1em;margin:8px 0 0"></p>' +
+          '<button id="recSave" style="width:100%;margin-top:10px;padding:14px;border:0;border-radius:12px;background:linear-gradient(135deg,#7c3aed,#f97316);color:#fff;font-size:1rem;font-weight:700;cursor:pointer">Save Password</button></div>';
+        document.body.appendChild(box);
+        document.getElementById("recSave").addEventListener("click", function () {
+          var pw = document.getElementById("recPass").value;
+          var err = document.getElementById("recErr");
+          if (!pw || pw.length < 6) { err.textContent = "Password kam az kam 6 characters ka ho."; return; }
+          err.textContent = "Saving...";
+          fetch(SUPABASE_URL + "/auth/v1/user", {
+            method: "PUT",
+            headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + token, "Content-Type": "application/json" },
+            body: JSON.stringify({ password: pw })
+          }).then(function (r) {
+            if (!r.ok) throw new Error("failed");
+            box.innerHTML = '<div style="background:#fff;border-radius:20px;padding:26px;max-width:380px;width:100%;text-align:center"><h2 style="margin:0 0 8px">Password set ho gaya ✅</h2><p style="color:#6b6486;margin:0">Ab management panel mein apne Gmail aur isi password se login karein.</p></div>';
+            try { history.replaceState(null, "", location.pathname); } catch (e) {}
+          }).catch(function () { err.textContent = "Link expire ho gaya hoga. Nayi email mangwayein."; });
+        });
+      })();
+
+      /* ---------------- Init ---------------- */
+      renderChips();
+      renderCatGrid();
+      renderFilterColors();
+      renderProducts();
+      renderCatProducts();
+      renderDeals();
+      renderWishlist();
+      updateBadges();
+      /* Detail hero photo: if a backend photo fails and the product matches a
+         built-in one, swap in the built-in photo URL. */
+      $("detailImg").addEventListener("error", function () {
+        var p = byId(state.detailId);
+        var fb = productFallback(p, $("detailImg").getAttribute("src"));
+        if (fb && $("detailImg").getAttribute("src") !== fb) $("detailImg").src = fb;
+      });
+      window.addEventListener("hashchange", routeFromHash);
+      window.addEventListener("popstate", routeFromHash);
+      routeFromHash();
+      /* Built-in catalogue is already on screen; swap in live Supabase
+         products if the backend returns any. */
+      loadBackendProducts();
+    
+
+      (function () {
+        if (window.__osBeacon) return; /* guard against double-inclusion */
+        window.__osBeacon = 1;
+        try {
+          if (typeof SUPABASE_URL === "undefined" || typeof SUPABASE_ANON_KEY === "undefined") return;
+          var sid = null;
+          try { sid = sessionStorage.getItem("os_sid"); } catch (e) {}
+          if (!sid) {
+            sid = Math.random().toString(36).slice(2) + Date.now().toString(36);
+            try { sessionStorage.setItem("os_sid", sid); } catch (e) {}
+          }
+          function send(type) {
+            fetch(SUPABASE_URL + "/rest/v1/site_visits", {
+              method: "POST",
+              keepalive: true,
+              headers: {
+                "apikey": SUPABASE_ANON_KEY,
+                "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+                "Content-Type": "application/json",
+                "Prefer": "return=minimal"
+              },
+              body: JSON.stringify({
+                session_id: sid,
+                event_type: type,
+                path: location.pathname,
+                referrer: document.referrer || null,
+                user_agent: navigator.userAgent.slice(0, 200)
+              })
+            }).catch(function () {});
+          }
+          send("pageview");
+          setInterval(function () { if (!document.hidden) send("heartbeat"); }, 60000);
+        } catch (e) {}
+      })();
+    
+
+      /* Monetag in-page push (light format only; vignette removed 8 Dec 2026 per Majid:
+         affiliate clicks + speed/UX first). Loads after page load + idle delay so it
+         never blocks rendering or covers Buy Now during first interaction. */
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          var s = document.createElement("script");
+          s.dataset.zone = "12441510";
+          s.src = "https://nap5k.com/tag.min.js";
+          s.async = true;
+          document.body.appendChild(s);
+        }, 4000);
+      });
+    
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CDBZGZKLK9');
