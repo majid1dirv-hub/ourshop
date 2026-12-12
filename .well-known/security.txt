@@ -1,0 +1,7 @@
+Contact: https://ourshop.pages.dev/privacy/
+Expires: 2027-12-12T00:00:00.000Z
+Preferred-Languages: en, ur
+Canonical: https://ourshop.pages.dev/.well-known/security.txt
+Policy: https://ourshop.pages.dev/terms/
+# OurShop security contact: please report security issues via the website above.
+# Please do not run denial-of-service, spam or destructive tests.
