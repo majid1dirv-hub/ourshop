@@ -4,7 +4,10 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   X-Frame-Options: SAMEORIGIN
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://nap5k.com https://*.nap5k.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ae-pic-a1.aliexpress-media.com https://ae01.alicdn.com https://*.alicdn.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://xgnrzmqobixmcdvlevzx.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://nap5k.com https://*.nap5k.com; frame-src https://nap5k.com https://*.nap5k.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com https://nap5k.com https://*.nap5k.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ae-pic-a1.aliexpress-media.com https://ae01.alicdn.com https://*.alicdn.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://xgnrzmqobixmcdvlevzx.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://nap5k.com https://*.nap5k.com; frame-src https://nap5k.com https://*.nap5k.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+
+/assets/*
+  Cache-Control: public, max-age=3600
 
 /sitemap.xml
   Cache-Control: public, max-age=3600
