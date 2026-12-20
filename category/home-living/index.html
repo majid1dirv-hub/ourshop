@@ -17,12 +17,12 @@
     <meta property="og:description" content="Home and living picks at OurShop. New products are added regularly; browse the current deals and confirm the final price with the retailer at checkout." />
     <meta property="og:url" content="https://ourshop.pages.dev/category/home-living/" />
     <meta property="og:image" content="https://ae-pic-a1.aliexpress-media.com/kf/A6e952460265549b19897bb7c461fb33ck.jpg_960x960q75.jpg_.avif" />
-    <meta property="og:image:alt" content="Winter fashion picks at OurShop — Big Sale up to 50% OFF" />
+    <meta property="og:image:alt" content="Winter fashion picks at OurShop — Seasonal deals, prices confirmed at the retailer" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Home &amp; Living — Affordable Home &amp; Living Picks | OurShop" />
     <meta name="twitter:description" content="Home and living picks at OurShop. New products are added regularly; browse the current deals and confirm the final price with the retailer at checkout." />
     <meta name="twitter:image" content="https://ae-pic-a1.aliexpress-media.com/kf/A6e952460265549b19897bb7c461fb33ck.jpg_960x960q75.jpg_.avif" />
-    <meta name="twitter:image:alt" content="Winter fashion picks at OurShop — Big Sale up to 50% OFF" />
+    <meta name="twitter:image:alt" content="Winter fashion picks at OurShop — Seasonal deals, prices confirmed at the retailer" />
     <link rel="preconnect" href="https://ae-pic-a1.aliexpress-media.com" crossorigin />
     <link rel="preconnect" href="https://xgnrzmqobixmcdvlevzx.supabase.co" crossorigin />
     <link rel="sitemap" type="application/xml" title="OurShop Sitemap" href="/sitemap.xml" />
@@ -123,11 +123,12 @@
       <main>
         <!-- ================= Home ================= -->
         <section class="view active" id="view-home">
-          <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Home &amp; Living — OurShop</h1>
+          <h1 class="hero-h1">Home &amp; Living — OurShop</h1>
+          <p class="hero-sub">Hand-picked deals from trusted retailers. Prices, shipping and payment are confirmed on the retailer’s website at checkout.</p>
           <div class="banner">
             <div class="banner-text">
-              <div class="big">Big Sale</div>
-              <div class="up">Up to <b>50%</b> OFF</div>
+              <div class="big">Seasonal Deals</div>
+              <div class="up">Hand-picked finds — final price confirmed at the retailer</div>
               <button class="shop-now" id="shopNowBtn">Shop Now
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </button>
@@ -140,7 +141,7 @@
             <button class="see-all" id="seeAllBtn">See All →</button>
           </div>
           <p class="affil-note" id="resultsNote" hidden></p>
-          <div class="hrow" id="productGrid"></div>
+          <div class="hrow" id="productGrid" aria-label="Loading products"><div class="skel-card" aria-hidden="true"><div class="skel-img"></div><div class="skel-line"></div><div class="skel-line short"></div><div class="skel-btn"></div></div><div class="skel-card" aria-hidden="true"><div class="skel-img"></div><div class="skel-line"></div><div class="skel-line short"></div><div class="skel-btn"></div></div><div class="skel-card" aria-hidden="true"><div class="skel-img"></div><div class="skel-line"></div><div class="skel-line short"></div><div class="skel-btn"></div></div><div class="skel-card" aria-hidden="true"><div class="skel-img"></div><div class="skel-line"></div><div class="skel-line short"></div><div class="skel-btn"></div></div></div>
 
           <div id="homeRows"></div>
 
@@ -208,6 +209,7 @@
             <div class="stars" id="detailStars"></div>
             <p class="detail-desc" id="detailDesc"></p>
             <p class="detail-extra" id="detailExtra"></p>
+            <p class="detail-extra" id="detailChecked">Price, rating and sold count are from the retailer’s listing when this product was added and may change — the final price is confirmed at checkout.</p>
             <div class="detail-price">
               <span class="price" id="detailPrice">$21.39</span>
               <span class="price-old" id="detailOld">$58.77</span>
@@ -259,7 +261,11 @@
             <p>We work to keep product names, images, ratings and prices accurate, but we cannot guarantee that every detail matches the retailer's live listing. Always check the final details on the retailer's page before paying.</p>
             <h3>6. Privacy and visitor counting</h3>
             <p>OurShop counts visits in aggregate to understand how many people use the store and which pages are popular. This uses a random per-tab session ID kept in your browser's session storage, together with the page path, the referring page and your browser type. We do not collect your name, email address or IP address for this counting, and the session ID is cleared when you close the tab.</p>
-            <h3>7. Changes to these terms</h3>
+            <h3>7. Cookies and analytics</h3>
+            <p>OurShop uses Google Analytics to measure visits in aggregate (for example page views and Buy Now clicks, without collecting your name or payment details) and advertising cookies from our ad partners. You can block or delete cookies in your browser settings; the store will still work.</p>
+            <h3>8. Contact</h3>
+            <p>For orders, payment, shipping, delivery and returns, please contact the retailer you bought from through your order page — OurShop does not process orders. Questions about this website are covered by these Terms and our Privacy Policy.</p>
+            <h3>9. Changes to these terms</h3>
             <p>These terms may be updated from time to time. The version published on this page is the one that applies.</p>
           </div>
         </section>
@@ -287,6 +293,8 @@
           </div>
           <p>© 2026 OurShop — Shop Smart • Live Better.<br />Prices are confirmed by the retailer at checkout.</p>
           <p>Affiliate disclosure: Buy Now links take you to the retailer, and OurShop may earn a commission at no extra cost to you.</p>
+          <p>Questions about an order, payment, shipping or returns? Those are handled by the retailer you bought from — please contact the retailer through your order page. For questions about this website, see our <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms</a>.</p>
+          <p>Cookies &amp; analytics: OurShop uses Google Analytics and advertising cookies to understand visits and show ads. Details are in our <a href="/privacy/">Privacy Policy</a>.</p>
           <noscript><nav aria-label="Products"><ul><li><a href="/product/winter-gloves/">Winter Warm Gloves Touchscreen Fleece Lining</a></li><li><a href="/product/zipper-hoodie/">Zipper Hoodies Men&#x27;s Long Sleeve Hooded Sweatshirt</a></li><li><a href="/product/fluffy-slippers/">Fashion Women Fluffy Slippers Winter Indoor</a></li><li><a href="/product/puffer-jacket/">SLTNX Women&#x27;s Bomber Jacket Zip Puffed Varsity</a></li><li><a href="/product/knitted-cardigan/">Solid Color Knitted Women Cardigan Korean Single Breasted Jumper</a></li><li><a href="/product/thermal-socks/">4 Pairs Merino Wool Thermal Socks</a></li><li><a href="/product/winter-beanie/">Men Winter Knitted Hat Plush Warmth Peaked Cap with Earmuff</a></li><li><a href="/product/sneakers/">Men Casual Sport Shoes Breathable Lightweight Sneakers</a></li><li><a href="/product/thermal-pajamas/">Women&#x27;s Autumn Winter Thermal Pajamas Sets Coral Velvet Loungewear</a></li><li><a href="/product/polo-shirt/">Men&#x27;s Business Casual Short Sleeved POLO Shirt</a></li><li><a href="/product/winter-scarf/">Women Winter Scarf</a></li><li><a href="/product/winter-boots/">Women Winter Boots Waterproof</a></li><li><a href="/product/sweater-dress/">Women Sweater Dress Winter</a></li><li><a href="/product/faux-fur-coat/">Women Faux Fur Coat Long</a></li><li><a href="/product/turtleneck-sweater/">Women Turtleneck Sweater</a></li><li><a href="/product/heated-gloves/">Heated Gloves Winter</a></li><li><a href="/product/leg-warmers/">Women Leg Warmers Winter</a></li><li><a href="/product/knit-hat/">Women Knit Hat Winter</a></li><li><a href="/product/fleece-leggings/">Women Fleece Lined Leggings</a></li><li><a href="/product/knitted-balaclava/">Women Knitted Balaclava</a></li><li><a href="/product/thermal-underwear/">Women Thermal Underwear Set</a></li><li><a href="/product/earmuffs/">Women Winter Earmuffs</a></li><li><a href="/product/thermal-leggings/">Women Thermal Leggings</a></li><li><a href="/product/neck-warmer/">Winter Fleece Neck Warmer</a></li><li><a href="/product/satin-midi-skirt/">Women Satin Midi Skirt</a></li><li><a href="/product/pointed-toe-boots/">Women Pointed Toe Knee High Boots</a></li><li><a href="/product/cable-knit-sweater/">Women Cable Knit Sweater</a></li><li><a href="/product/velvet-midi-dress/">Women Velvet Midi Dress</a></li><li><a href="/product/christmas-sweater/">Women Christmas Sweater</a></li><li><a href="/product/new-year-eve-dress/">Women New Year Eve Dress</a></li><li><a href="/product/gold-earrings-set/">Women Gold Earrings Set</a></li><li><a href="/product/lace-corset-dress/">Women Lace Corset Dress</a></li></ul></nav></noscript>
         </footer>
       </main>
@@ -396,7 +404,7 @@
         </div>
         <div class="notif">
           <span class="ic" style="background:linear-gradient(135deg,#ff7a18,#f5388f)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></span>
-          <span><b>Big Sale is live</b><p>Up to 50% OFF across the Top 10 Winter Finds — gloves, hoodies, slippers, jackets and more.</p></span>
+          <span><b>Seasonal deals are live</b><p>Discounts shown are from the retailer’s listing when each product was added — gloves, hoodies, slippers, jackets and more. Final price is confirmed at checkout.</p></span>
         </div>
         <div class="notif">
           <span class="ic" style="background:linear-gradient(135deg,#7b2ff7,#5b1ec4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11"/><path d="M14 9h4l4 4v4c0 .6-.4 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>

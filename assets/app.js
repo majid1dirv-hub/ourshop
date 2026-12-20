@@ -1,5 +1,22 @@
       "use strict";
 
+      /* GA4 events (privacy-conscious: product id/name/category/price only,
+         no personal data). Queues safely until gtag.js loads. */
+      window.dataLayer = window.dataLayer || [];
+      if (!window.gtag) window.gtag = function () { window.dataLayer.push(arguments); };
+      function trackEvent(name, p, extra) {
+        try {
+          var params = { currency: "USD" };
+          if (p) {
+            params.value = p.price;
+            params.items = [{ item_id: (typeof SLUGS !== "undefined" && SLUGS[p.id]) || p.id,
+              item_name: p.name, item_category: p.category, price: p.price, quantity: 1 }];
+          }
+          if (extra) for (var k in extra) params[k] = extra[k];
+          window.gtag("event", name, params);
+        } catch (e) {}
+      }
+
       /* ---------------- Data (from the OurShop design reference) ---------------- */
       var PRODUCTS = [
         {
@@ -362,7 +379,7 @@
           link: row.affiliate_url || "",
           kw: (row.name + " " + ((row.categories && row.categories.name) || "")).toLowerCase(),
           category: mapBackendCategory(row.categories),
-          featured: !!row.is_featured, desc: row.description || "",
+          featured: !!row.is_featured, desc: row.description || "", added: (row.created_at || "").slice(0, 10),
           variants: variants, gallery: gallery,
           freeShip: true, fast: false, sale: off > 0, stock: true
         };
@@ -638,13 +655,13 @@
       }
       function bindCards(root) {
         Array.prototype.forEach.call(root.querySelectorAll("[data-open]"), function (el) {
-          el.addEventListener("click", function (e) { e.preventDefault(); openDetail(el.getAttribute("data-open")); });
+          el.addEventListener("click", function (e) { e.preventDefault(); trackEvent("select_item", byId(el.getAttribute("data-open"))); openDetail(el.getAttribute("data-open")); });
         });
         Array.prototype.forEach.call(root.querySelectorAll("[data-add]"), function (el) {
           el.addEventListener("click", function () { addToCart(el.getAttribute("data-add"), 1); });
         });
         Array.prototype.forEach.call(root.querySelectorAll("[data-buy]"), function (el) {
-          el.addEventListener("click", function (e) { if (el.tagName === "A" && el.getAttribute("href")) return; e.preventDefault(); buyNow(el.getAttribute("data-buy"), 1); });
+          el.addEventListener("click", function (e) { if (el.tagName === "A" && el.getAttribute("href")) { trackEvent("affiliate_outbound_click", byId(el.getAttribute("data-buy")), { link_location: "product_card" }); return; } e.preventDefault(); buyNow(el.getAttribute("data-buy"), 1); });
         });
         Array.prototype.forEach.call(root.querySelectorAll("[data-wish]"), function (el) {
           el.addEventListener("click", function () { toggleWish(el.getAttribute("data-wish")); });
@@ -665,7 +682,7 @@
         var deals=PRODUCTS.slice().sort(function(a,b){return b.off-a.off;}).slice(0,10);
         var partyPromo='<section class="mid-promo mid-party"><h3>Party Season Edit</h3><p>Christmas sweaters, New Year dresses and evening looks — the styles everyone is searching for right now.</p><button data-scrollto=".row-party">Shop Party Looks</button></section>';
         var catStrip='<section class="mid-cats-sec"><div class="hrow-head"><div><h2>Shop by Category</h2><span class="sub">Jump straight to what you need</span></div><span class="hrow-tag" style="background:linear-gradient(120deg,#c2410c,#c2185b)">All Categories</span></div><div class="mid-cats">'+ALL_CATS.map(function(c){return '<button class="mid-cat" data-midcat="'+c.key+'"><span class="ic" style="background:'+c.color+'1f;color:'+c.color+'">'+ICONS[c.icon]+'</span>'+esc(c.label)+'</button>';}).join("")+'</div></section>';
-        var benefits='<section class="mid-benefits"><div class="b b1">Big Sale<small>Up to 76% OFF</small></div><div class="b b2">New Finds<small>Added regularly</small></div><div class="b b3">Clear Prices<small>Confirmed at retailer</small></div></section>';
+        var benefits='<section class="mid-benefits"><div class="b b1">Seasonal Deals<small>Discounts at retailer</small></div><div class="b b2">New Finds<small>Added regularly</small></div><div class="b b3">Clear Prices<small>Confirmed at retailer</small></div></section>';
         var dealsPromo='<section class="mid-promo mid-deals"><h3>Biggest Price Drops</h3><p>Hand-picked deals with the deepest discounts on OurShop today — before they are gone.</p><button data-scrollto=".row-deals">See the Deals</button></section>';
         wrap.innerHTML=
           rowHtml("row-winter","Trending Winter Fashion","Warm layers shoppers search for most","Top Winter Finds",winter)+
@@ -726,7 +743,7 @@
       function saveWish() { try { localStorage.setItem("ourshop-wishlist", JSON.stringify(wishlist)); } catch (e) {} }
       function toggleWish(id) {
         var i = wishlist.indexOf(id);
-        if (i === -1) { wishlist.push(id); toast("Saved to your wishlist"); }
+        if (i === -1) { wishlist.push(id); trackEvent("add_to_wishlist", byId(id)); toast("Saved to your wishlist"); }
         else { wishlist.splice(i, 1); toast("Removed from wishlist"); }
         saveWish();
         updateBadges();
@@ -750,10 +767,13 @@
             '<img src="' + imgUrl(p.img,220) + '" alt="' + esc(p.alt) + '" width="220" height="220" loading="lazy" decoding="async" data-pid="' + p.id + '" />' +
             '<div class="info"><div class="nm">' + esc(p.name) + '</div><div class="pr">' + money(p.price) + '</div>' +
             '<div class="row2">' + (p.link
-              ? '<a class="buy-btn" style="margin-top:0;width:auto;padding:0 18px;height:40px;text-decoration:none" href="' + esc(p.link) + '" target="_blank" rel="sponsored nofollow noopener">Buy Now</a>'
+              ? '<a class="buy-btn" style="margin-top:0;width:auto;padding:0 18px;height:40px;text-decoration:none" href="' + esc(p.link) + '" target="_blank" rel="sponsored nofollow noopener" data-wlink="' + p.id + '">Buy Now</a>'
               : '<button class="buy-btn" style="margin-top:0;width:auto;padding:0 18px;height:40px" data-wbuy="' + p.id + '">Buy Now</button>') + '</div></div>' +
             '<button class="rm-btn" data-wrm="' + p.id + '" aria-label="Remove from wishlist">' + ICONS.trash + '</button></div>';
         }).join("");
+        Array.prototype.forEach.call(wrap.querySelectorAll("[data-wlink]"), function (b) {
+          b.addEventListener("click", function () { trackEvent("affiliate_outbound_click", byId(b.getAttribute("data-wlink")), { link_location: "wishlist" }); });
+        });
         Array.prototype.forEach.call(wrap.querySelectorAll("[data-wbuy]"), function (b) {
           b.addEventListener("click", function () { var p = byId(b.getAttribute("data-wbuy")); if (p && p.url) window.open(p.url, "_blank", "noopener"); });
         });
@@ -773,7 +793,7 @@
       }
       function buyNow(id, qty) {
         var p = byId(id);
-        if (p.link) { window.open(p.link, "_blank", "noopener"); return; }
+        if (p.link) { trackEvent("affiliate_outbound_click", p, { link_location: "buy_now" }); window.open(p.link, "_blank", "noopener"); return; }
         $("retailerProdName").textContent = p.name;
         openSheet("retailerModal");
       }
@@ -881,6 +901,9 @@
         syncDetailWish();
         try { history.replaceState(null, "", "/product/" + (SLUGS[id] || id) + "/"); } catch (e) {}
         updatePageMeta(p);
+        var dc = $("detailChecked");
+        if (dc) dc.textContent = "Price, rating and sold count are from the retailer\u2019s listing" + (p.added ? " when this product was added on " + p.added : " when this product was added") + " and may change \u2014 the final price is confirmed at checkout.";
+        trackEvent("view_item", p);
         showView("detail");
       }
       function renderDetailSwatches() {
@@ -1076,6 +1099,7 @@
       });
       $("searchForm").addEventListener("submit", function (e) {
         e.preventDefault();
+        trackEvent("search", null, { search_used: $("searchInput").value.trim() ? "yes" : "empty" });
         state.query = $("searchInput").value.trim();
         showView("home");
         renderProducts();
@@ -1111,7 +1135,7 @@
         toast("Filters applied");
       });
       $("detailBack").addEventListener("click", function () { showView(state.prevView === "detail" ? "home" : state.prevView); });
-                        $("detailBuy").addEventListener("click", function (e) { var p = byId(state.detailId); if (p && p.link) return; e.preventDefault(); buyNow(state.detailId, state.detailQty); });
+                        $("detailBuy").addEventListener("click", function (e) { var p = byId(state.detailId); if (p && p.link) { trackEvent("affiliate_outbound_click", p, { link_location: "product_detail" }); return; } e.preventDefault(); buyNow(state.detailId, state.detailQty); });
       $("detailWish").addEventListener("click", function () { toggleWish(state.detailId); });
       $("wishClear").addEventListener("click", function () {
         wishlist = []; saveWish(); updateBadges(); renderProducts(); renderWishlist(); syncDetailWish();

@@ -599,3 +599,15 @@
       .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
       @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
     
+
+      /* Stage 4: visible hero heading + loading skeleton */
+      .hero-h1{font-size:1.45rem;font-weight:900;line-height:1.15;margin:14px 2px 4px}
+      .hero-sub{margin:0 2px 12px;color:var(--muted);font-weight:700;font-size:.9rem}
+      .skel-card{flex:0 0 46%;scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px;box-sizing:border-box}
+      .skel-img{aspect-ratio:1;border-radius:12px;background:linear-gradient(100deg,var(--surface-2) 40%,var(--line) 50%,var(--surface-2) 60%);background-size:200% 100%;animation:skel 1.2s infinite}
+      .skel-line{height:12px;border-radius:6px;margin-top:10px;background:var(--surface-2)}
+      .skel-line.short{width:55%}
+      .skel-btn{height:38px;border-radius:999px;margin-top:12px;background:var(--surface-2)}
+      @keyframes skel{to{background-position:-200% 0}}
+      @media(min-width:760px){.skel-card{flex-basis:23%}.hero-h1{font-size:1.9rem}}
+      @media(prefers-reduced-motion:reduce){.skel-img{animation:none}}
