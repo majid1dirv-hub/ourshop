@@ -1062,18 +1062,136 @@
       /* Older shared links used these short slugs; send them to the same product
          (openDetail rewrites the address bar to the correct slug). */
       var LEGACY_SLUGS = { "cardigan": "cardigan", "pajamas": "pajamas", "beanie-hat": "beanie" };
+      /* SEO law (Majid, 23 Dec 2026): title 50-60 chars, keyword first;
+         description 140-155 chars, key point first. Same builder as the
+         prerendered static pages so dynamic meta never breaks the law. */
+      var SEO_NAME_OVERRIDES = {
+        "fluffy-slippers": "Women Fluffy Winter Indoor Slippers",
+        "polo-shirt": "Men's Business Casual Polo Shirt",
+        "puffer-jacket": "Women's Bomber Puffer Varsity Jacket",
+        "winter-beanie": "Men Winter Knitted Hat with Earmuffs",
+        "zipper-hoodie": "Men's Long Sleeve Zipper Hoodie Sweatshirt",
+        "winter-gloves": "Winter Warm Touchscreen Fleece Gloves",
+        "knitted-cardigan": "Women Solid Knitted Cardigan Korean Jumper",
+        "thermal-pajamas": "Women Thermal Pajamas Coral Velvet Set",
+        "sneakers": "Men Casual Breathable Sport Sneakers",
+        "chocolate-faux-fur-jacket": "Women Chocolate Cropped Faux Fur Jacket"
+      };
+      var SEO_PAD_RULES = [
+        [/dress|gown|jumpsuit/, ["for Parties & Evenings", "Evening Occasion Look", "for Party Nights", "Occasion Look", "Evening Style", "Evening Look", "Occasion Style", "Party Ready"]],
+        [/heel|sandal|slingback|mary jane/, ["for Parties & Evenings", "Occasion Footwear", "for Party Looks", "Party Footwear", "Evening Shoes", "Evening Look", "Occasion Style"]],
+        [/boot|shoe|sneaker|slipper/, ["for Cold Winter Days", "Winter Footwear", "for Everyday Wear", "Cold Weather Pick", "Winter Shoes", "Everyday Shoes"]],
+        [/coat|jacket|blazer|vest|bolero/, ["for Cold Winter Days", "Warm Winter Outerwear", "Winter Layering Pick", "Warm Winter Layer", "Winter Outerwear", "Winter Layer", "Warm Layer"]],
+        [/blouse|party top/, ["Elegant Layering Pick", "for Party Outfits", "Elegant Style Pick", "Layering Essential", "Elegant Style"]],
+        [/sweater|cardigan|hoodie|pullover|bodysuit|co-ord/, ["for Cosy Winter Days", "Cosy Winter Layering", "Winter Layering Pick", "Cosy Knit Style", "Winter Essential", "Winter Knit", "Cosy Style"]],
+        [/skirt|trouser|pant|legging|tights/, ["for Winter Outfits", "Winter Outfit Essential", "Cold Weather Style", "Everyday Winter Style", "Winter Outfit Pick", "Winter Style", "Outfit Pick"]],
+        [/scarf|hat|glove|earmuff|balaclava|warmer|sock/, ["for Cold Winter Days", "Cold Weather Essential", "Warm Winter Essential", "Winter Warmth Pick", "Cold Weather Pick", "Winter Warmth", "Warm Pick"]],
+        [/earring|headband|clutch|bag/, ["for Parties & Evenings", "Occasion Accessory", "Party Accessory Pick", "Finishing Touch", "Evening Accessory", "Evening Look", "Party Pick"]],
+        [/pajama|underwear/, ["for Cosy Winter Nights", "Cosy Winter Loungewear", "Warm Loungewear Pick", "Winter Loungewear"]]
+      ];
+      var SEO_PAD_DEFAULT = ["Winter Fashion Essential", "for Winter Outfits", "Seasonal Fashion Pick", "Winter Fashion Pick", "Everyday Style Pick"];
+      function seoStem(w) { return w.slice(-3) === "ies" ? w.slice(0, -3) + "y" : (w.slice(-1) === "s" ? w.slice(0, -1) : w); }
+      function seoDispName(p) {
+        var slug = SLUGS[p.id] || p.id;
+        return SEO_NAME_OVERRIDES[slug] || p.name;
+      }
+      function seoTitle(p) {
+        var disp = seoDispName(p).replace(/\s+/g, " ").trim();
+        var suffix = " — " + money(p.price) + " | OurShop";
+        while (disp.length + suffix.length > 60 && disp.indexOf(" ") !== -1) {
+          disp = disp.slice(0, disp.lastIndexOf(" ")).replace(/[ ,-]+$/, "");
+        }
+        if (disp.length + suffix.length >= 50) return disp + suffix;
+        var low = disp.toLowerCase(), pads = SEO_PAD_DEFAULT, i, j;
+        for (i = 0; i < SEO_PAD_RULES.length; i++) {
+          if (SEO_PAD_RULES[i][0].test(low)) { pads = SEO_PAD_RULES[i][1].concat(SEO_PAD_DEFAULT); break; }
+        }
+        var nameWords = {};
+        (low.match(/[a-z]+/g) || []).forEach(function (w) { nameWords[seoStem(w)] = true; });
+        function padClash(pad) {
+          var words = pad.toLowerCase().match(/[a-z]+/g) || [];
+          for (var k = 0; k < words.length; k++) {
+            if (words[k] !== "for" && words[k] !== "and" && nameWords[seoStem(words[k])]) return true;
+          }
+          return false;
+        }
+        var best = null, bestScore = 999;
+        for (j = 0; j < pads.length; j++) {
+          if (padClash(pads[j])) continue;
+          var cand = disp + " " + pads[j], total = cand.length + suffix.length;
+          if (total >= 50 && total <= 60 && Math.abs(total - 56) < bestScore) {
+            bestScore = Math.abs(total - 56); best = cand;
+          }
+        }
+        if (best) return best + suffix;
+        var sorted = pads.slice().sort(function (a, b) { return a.length - b.length; });
+        cand = disp;
+        for (j = 0; j < sorted.length; j++) {
+          if (!padClash(sorted[j]) && cand.length + 1 + sorted[j].length + suffix.length <= 60) {
+            cand = cand + " " + sorted[j]; break;
+          }
+        }
+        var small = ["Fashion Pick", "Style Essential", "for Winter", "Style", "Look"];
+        for (j = 0; j < small.length && cand.length + suffix.length < 50; j++) {
+          if (cand.toLowerCase().indexOf(small[j].toLowerCase()) === -1 &&
+              cand.length + 1 + small[j].length + suffix.length <= 60) cand = cand + " " + small[j];
+        }
+        return cand + suffix;
+      }
+      function seoDesc(p) {
+        var disp = seoDispName(p).replace(/\s+/g, " ").trim();
+        var short = disp;
+        while (short.length > 38 && short.indexOf(" ") !== -1) short = short.slice(0, short.lastIndexOf(" "));
+        var off = p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0;
+        var intro = short + " at OurShop for " + money(p.price) + (off ? ", " + off + "% off" : "") + ". ";
+        var body = String(p.desc || "").replace(/\s+/g, " ").trim();
+        var extra = (body + " See photos and colour options, then Buy Now continues to the retailer " +
+          "where the final price, shipping options and delivery estimate for your address are shown at checkout.").trim();
+        var closings = [
+          " Buy Now continues to the retailer for checkout.",
+          " Shipping options are shown at retailer checkout.",
+          " Final price confirmed at retailer checkout.",
+          " Buy Now goes to the retailer to order."
+        ];
+        var stopEnd = { a: 1, an: 1, the: 1, with: 1, for: 1, in: 1, on: 1, and: 1, to: 1, of: 1, or: 1, your: 1, its: 1, it: 1 };
+        var best = null, sources = [body, extra];
+        for (var si = 0; si < sources.length; si++) {
+          for (var ci = 0; ci < closings.length; ci++) {
+            var budget = 151 - intro.length - closings[ci].length;
+            if (budget < 30 || !sources[si]) continue;
+            var words = sources[si].split(" "), raw = "";
+            for (var wi = 0; wi < words.length; wi++) {
+              var next = raw ? raw + " " + words[wi] : words[wi];
+              if (next.length > budget) break;
+              raw = next;
+            }
+            if (!raw) continue;
+            var fw = raw.replace(/[ ,;:]+$/, "").split(" ");
+            while (fw.length && stopEnd[fw[fw.length - 1].toLowerCase().replace(/[.,]/g, "")]) fw.pop();
+            var feat = fw.join(" ").replace(/[ ,;:]+$/, "");
+            feat += (raw.length < sources[si].length && feat.slice(-1) !== ".") ? "…" :
+              (feat.slice(-1) !== "." ? "." : "");
+            var cand = intro + feat + closings[ci];
+            if (cand.length >= 140 && cand.length <= 155) return cand;
+            if (!best || Math.abs(cand.length - 148) < Math.abs(best.length - 148)) best = cand;
+          }
+        }
+        return best || (intro + "Buy Now continues to the retailer for checkout.");
+      }
       var HOME_TITLE = document.title;
+      var HOME_DESC = (document.querySelector('meta[name="description"]') || {}).content || "";
       function updatePageMeta(p) {
         var canon = document.querySelector('link[rel="canonical"]');
         var ogUrl = document.querySelector('meta[property="og:url"]');
         var desc = document.querySelector('meta[name="description"]');
         if (p) {
-          document.title = p.name + " — OurShop";
+          document.title = seoTitle(p);
           if (canon) canon.setAttribute("href", productUrl(p));
           if (ogUrl) ogUrl.setAttribute("content", productUrl(p));
-          if (desc) desc.setAttribute("content", p.name + " at OurShop — " + money(p.price) + (p.old > p.price ? " (was " + money(p.old) + ")" : "") + ". Final price confirmed at the retailer.");
+          if (desc) desc.setAttribute("content", seoDesc(p));
         } else {
           document.title = HOME_TITLE;
+          if (desc && HOME_DESC) desc.setAttribute("content", HOME_DESC);
           if (canon) canon.setAttribute("href", SITE_URL + "/");
           if (ogUrl) ogUrl.setAttribute("content", SITE_URL + "/");
         }
