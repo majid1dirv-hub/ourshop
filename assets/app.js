@@ -651,10 +651,17 @@
       function imgUrl(u,size){return u?String(u).replace(/_\d+x\d+q\d+/,"_"+size+"x"+size+"q75"):u;}
       function cardHtml(p, wide, eager) {
         var loved = wishlist.indexOf(p.id) !== -1;
+        /* Majid's decision (23 Dec 2026): clicking the card picture goes
+           straight to the AliExpress affiliate link (new tab), where the
+           shopper picks colour/size. The prerendered /product/<slug>/ pages,
+           sitemap and schema stay for Google; only the card click changed.
+           No affiliate link = picture is not a link and Buy Now stays hidden. */
+        var img = '<img src="' + imgUrl(p.img,350) + '" alt="' + esc(p.alt || p.name) + '" title="' + esc(p.name) + '" width="350" height="350" ' + (eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" data-pid="' + p.id + '" data-cycle="' + esc((p.variants || []).map(function (v) { return imgUrl(v.img,350); }).filter(Boolean).join("|")) + '" />';
+        var media = p.link
+          ? '<a href="' + esc(p.link) + '" target="_blank" rel="sponsored nofollow noopener" data-buy="' + p.id + '" data-buy-loc="product_card_image" aria-label="Buy ' + esc(p.name) + ' on AliExpress" style="display:block">' + img + '</a>'
+          : '<span style="display:block">' + img + '</span>';
         return '<article class="card' + (wide ? " wide-card" : "") + '">' +
-          '<div class="card-media">' +
-            '<a href="/product/' + ((typeof SLUGS !== "undefined" && SLUGS[p.id]) || p.id) + '" data-open="' + p.id + '" aria-label="View ' + esc(p.name) + '" style="display:block">' +
-            '<img src="' + imgUrl(p.img,350) + '" alt="' + esc(p.alt || p.name) + '" title="' + esc(p.name) + '" width="350" height="350" ' + (eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" data-pid="' + p.id + '" data-cycle="' + esc((p.variants || []).map(function (v) { return imgUrl(v.img,350); }).filter(Boolean).join("|")) + '" /></a>' +
+          '<div class="card-media">' + media +
             (p.off > 0 ? '<span class="badge-off">-' + p.off + '%</span>' : '') +
             '<button class="wish-btn' + (loved ? " loved" : "") + '" data-wish="' + p.id + '" aria-label="Save ' + esc(p.name) + ' to wishlist">' + ICONS.heart + '</button>' +
           '</div>' +
@@ -666,14 +673,11 @@
           '</div></article>';
       }
       function bindCards(root) {
-        Array.prototype.forEach.call(root.querySelectorAll("[data-open]"), function (el) {
-          el.addEventListener("click", function (e) { e.preventDefault(); trackEvent("select_item", byId(el.getAttribute("data-open"))); openDetail(el.getAttribute("data-open")); });
-        });
         Array.prototype.forEach.call(root.querySelectorAll("[data-add]"), function (el) {
           el.addEventListener("click", function () { addToCart(el.getAttribute("data-add"), 1); });
         });
         Array.prototype.forEach.call(root.querySelectorAll("[data-buy]"), function (el) {
-          el.addEventListener("click", function (e) { if (el.tagName === "A" && el.getAttribute("href")) { trackEvent("affiliate_outbound_click", byId(el.getAttribute("data-buy")), { link_location: "product_card" }); return; } e.preventDefault(); buyNow(el.getAttribute("data-buy"), 1); });
+          el.addEventListener("click", function (e) { if (el.tagName === "A" && el.getAttribute("href")) { trackEvent("affiliate_outbound_click", byId(el.getAttribute("data-buy")), { link_location: el.getAttribute("data-buy-loc") || "product_card" }); return; } e.preventDefault(); buyNow(el.getAttribute("data-buy"), 1); });
         });
         Array.prototype.forEach.call(root.querySelectorAll("[data-wish]"), function (el) {
           el.addEventListener("click", function () { toggleWish(el.getAttribute("data-wish")); });
@@ -1195,16 +1199,21 @@
       $("dnavShare").addEventListener("click", function () { openShare(null); });
       $("footShare").addEventListener("click", function () { openShare(null); });
       $("detailShare").addEventListener("click", function () { openShare(state.detailId); });
+      /* Banner product click also goes straight to AliExpress (Majid, 23 Dec
+         2026); falls back to scrolling to products if no affiliate link. */
+      function openBannerProduct() {
+        var p = bannerCurrentId && byId(bannerCurrentId);
+        if (p && p.link) { trackEvent("affiliate_outbound_click", p, { link_location: "banner" }); window.open(p.link, "_blank", "noopener"); return true; }
+        return false;
+      }
       $("shopNowBtn").addEventListener("click", function () {
-        if (bannerCurrentId && byId(bannerCurrentId)) { openDetail(bannerCurrentId); return; }
+        if (openBannerProduct()) return;
         showView("home");
         var target = $("winterSection");
         if (target) target.scrollIntoView({ block: "start" });
       });
       var bannerWrap = $("bannerImgWrap");
-      if (bannerWrap) bannerWrap.addEventListener("click", function () {
-        if (bannerCurrentId && byId(bannerCurrentId)) openDetail(bannerCurrentId);
-      });
+      if (bannerWrap) bannerWrap.addEventListener("click", function () { openBannerProduct(); });
       $("seeAllBtn").addEventListener("click", function () {
         state.category = "all"; state.query = ""; $("searchInput").value = "";
         resetFilters(); renderChips(); renderProducts();

@@ -194,7 +194,7 @@
       .card-media { overflow: hidden; }
       .card-media img { transition: transform 0.45s ease, opacity 0.45s ease; width: 100%; aspect-ratio: 1 / 1; height: auto; object-fit: cover; object-position: center; display: block; cursor: pointer; }
       .badge-off {
-        position: absolute; top: 9px; left: 9px; background: #c2410c; color: #fff;
+        position: absolute; top: 9px; left: 9px; background: #c2410c; color: #fff; pointer-events: none;
         font-size: 0.72rem; font-weight: 900; padding: 4px 9px; border-radius: 999px;
       }
       .wish-btn {
