@@ -690,13 +690,11 @@
         var acc=PRODUCTS.filter(function(p){return p.category==="accessories"||/glove|beanie|hat|scarf|earmuff|balaclava|neck|socks|earring/i.test(p.name);});
         var deals=PRODUCTS.slice().sort(function(a,b){return b.off-a.off;}).slice(0,10);
         var catStrip='<section class="mid-cats-sec"><div class="hrow-head"><div><h2>Shop by Category</h2><span class="sub">Jump straight to what you need</span></div><span class="hrow-tag" style="background:linear-gradient(120deg,#c2410c,#c2185b)">All Categories</span></div><div class="mid-cats">'+visibleCats().map(function(c){return '<button class="mid-cat" data-midcat="'+c.key+'"><span class="ic" style="background:'+c.color+'1f;color:'+c.color+'">'+ICONS[c.icon]+'</span>'+esc(c.label)+'</button>';}).join("")+'</div></section>';
-        var benefits='<section class="mid-benefits"><div class="b b1">Seasonal Deals<small>Discounts at retailer</small></div><div class="b b2">New Finds<small>Added regularly</small></div><div class="b b3">Clear Prices<small>Confirmed at retailer</small></div></section>';
         wrap.innerHTML=
           rowHtml("row-winter","Trending Winter Fashion","Warm layers shoppers search for most","Top Winter Finds",winter)+
           rowHtml("row-party","Dresses & Party Looks","Christmas, New Year and evening styles","Party Season",party)+
           catStrip+
           rowHtml("row-foot","Footwear","Boots, sneakers and cosy slippers","Step In Style",foot)+
-          benefits+
           rowHtml("row-acc","Accessories & Warm Extras","Gloves, hats, scarves and more","Finishing Touch",acc)+
           rowHtml("row-deals","Big Discount Deals","The biggest price drops right now","Up to 76% OFF",deals);
         bindCards(wrap);

@@ -27,4 +27,6 @@
       footer p { font-size: 0.85rem; }
       footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: center; margin-bottom: 8px; }
       footer nav a { text-decoration: none; font-size: 0.9rem; }
-    
+      details.faq-item { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; }
+      details.faq-item summary { font-weight: 800; cursor: pointer; color: var(--ink); }
+      details.faq-item p { margin: 9px 0 2px; }
