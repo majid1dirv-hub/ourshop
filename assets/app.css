@@ -160,9 +160,12 @@
 
       /* ---------- Category chips ---------- */
       .chips {
-        display: flex; gap: 14px; overflow-x: auto; padding: 8px 2px 2px;
-        scrollbar-width: none; -webkit-overflow-scrolling: touch;
+        display: flex; flex-wrap: nowrap; gap: 14px; overflow-x: auto; overflow-y: hidden;
+        padding: 8px 2px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+        touch-action: pan-x pan-y; overscroll-behavior-x: contain;
+        scroll-snap-type: x proximity; scroll-behavior: smooth;
       }
+      .chip { scroll-snap-align: start; }
       .chips::-webkit-scrollbar { display: none; }
       .chip {
         flex: 0 0 auto; width: 74px; border: none; background: none; padding: 0;
@@ -269,7 +272,8 @@
       .mid-deals{background:linear-gradient(120deg,#c2410c,#c2185b)}
       .mid-deals button{color:#c2410c}
       .mid-cats-sec{margin-top:24px}
-      .mid-cats{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+      .mid-cats{display:flex;flex-wrap:nowrap;gap:10px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-behavior:smooth}
+      .mid-cat{scroll-snap-align:start}
       .mid-cats::-webkit-scrollbar{display:none}
       .mid-cat{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:74px;padding:12px 6px 10px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow-sm);font-weight:800;font-size:.7rem;color:var(--ink);cursor:pointer}
       .mid-cat .ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center}
@@ -283,9 +287,9 @@
       }
       .cat-banner h3 { margin: 0; font-size: 1.35rem; font-weight: 900; line-height: 1.15; }
       .cat-banner p { margin: 5px 0 0; font-weight: 700; font-size: 0.85rem; opacity: 0.9; }
-      .cat-grid { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 10px; scrollbar-width: none; }
+      .cat-grid { display: flex; flex-wrap: nowrap; gap: 10px; overflow-x: auto; overflow-y: hidden; padding: 4px 2px 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-behavior: smooth; }
       .cat-grid::-webkit-scrollbar { display: none; }
-      .cat-tile { flex: 0 0 auto; min-width: 68px; }
+      .cat-tile { flex: 0 0 auto; width: 92px; min-width: 92px; scroll-snap-align: start; }
       .cat-tile {
         border: 1px solid var(--line); background: var(--surface); border-radius: 18px;
         padding: 10px 4px 8px; display: flex; flex-direction: column; align-items: center; gap: 6px;
@@ -550,7 +554,7 @@
         .card-name { font-size: 1rem; }
         .buy-card-btn { height: 44px; font-size: 0.95rem; }
         .cat-grid { flex-wrap: wrap; overflow-x: visible; }
-        .cat-tile { min-height: 132px; font-size: 0.9rem; }
+        .cat-tile { width: 132px; min-width: 132px; min-height: 132px; font-size: 0.9rem; }
         .cat-tile .ic { width: 60px; height: 60px; border-radius: 18px; }
         .cat-banner { padding: 30px; }
         .cat-banner h3 { font-size: 1.8rem; }
