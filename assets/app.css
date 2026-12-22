@@ -611,6 +611,7 @@
         font-weight: 900; font-size: 0.95rem; min-height: 48px;
       }
       .sticky-buy-bar {
+        visibility: hidden;
         position: fixed; left: 50%; transform: translateX(-50%) translateY(140%);
         bottom: calc(76px + env(safe-area-inset-bottom));
         width: min(448px, calc(100% - 32px)); z-index: 39;
@@ -619,8 +620,11 @@
         border-radius: 18px; padding: 10px 12px;
         box-shadow: var(--shadow); transition: transform .25s ease;
       }
-      .sticky-buy-bar.show { transform: translateX(-50%) translateY(0); }
+      .sticky-buy-bar.show { visibility: visible; transform: translateX(-50%) translateY(0); }
       .sticky-price { font-size: 1.15rem; font-weight: 900; color: var(--ink); white-space: nowrap; }
       .sticky-buy { flex: 1; margin-top: 0; height: 48px; min-height: 48px; }
       body.detail-open main { padding-bottom: 188px; }
       @media (prefers-reduced-motion: reduce) { .sticky-buy-bar { transition: none; } }
+
+      .card-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 700; font-size: .92rem; line-height: 1.3; color: var(--ink); text-decoration: none; min-height: 2.4em; }
+      .affiliate-note { font-size: .8rem; color: var(--muted, #666); margin-top: 8px; }
