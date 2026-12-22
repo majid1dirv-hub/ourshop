@@ -651,7 +651,7 @@
             '<span class="price-row"><span class="price">' + money(p.price) + '</span><span class="price-old">' + money(p.old) + '</span></span>' +
             (p.link
               ? '<a class="buy-card-btn" style="text-decoration:none" href="' + esc(p.link) + '" target="_blank" rel="sponsored nofollow noopener" data-buy="' + p.id + '"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> Buy Now</a>'
-              : '<button class="buy-card-btn" data-buy="' + p.id + '"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> Buy Now</button>') +
+              : '') +
           '</div></article>';
       }
       function bindCards(root) {
@@ -769,7 +769,7 @@
             '<div class="info"><div class="nm">' + esc(p.name) + '</div><div class="pr">' + money(p.price) + '</div>' +
             '<div class="row2">' + (p.link
               ? '<a class="buy-btn" style="margin-top:0;width:auto;padding:0 18px;height:40px;text-decoration:none" href="' + esc(p.link) + '" target="_blank" rel="sponsored nofollow noopener" data-wlink="' + p.id + '">Buy Now</a>'
-              : '<button class="buy-btn" style="margin-top:0;width:auto;padding:0 18px;height:40px" data-wbuy="' + p.id + '">Buy Now</button>') + '</div></div>' +
+              : '') + '</div></div>' +
             '<button class="rm-btn" data-wrm="' + p.id + '" aria-label="Remove from wishlist">' + ICONS.trash + '</button></div>';
         }).join("");
         Array.prototype.forEach.call(wrap.querySelectorAll("[data-wlink]"), function (b) {
@@ -887,6 +887,7 @@
         $("detailOff").textContent = "-" + p.off + "%";
         $("detailName").textContent = p.name;
         $("detailBuy").setAttribute("href", p.link || "#");
+        $("detailBuy").style.display = p.link ? "" : "none";
         $("detailStars").innerHTML = starsHtml(p.rating, p.reviewsFull + " reviews");
         var extra = "";
         if (p.sold) extra += "<b>" + esc(p.sold) + "</b> on the retailer's site.";
