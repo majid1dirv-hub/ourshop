@@ -581,14 +581,13 @@
         });
       }
       function renderCatGrid() {
-        /* Categories section shows ALL categories (Majid, 22 Dec 2026),
-           including empty ones with an honest "Coming soon" label.
+        /* Categories section shows ALL categories in one scrollable line
+           (Majid, 22 Dec 2026): icon + name only, no product-count text.
            Homepage chips/rows still hide empty categories. */
         $("catGrid").innerHTML = ALL_CATS.map(function (c) {
-          var n = PRODUCTS.filter(function (p) { return p.category === c.key; }).length;
           return '<button class="cat-tile' + (state.category === c.key ? " on" : "") + '" data-cat="' + c.key + '">' +
-            '<span class="ic" style="background:' + c.color + '1f;color:' + c.color + '">' + ICONS[c.icon] + '</span>' + esc(c.label) +
-            '<span class="cat-count">' + (n ? n + (n === 1 ? " product" : " products") : "Coming soon") + '</span></button>';
+            '<span class="ic" style="background:' + c.color + '1f;color:' + c.color + '">' + ICONS[c.icon] + '</span>' +
+            '<span class="cat-name">' + esc(c.label) + '</span></button>';
         }).join("");
         Array.prototype.forEach.call($("catGrid").querySelectorAll(".cat-tile"), function (b) {
           b.addEventListener("click", function () {

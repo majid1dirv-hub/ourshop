@@ -289,16 +289,16 @@
       .cat-banner p { margin: 5px 0 0; font-weight: 700; font-size: 0.85rem; opacity: 0.9; }
       .cat-grid { display: flex; flex-wrap: nowrap; gap: 10px; overflow-x: auto; overflow-y: hidden; padding: 4px 2px 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-behavior: smooth; }
       .cat-grid::-webkit-scrollbar { display: none; }
-      .cat-tile { flex: 0 0 auto; width: 92px; min-width: 92px; scroll-snap-align: start; }
+      .cat-tile { flex: 0 0 auto; width: 96px; min-width: 96px; scroll-snap-align: start; }
       .cat-tile {
         border: 1px solid var(--line); background: var(--surface); border-radius: 18px;
-        padding: 10px 4px 8px; display: flex; flex-direction: column; align-items: center; gap: 6px;
-        font-weight: 800; font-size: 0.7rem; color: var(--ink); box-shadow: var(--shadow-sm); min-height: 78px;
+        padding: 12px 6px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center;
+        font-weight: 800; font-size: 0.72rem; line-height: 1.25; color: var(--ink); box-shadow: var(--shadow-sm); min-height: 88px;
       }
       .cat-tile .ic { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; }
       .cat-tile .ic svg { width: 20px; height: 20px; }
       .cat-tile.on { border-color: var(--orange); color: var(--orange-deep); box-shadow: 0 0 0 1.5px var(--orange); background: #fff7ef; }
-      .cat-tile .cat-count { font-size: 0.62rem; font-weight: 700; color: var(--muted); line-height: 1.2; }
+      .cat-tile .cat-name { display: block; }
 
       /* ---------- Product detail ---------- */
       .detail-media { position: relative; background: #fff; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid var(--line); }
@@ -557,8 +557,8 @@
         .wide-card .card-name { font-size: 1.2rem; }
         .card-name { font-size: 1rem; }
         .buy-card-btn { height: 44px; font-size: 0.95rem; }
-        .cat-grid { flex-wrap: wrap; overflow-x: visible; }
-        .cat-tile { width: 132px; min-width: 132px; min-height: 132px; font-size: 0.9rem; }
+        .cat-grid { flex-wrap: nowrap; overflow-x: auto; }
+        .cat-tile { width: 132px; min-width: 132px; min-height: 118px; font-size: 0.9rem; }
         .cat-tile .ic { width: 60px; height: 60px; border-radius: 18px; }
         .cat-banner { padding: 30px; }
         .cat-banner h3 { font-size: 1.8rem; }
