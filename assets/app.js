@@ -659,7 +659,7 @@
             '<button class="wish-btn' + (loved ? " loved" : "") + '" data-wish="' + p.id + '" aria-label="Save ' + esc(p.name) + ' to wishlist">' + ICONS.heart + '</button>' +
           '</div>' +
           '<div class="card-body">' +
-            '<span class="price-row"><span class="price">' + money(p.price) + '</span>' + (p.off > 0 ? '<span class="price-old">' + money(p.old) + '</span>' : '') + '</span>' +
+            '<span class="price-row"><span class="price">' + money(p.price) + '</span>' + (p.off > 0 ? '<span class="price-old">' + money(p.old) + '</span>' : '') + (p.rating > 0 ? '<span class="card-rating" aria-label="Rated ' + p.rating.toFixed(1) + ' out of 5">' + p.rating.toFixed(1) + ' <span class="card-star" aria-hidden="true">★</span></span>' : '') + '</span>' +
             (p.link
               ? '<a class="buy-card-btn" style="text-decoration:none" href="' + esc(p.link) + '" target="_blank" rel="sponsored nofollow noopener" data-buy="' + p.id + '"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> Buy Now</a>'
               : '') +
