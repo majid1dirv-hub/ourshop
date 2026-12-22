@@ -1101,7 +1101,7 @@
         bannerIdx = ((n % bannerSlides.length) + bannerSlides.length) % bannerSlides.length;
         var p = bannerSlides[bannerIdx];
         bannerCurrentId = p.id; var bannerEl = document.querySelector(".banner");
-        if (bannerEl) { bannerEl.classList.remove("g1", "g2", "g3", "g4"); bannerEl.classList.add("g" + ((bannerIdx % 4) + 1)); } var img = $("bannerImg"), title = $("bannerTitle"), sub = $("bannerSub");
+        if (bannerEl) { bannerEl.classList.remove("g1", "g2", "g3", "g4"); bannerEl.classList.add("g" + ((bannerIdx % 4) + 1)); } var img = $("bannerImg"), title = $("bannerTitle"), sub = $("bannerSub"); var img = $("bannerImg"), title = $("bannerTitle"), sub = $("bannerSub");
         if (img) {
           img.style.opacity = "0";
           setTimeout(function () {
