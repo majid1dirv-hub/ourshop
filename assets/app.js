@@ -1056,7 +1056,7 @@
         var cm = /^\/category\/([a-z-]+)\/?$/.exec(location.pathname || "");
         if (cm) { setCategory(cm[1]); showView("home"); return; }
         var qm = /[?&]q=([^&]+)/.exec(location.search || "");
-        if (qm) { state.query = decodeURIComponent(qm[1].replace(/\+/g, " ")); var si = $("searchInput"); if (si) si.value = state.query; renderProducts(); return; }
+        if (qm) { state.query = decodeURIComponent(qm[1].replace(/\+/g, " ")); var si = $("searchInput"); if (si) si.value = state.query; var sf2 = $("searchForm"); if (sf2) sf2.classList.add("open"); var sb2 = $("headSearchBtn"); if (sb2) sb2.setAttribute("aria-expanded", "true"); renderProducts(); return; }
 
         var m = /^\/product\/([a-z0-9-]+)\/?$/.exec(location.pathname || "") ||
                 /^#product-([a-z0-9-]+)$/.exec(location.hash || "");
@@ -1132,7 +1132,35 @@
       Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (b) {
         b.addEventListener("click", function () { showView(b.getAttribute("data-go")); });
       });
-      $("headFavBtn").addEventListener("click", function () { showView("wishlist"); });
+      (function () {
+        var btn = $("headSearchBtn") || $("headFavBtn");
+        var form = $("searchForm");
+        if (!btn || !form) return;
+        /* Older prerendered pages still carry the heart button; turn it
+           into the search toggle (wishlist lives in the bottom nav). */
+        if (btn.id === "headFavBtn") {
+          btn.id = "headSearchBtn";
+          btn.setAttribute("aria-label", "Search products");
+          btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>';
+        }
+        btn.setAttribute("aria-expanded", "false");
+        btn.setAttribute("aria-controls", "searchForm");
+        btn.addEventListener("click", function () {
+          var open = form.classList.contains("open");
+          if (open) {
+            form.classList.remove("open");
+            btn.setAttribute("aria-expanded", "false");
+          } else {
+            if (state.view === "detail") showView("home");
+            form.classList.add("open");
+            btn.setAttribute("aria-expanded", "true");
+            var si = $("searchInput"); if (si) si.focus();
+          }
+        });
+        form.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") { form.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); btn.focus(); }
+        });
+      })();
       $("bellBtn").addEventListener("click", function () { openSheet("notifSheet"); $("bellDot").hidden = true; });
       $("nav-share").addEventListener("click", function () { openShare(null); });
       $("dnavShare").addEventListener("click", function () { openShare(null); });

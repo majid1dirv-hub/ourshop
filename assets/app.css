@@ -88,10 +88,13 @@
       }
       .icon-btn .dot[hidden] { display: none; }
       .searchbar {
-        margin-top: 10px; display: flex; align-items: center; gap: 8px;
+        margin-top: 10px; display: none; align-items: center; gap: 8px;
         background: var(--surface); border-radius: 999px; padding: 5px;
         box-shadow: 0 6px 18px rgba(0,0,0,0.14);
       }
+      .searchbar.open { display: flex; animation: searchDrop .25s ease; }
+      @keyframes searchDrop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .searchbar.open { animation: none; } }
       .searchbar svg.lead { display: none; }
       .searchbar .search-go { order: 1; }
       .searchbar input { order: 2; padding-left: 12px; }
@@ -524,8 +527,8 @@
         .logo { order: 1; flex: 0 0 auto; }
         .logo-badge { width: 48px; height: 48px; border-radius: 14px; }
         .logo-name { font-size: 1.6rem; }
-        .searchbar { order: 2; flex: 1 1 380px; max-width: 580px; margin: 0 auto; }
-        #bellBtn { order: 3; }
+        .searchbar.open { order: 2; flex: 1 1 380px; max-width: 580px; margin: 0 auto; }
+        #headSearchBtn, #headFavBtn { order: 3; }
         #bellBtn { order: 4; }
         .topnav {
           order: 5; flex-basis: 100%; display: flex; gap: 6px; align-items: center;
