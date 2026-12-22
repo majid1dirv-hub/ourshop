@@ -652,3 +652,28 @@
         .card-body .price-old { font-size: 0.74rem; }
         .card-rating { font-size: 0.8rem; }
       }
+
+      /* ---------- Professional Buy Now (Majid, 23 Dec 2026) ---------- */
+      .buy-card-btn, .buy-btn {
+        background: linear-gradient(92deg, #ea580c 0%, #db2777 52%, #7c3aed 100%);
+        color: #fff; text-decoration: none; letter-spacing: 0.01em;
+        box-shadow: 0 6px 16px rgba(219, 39, 119, 0.32), inset 0 1px 0 rgba(255,255,255,0.28);
+        transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+        -webkit-tap-highlight-color: transparent; cursor: pointer;
+      }
+      .buy-card-btn { height: 46px; min-height: 46px; font-size: 0.92rem; gap: 8px; }
+      .buy-card-btn svg, .buy-btn svg { width: 18px; height: 18px; flex: 0 0 auto; }
+      .buy-btn { min-height: 48px; }
+      .sticky-buy { height: 50px; min-height: 50px; font-size: 1rem; }
+      @media (hover: hover) {
+        .buy-card-btn:hover, .buy-btn:hover {
+          filter: brightness(1.07); transform: translateY(-1px);
+          box-shadow: 0 9px 20px rgba(219, 39, 119, 0.38), inset 0 1px 0 rgba(255,255,255,0.28);
+        }
+      }
+      .buy-card-btn:active, .buy-btn:active { transform: scale(0.97); filter: brightness(0.96); box-shadow: 0 3px 9px rgba(219, 39, 119, 0.3); }
+      .buy-card-btn:focus-visible, .buy-btn:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+      @media (prefers-reduced-motion: reduce) {
+        .buy-card-btn, .buy-btn { transition: none; }
+        .buy-card-btn:hover, .buy-btn:hover, .buy-card-btn:active, .buy-btn:active { transform: none; }
+      }

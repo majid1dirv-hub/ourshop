@@ -668,7 +668,7 @@
           '<div class="card-body">' +
             '<span class="price-row"><span class="price">' + money(p.price) + '</span>' + (p.off > 0 ? '<span class="price-old">' + money(p.old) + '</span>' : '') + (p.rating > 0 ? '<span class="card-rating" aria-label="Rated ' + p.rating.toFixed(1) + ' out of 5">' + p.rating.toFixed(1) + ' <span class="card-star" aria-hidden="true">★</span></span>' : '') + '</span>' +
             (p.link
-              ? '<a class="buy-card-btn" style="text-decoration:none" href="' + esc(p.link) + '" target="_blank" rel="sponsored nofollow noopener" data-buy="' + p.id + '"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> Buy Now</a>'
+              ? '<a class="buy-card-btn" style="text-decoration:none" href="' + esc(p.link) + '" target="_blank" rel="sponsored nofollow noopener" data-buy="' + p.id + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg> Buy Now</a>'
               : '') +
           '</div></article>';
       }
@@ -785,7 +785,7 @@
             '<img src="' + imgUrl(p.img,220) + '" alt="' + esc(p.alt || p.name) + '" title="' + esc(p.name) + '" width="220" height="220" loading="lazy" decoding="async" data-pid="' + p.id + '" />' +
             '<div class="info"><div class="nm">' + esc(p.name) + '</div><div class="pr">' + money(p.price) + '</div>' +
             '<div class="row2">' + (p.link
-              ? '<a class="buy-btn" style="margin-top:0;width:auto;padding:0 18px;height:40px;text-decoration:none" href="' + esc(p.link) + '" target="_blank" rel="sponsored nofollow noopener" data-wlink="' + p.id + '">Buy Now</a>'
+              ? '<a class="buy-btn" style="margin-top:0;width:auto;padding:0 18px;height:44px;min-height:44px;text-decoration:none" href="' + esc(p.link) + '" target="_blank" rel="sponsored nofollow noopener" data-wlink="' + p.id + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg> Buy Now</a>'
               : '') + '</div></div>' +
             '<button class="rm-btn" data-wrm="' + p.id + '" aria-label="Remove from wishlist">' + ICONS.trash + '</button></div>';
         }).join("");
