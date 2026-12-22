@@ -649,14 +649,15 @@
           '<div class="card-media">' +
             '<a href="/product/' + ((typeof SLUGS !== "undefined" && SLUGS[p.id]) || p.id) + '" data-open="' + p.id + '" aria-label="View ' + esc(p.name) + '" style="display:block">' +
             '<img src="' + imgUrl(p.img,350) + '" alt="' + esc(p.alt) + '" width="350" height="350" ' + (eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" data-pid="' + p.id + '" data-cycle="' + esc((p.variants || []).map(function (v) { return imgUrl(v.img,350); }).filter(Boolean).join("|")) + '" /></a>' +
-            '<span class="badge-off">-' + p.off + '%</span>' +
+            (p.off > 0 ? '<span class="badge-off">-' + p.off + '%</span>' : '') +
             '<button class="wish-btn' + (loved ? " loved" : "") + '" data-wish="' + p.id + '" aria-label="Save ' + esc(p.name) + ' to wishlist">' + ICONS.heart + '</button>' +
           '</div>' +
           '<div class="card-body">' +
-            '<span class="stars">' + starsHtml(p.rating, p.reviews) + '</span>' +
+            '<a class="card-name" href="/product/' + ((typeof SLUGS !== "undefined" && SLUGS[p.id]) || p.id) + '" data-open="' + p.id + '">' + esc(p.name) + '</a>' +
+            (p.rating > 0 && p.reviews && p.reviews !== "0" ? '<span class="stars">' + starsHtml(p.rating, p.reviews) + '</span>' : '') +
             (p.sold ? '<span class="sold-line">' + esc(p.sold) + '</span>' : '') +
             (wide ? '<span class="stock-pill">● In Stock</span>' : '') +
-            '<span class="price-row"><span class="price">' + money(p.price) + '</span><span class="price-old">' + money(p.old) + '</span></span>' +
+            '<span class="price-row"><span class="price">' + money(p.price) + '</span>' + (p.off > 0 ? '<span class="price-old">' + money(p.old) + '</span>' : '') + '</span>' +
             (p.link
               ? '<a class="buy-card-btn" style="text-decoration:none" href="' + esc(p.link) + '" target="_blank" rel="sponsored nofollow noopener" data-buy="' + p.id + '"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> Buy Now</a>'
               : '') +
@@ -903,7 +904,7 @@
         var sb = $("stickyBuy");
         if (sb) { sb.setAttribute("href", p.link || "#"); sb.style.display = p.link ? "" : "none"; }
         var sbp = $("stickyPrice"); if (sbp) sbp.textContent = money(p.price);
-        $("detailStars").innerHTML = starsHtml(p.rating, p.reviewsFull + " reviews");
+        var _ds = $("detailStars"); if (p.rating > 0 && p.reviewsFull && p.reviewsFull !== "0") { _ds.style.display = ""; _ds.innerHTML = starsHtml(p.rating, p.reviewsFull + " reviews"); } else { _ds.style.display = "none"; _ds.innerHTML = ""; }
         var extra = "";
         if (p.sold) extra += "<b>" + esc(p.sold) + "</b> on the retailer's site.";
         if (p.welcome) extra += " New shoppers: <b>Welcome deal $" + p.welcome + "</b> (max 1 pc) may apply on the retailer's site — the regular price above is the standard listing price.";
@@ -913,7 +914,10 @@
         $("detailDesc").textContent = _dd;
         $("detailPrice").textContent = money(p.price);
         $("detailOld").textContent = money(p.old);
+        $("detailOld").style.display = p.off > 0 ? "" : "none";
         $("detailOffPill").textContent = p.off + "% OFF";
+        $("detailOffPill").style.display = p.off > 0 ? "" : "none";
+        var _do = $("detailOff"); if (_do) _do.style.display = p.off > 0 ? "" : "none";
         renderDetailSwatches();
         syncDetailWish();
         try { var pu = "/product/" + (SLUGS[id] || id) + "/"; if (location.pathname !== pu) history.pushState(null, "", pu); } catch (e) {}
@@ -1025,11 +1029,11 @@
         bomber: "puffer-jacket", cardigan: "knitted-cardigan", socks: "thermal-socks",
         beanie: "winter-beanie", sneakers: "sneakers", pajamas: "thermal-pajamas", polo: "polo-shirt"
       };
-      var STORE_SHARE_TEXT = "Big Sale — Up to 50% OFF at OurShop — Shop Smart, Live Better: " + SITE_URL + "/";
+      var STORE_SHARE_TEXT = "OurShop — Shop Smart, Live Better. Seasonal deals, final price confirmed at the retailer: " + SITE_URL + "/";
       function productUrl(p) { return SITE_URL + "/product/" + (SLUGS[p.id] || p.id) + "/"; }
       function productShareText(p) {
-        return p.name + " — " + money(p.price) + " (was " + money(p.old) + ", -" + p.off + "% OFF)" +
-          " — Big Sale Up to 50% OFF at OurShop — Shop now: " + productUrl(p);
+        return p.name + " — " + money(p.price) + (p.off > 0 ? " (was " + money(p.old) + ", -" + p.off + "% OFF)" : "") +
+          " — final price confirmed at the retailer. Shop now: " + productUrl(p);
       }
       var shareCtx = null; // product id when sharing a product, null for the whole store
       function currentShare() {
@@ -1063,7 +1067,7 @@
           document.title = p.name + " — OurShop";
           if (canon) canon.setAttribute("href", productUrl(p));
           if (ogUrl) ogUrl.setAttribute("content", productUrl(p));
-          if (desc) desc.setAttribute("content", p.name + " at OurShop — " + money(p.price) + (p.old > p.price ? " (was " + money(p.old) + ")" : "") + ". Big Sale up to 50% OFF.");
+          if (desc) desc.setAttribute("content", p.name + " at OurShop — " + money(p.price) + (p.old > p.price ? " (was " + money(p.old) + ")" : "") + ". Final price confirmed at the retailer.");
         } else {
           document.title = HOME_TITLE;
           if (canon) canon.setAttribute("href", SITE_URL + "/");
@@ -1396,6 +1400,7 @@
          never blocks rendering or covers Buy Now during first interaction. */
       window.addEventListener("load", function () {
         setTimeout(function () {
+          try { if (localStorage.getItem("ourshop-consent") !== "accepted") return; } catch (e) { return; }
           var s = document.createElement("script");
           s.dataset.zone = "12441510";
           s.src = "https://nap5k.com/tag.min.js";
@@ -1406,5 +1411,17 @@
     
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  var _consent = null; try { _consent = localStorage.getItem('ourshop-consent'); } catch (e) {}
+  gtag('consent', 'default', { ad_storage: _consent === 'accepted' ? 'granted' : 'denied', analytics_storage: _consent === 'accepted' ? 'granted' : 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
   gtag('js', new Date());
   gtag('config', 'G-CDBZGZKLK9');
+  if (!_consent) {
+    var _cb = document.createElement('div');
+    _cb.setAttribute('role', 'region'); _cb.setAttribute('aria-label', 'Cookie consent');
+    _cb.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;background:#1d1430;color:#fff;border-radius:16px;padding:14px 16px;font-size:.9rem;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:520px;margin:0 auto';
+    _cb.innerHTML = '<p style="margin:0 0 10px">We use Google Analytics and advertising cookies only with your consent. Shopping works either way. <a href="/privacy/" style="color:#ffb37a">Privacy Policy</a></p><div style="display:flex;gap:10px"><button id="consentAccept" style="flex:1;min-height:44px;border:0;border-radius:999px;background:#ff7a1a;color:#fff;font-weight:800">Accept</button><button id="consentReject" style="flex:1;min-height:44px;border:1px solid #ffffff66;border-radius:999px;background:transparent;color:#fff;font-weight:800">Reject</button></div>';
+    document.body.appendChild(_cb);
+    var _choose = function (v) { try { localStorage.setItem('ourshop-consent', v); } catch (e) {} gtag('consent', 'update', { ad_storage: v === 'accepted' ? 'granted' : 'denied', analytics_storage: v === 'accepted' ? 'granted' : 'denied' }); _cb.remove(); };
+    document.getElementById('consentAccept').addEventListener('click', function () { _choose('accepted'); });
+    document.getElementById('consentReject').addEventListener('click', function () { _choose('rejected'); });
+  }
