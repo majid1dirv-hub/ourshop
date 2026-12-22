@@ -689,19 +689,15 @@
         var foot=PRODUCTS.filter(function(p){return p.category==="footwear"||/boot|sneaker|slipper|shoe/i.test(p.name);});
         var acc=PRODUCTS.filter(function(p){return p.category==="accessories"||/glove|beanie|hat|scarf|earmuff|balaclava|neck|socks|earring/i.test(p.name);});
         var deals=PRODUCTS.slice().sort(function(a,b){return b.off-a.off;}).slice(0,10);
-        var partyPromo='<section class="mid-promo mid-party"><h3>Party Season Edit</h3><p>Christmas sweaters, New Year dresses and evening looks — the styles everyone is searching for right now.</p><button data-scrollto=".row-party">Shop Party Looks</button></section>';
         var catStrip='<section class="mid-cats-sec"><div class="hrow-head"><div><h2>Shop by Category</h2><span class="sub">Jump straight to what you need</span></div><span class="hrow-tag" style="background:linear-gradient(120deg,#c2410c,#c2185b)">All Categories</span></div><div class="mid-cats">'+visibleCats().map(function(c){return '<button class="mid-cat" data-midcat="'+c.key+'"><span class="ic" style="background:'+c.color+'1f;color:'+c.color+'">'+ICONS[c.icon]+'</span>'+esc(c.label)+'</button>';}).join("")+'</div></section>';
         var benefits='<section class="mid-benefits"><div class="b b1">Seasonal Deals<small>Discounts at retailer</small></div><div class="b b2">New Finds<small>Added regularly</small></div><div class="b b3">Clear Prices<small>Confirmed at retailer</small></div></section>';
-        var dealsPromo='<section class="mid-promo mid-deals"><h3>Biggest Price Drops</h3><p>Hand-picked deals with the deepest discounts on OurShop today — before they are gone.</p><button data-scrollto=".row-deals">See the Deals</button></section>';
         wrap.innerHTML=
           rowHtml("row-winter","Trending Winter Fashion","Warm layers shoppers search for most","Top Winter Finds",winter)+
-          partyPromo+
           rowHtml("row-party","Dresses & Party Looks","Christmas, New Year and evening styles","Party Season",party)+
           catStrip+
           rowHtml("row-foot","Footwear","Boots, sneakers and cosy slippers","Step In Style",foot)+
           benefits+
           rowHtml("row-acc","Accessories & Warm Extras","Gloves, hats, scarves and more","Finishing Touch",acc)+
-          dealsPromo+
           rowHtml("row-deals","Big Discount Deals","The biggest price drops right now","Up to 76% OFF",deals);
         bindCards(wrap);
         Array.prototype.forEach.call(wrap.querySelectorAll("[data-scrollto]"),function(b){b.addEventListener("click",function(){var t=document.querySelector(b.getAttribute("data-scrollto"));if(t)t.scrollIntoView({behavior:"smooth",block:"start"});});});
