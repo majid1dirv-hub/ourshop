@@ -128,7 +128,7 @@
       .banner {
         position: relative; overflow: hidden; border-radius: 24px;
         background: var(--grad-banner); color: #fff;
-        padding: 14px 18px; min-height: 140px;
+        padding: 12px 16px; min-height: 118px; margin-top: 10px;
         display: flex; align-items: center; box-shadow: var(--shadow);
       }
       .banner::after {
@@ -136,21 +136,21 @@
         border-radius: 50%; background: rgba(255, 190, 40, 0.5); filter: blur(2px);
       }
       .banner-text { position: relative; z-index: 2; max-width: 56%; }
-      .banner-text .big { font-size: 2rem; font-weight: 900; line-height: 1.02; }
-      .banner-text .up { font-size: 1.15rem; font-weight: 800; margin-top: 4px; }
+      .banner-text .big { font-size: 1.45rem; font-weight: 900; line-height: 1.02; }
+      .banner-text .up { font-size: 0.82rem; font-weight: 700; margin-top: 3px; line-height: 1.25; opacity: .95; }
       .banner-text .up b { color: #ffd21f; font-size: 1.7rem; font-weight: 900; }
       .shop-now {
-        margin-top: 10px; border: none; border-radius: 999px; padding: 0 18px; height: 40px;
+        margin-top: 8px; border: none; border-radius: 999px; padding: 0 16px; height: 34px;
         background: #ffd21f; color: #4c1d05; font-weight: 900; font-size: 0.92rem;
         display: inline-flex; align-items: center; gap: 7px;
       }
       .shop-now svg { width: 16px; height: 16px; }
       .banner-img {
-        position: absolute; z-index: 1; right: 10px; bottom: 12px; width: 47%;
+        position: absolute; z-index: 1; right: 10px; bottom: 10px; width: 42%; cursor: pointer;
         background: #fff; border-radius: 18px; padding: 8px;
         box-shadow: 0 14px 26px rgba(0,0,0,0.28);
       }
-      .banner-img img { width: 100%; height: 120px; object-fit: cover; border-radius: 12px; }
+      .banner-img img { width: 100%; height: 92px; transition: opacity .45s ease; object-fit: cover; border-radius: 12px; }
       .banner-dots { display: flex; gap: 6px; justify-content: center; margin-top: 9px; }
       .banner-dots span { width: 8px; height: 8px; border-radius: 999px; background: var(--line); }
       .banner-dots span.on { width: 22px; background: var(--orange); }
@@ -541,14 +541,14 @@
         .topnav-note { color: rgba(255, 255, 255, 0.88); font-weight: 700; font-size: 0.85rem; }
         main { padding: 30px 34px 56px; }
         nav.bottom { display: none; }
-        .banner { min-height: 250px; padding: 38px 44px; border-radius: 28px; }
+        .banner { min-height: 190px; padding: 28px 40px; border-radius: 28px; }
         .banner-text { max-width: 52%; }
-        .banner-text .big { font-size: 3.4rem; }
-        .banner-text .up { font-size: 1.5rem; }
+        .banner-text .big { font-size: 2.6rem; }
+        .banner-text .up { font-size: 1.1rem; }
         .banner-text .up b { font-size: 2.3rem; }
         .shop-now { height: 46px; padding: 0 24px; font-size: 1rem; }
         .banner-img { width: 36%; right: 34px; bottom: 22px; }
-        .banner-img img { height: 176px; }
+        .banner-img img { height: 140px; }
         .chips { justify-content: center; flex-wrap: wrap; overflow-x: visible; gap: 20px; padding-top: 20px; }
         .chip { width: 96px; font-size: 0.85rem; }
         .chip .ic { width: 66px; height: 66px; border-radius: 22px; }
@@ -601,13 +601,13 @@
     
 
       /* Stage 4: visible hero heading + loading skeleton */
-      .hero-h1{font-size:1.45rem;font-weight:900;line-height:1.15;margin:14px 2px 4px}
-      .hero-sub{margin:0 2px 12px;color:var(--muted);font-weight:700;font-size:.9rem}
+      .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+      
       .skel-card{flex:0 0 46%;scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px;box-sizing:border-box}
       .skel-img{aspect-ratio:1;border-radius:12px;background:linear-gradient(100deg,var(--surface-2) 40%,var(--line) 50%,var(--surface-2) 60%);background-size:200% 100%;animation:skel 1.2s infinite}
       .skel-line{height:12px;border-radius:6px;margin-top:10px;background:var(--surface-2)}
       .skel-line.short{width:55%}
       .skel-btn{height:38px;border-radius:999px;margin-top:12px;background:var(--surface-2)}
       @keyframes skel{to{background-position:-200% 0}}
-      @media(min-width:760px){.skel-card{flex-basis:23%}.hero-h1{font-size:1.9rem}}
+      @media(min-width:760px){.skel-card{flex-basis:23%}}
       @media(prefers-reduced-motion:reduce){.skel-img{animation:none}}

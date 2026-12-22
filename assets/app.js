@@ -444,6 +444,7 @@
             if (byId(state.detailId)) openDetail(state.detailId);
             else showView("home");
           }
+          startBannerRotation();
           routeFromHash();
         }).catch(function () { if (timer) clearTimeout(timer); /* fetch failed: built-ins stay */ });
       }
@@ -1077,6 +1078,56 @@
         }
       }
 
+
+      /* ---------------- Rotating hero banner ---------------- */
+      var bannerSlides = [], bannerIdx = 0, bannerTimer = null, bannerCurrentId = null;
+      function buildBannerSlides() {
+        var sorted = PRODUCTS.slice().sort(function (a, b) { return (b.off || 0) - (a.off || 0); });
+        var picked = [], seenCat = {};
+        for (var i = 0; i < sorted.length && picked.length < 5; i++) {
+          var p = sorted[i];
+          if (!p.img || seenCat[p.category]) continue;
+          seenCat[p.category] = 1; picked.push(p);
+        }
+        for (var k = 0; k < sorted.length && picked.length < 5; k++) {
+          if (sorted[k].img && picked.indexOf(sorted[k]) < 0) picked.push(sorted[k]);
+        }
+        bannerSlides = picked;
+        var dots = $("bannerDots");
+        if (dots) dots.innerHTML = picked.map(function (_, n) { return '<span' + (n === 0 ? ' class="on"' : '') + '></span>'; }).join("");
+      }
+      function showBannerSlide(n) {
+        if (!bannerSlides.length) return;
+        bannerIdx = ((n % bannerSlides.length) + bannerSlides.length) % bannerSlides.length;
+        var p = bannerSlides[bannerIdx];
+        bannerCurrentId = p.id;
+        var img = $("bannerImg"), title = $("bannerTitle"), sub = $("bannerSub");
+        if (img) {
+          img.style.opacity = "0";
+          setTimeout(function () {
+            img.src = imgUrl(p.img, 480);
+            img.alt = p.alt || p.name;
+            img.style.opacity = "1";
+          }, 220);
+        }
+        if (title) title.textContent = bannerIdx === 0 ? "Seasonal Deals" : p.name;
+        if (sub) sub.textContent = bannerIdx === 0
+          ? "Hand-picked finds — final price confirmed at the retailer"
+          : money(p.price) + (p.off ? "  ·  " + p.off + "% off at retailer" : "");
+        var dots = $("bannerDots");
+        if (dots) Array.prototype.forEach.call(dots.children, function (d, i) { d.className = i === bannerIdx ? "on" : ""; });
+      }
+      function startBannerRotation() {
+        buildBannerSlides();
+        if (bannerSlides.length < 2) return;
+        showBannerSlide(0);
+        if (bannerTimer) clearInterval(bannerTimer);
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        bannerTimer = setInterval(function () {
+          if (state.view === "home" && !document.hidden) showBannerSlide(bannerIdx + 1);
+        }, 4000);
+      }
+
       /* ---------------- Events ---------------- */
       Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (b) {
         b.addEventListener("click", function () { showView(b.getAttribute("data-go")); });
@@ -1088,9 +1139,14 @@
       $("footShare").addEventListener("click", function () { openShare(null); });
       $("detailShare").addEventListener("click", function () { openShare(state.detailId); });
       $("shopNowBtn").addEventListener("click", function () {
+        if (bannerCurrentId && byId(bannerCurrentId)) { openDetail(bannerCurrentId); return; }
         showView("home");
         var target = $("winterSection");
         if (target) target.scrollIntoView({ block: "start" });
+      });
+      var bannerWrap = $("bannerImgWrap");
+      if (bannerWrap) bannerWrap.addEventListener("click", function () {
+        if (bannerCurrentId && byId(bannerCurrentId)) openDetail(bannerCurrentId);
       });
       $("seeAllBtn").addEventListener("click", function () {
         state.category = "all"; state.query = ""; $("searchInput").value = "";
@@ -1235,6 +1291,7 @@
       window.addEventListener("hashchange", routeFromHash);
       window.addEventListener("popstate", routeFromHash);
       routeFromHash();
+      startBannerRotation();
       /* Built-in catalogue is already on screen; swap in live Supabase
          products if the backend returns any. */
       loadBackendProducts();
