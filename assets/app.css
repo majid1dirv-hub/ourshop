@@ -128,7 +128,7 @@
       .banner {
         position: relative; overflow: hidden; border-radius: 24px;
         background: var(--grad-banner); color: #fff;
-        padding: 12px 16px; min-height: 118px; margin-top: 10px;
+        padding: 12px 16px; min-height: 96px; margin-top: 10px;
         display: flex; align-items: center; box-shadow: var(--shadow);
       }
       .banner::after {
@@ -136,12 +136,12 @@
         border-radius: 50%; background: rgba(255, 190, 40, 0.5); filter: blur(2px);
       }
       .banner-text { position: relative; z-index: 2; max-width: 56%; }
-      .banner-text .big { font-size: 1.45rem; font-weight: 900; line-height: 1.02; }
+      .banner-text .big { font-size: 1.15rem; font-weight: 900; line-height: 1.02; }
       .banner-text .up { font-size: 0.82rem; font-weight: 700; margin-top: 3px; line-height: 1.25; opacity: .95; }
-      .banner-text .up b { color: #ffd21f; font-size: 1.7rem; font-weight: 900; }
+      .banner-text .up b { color: #ffd21f; font-size: 1.35rem; font-weight: 900; }
       .shop-now {
-        margin-top: 8px; border: none; border-radius: 999px; padding: 0 16px; height: 34px;
-        background: #ffd21f; color: #4c1d05; font-weight: 900; font-size: 0.92rem;
+        margin-top: 6px; border: none; border-radius: 999px; padding: 0 12px; height: 28px;
+        background: #ffd21f; color: #4c1d05; font-weight: 900; font-size: 0.82rem;
         display: inline-flex; align-items: center; gap: 7px;
       }
       .shop-now svg { width: 16px; height: 16px; }
@@ -150,8 +150,8 @@
         background: #fff; border-radius: 18px; padding: 8px;
         box-shadow: 0 14px 26px rgba(0,0,0,0.28);
       }
-      .banner-img img { width: 100%; height: 92px; transition: opacity .45s ease; object-fit: cover; border-radius: 12px; }
-      .banner-dots { display: flex; gap: 6px; justify-content: center; margin-top: 9px; }
+      .banner-img img { width: 100%; height: 72px; transition: opacity .45s ease; object-fit: cover; border-radius: 12px; }
+      .banner.g1 { background: linear-gradient(115deg, #4c1d95, #7c3aed 55%, #a855f7); } .banner.g2 { background: linear-gradient(115deg, #9a3412, #ea580c 55%, #f59e0b); } .banner.g3 { background: linear-gradient(115deg, #9d174d, #db2777 55%, #f472b6); } .banner.g4 { background: linear-gradient(115deg, #115e59, #0d9488 55%, #2dd4bf); } .banner-dots { display: flex; gap: 6px; justify-content: center; margin-top: 9px; }
       .banner-dots span { width: 8px; height: 8px; border-radius: 999px; background: var(--line); }
       .banner-dots span.on { width: 22px; background: var(--orange); }
 
@@ -601,7 +601,7 @@
     
 
       /* Stage 4: visible hero heading + loading skeleton */
-      .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+      .sr-only{position:absolute !important;width:1px !important;height:1px !important;padding:0;margin:-1px;overflow:hidden !important;clip:rect(0,0,0,0);clip-path:inset(50%) !important;white-space:nowrap !important;border:0}
       
       .skel-card{flex:0 0 46%;scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px;box-sizing:border-box}
       .skel-img{aspect-ratio:1;border-radius:12px;background:linear-gradient(100deg,var(--surface-2) 40%,var(--line) 50%,var(--surface-2) 60%);background-size:200% 100%;animation:skel 1.2s infinite}
