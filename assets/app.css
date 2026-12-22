@@ -198,7 +198,7 @@
         font-size: 0.72rem; font-weight: 900; padding: 4px 9px; border-radius: 999px;
       }
       .wish-btn {
-        position: absolute; bottom: 8px; right: 6px; width: 36px; height: 36px; border: none;
+        position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border: none;
         border-radius: 50%; background: rgba(255,255,255,0.92); color: #8d84a8;
         display: grid; place-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.12);
       }
@@ -636,3 +636,9 @@
 
       .card-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 700; font-size: .92rem; line-height: 1.3; color: var(--ink); text-decoration: none; min-height: 2.4em; }
       .affiliate-note { font-size: .8rem; color: var(--muted, #666); margin-top: 8px; }
+
+      /* ---------- Compact picture card (Majid, 23 Dec 2026) ---------- */
+      .card-body { padding: 8px 10px 10px; gap: 6px; }
+      .card-body .price-row { margin: 0; flex-wrap: nowrap; }
+      .buy-card-btn { white-space: nowrap; }
+      .wish-btn { top: 8px; right: 8px; bottom: auto; }

@@ -654,15 +654,11 @@
         return '<article class="card' + (wide ? " wide-card" : "") + '">' +
           '<div class="card-media">' +
             '<a href="/product/' + ((typeof SLUGS !== "undefined" && SLUGS[p.id]) || p.id) + '" data-open="' + p.id + '" aria-label="View ' + esc(p.name) + '" style="display:block">' +
-            '<img src="' + imgUrl(p.img,350) + '" alt="' + esc(p.alt) + '" width="350" height="350" ' + (eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" data-pid="' + p.id + '" data-cycle="' + esc((p.variants || []).map(function (v) { return imgUrl(v.img,350); }).filter(Boolean).join("|")) + '" /></a>' +
+            '<img src="' + imgUrl(p.img,350) + '" alt="' + esc(p.alt || p.name) + '" title="' + esc(p.name) + '" width="350" height="350" ' + (eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" data-pid="' + p.id + '" data-cycle="' + esc((p.variants || []).map(function (v) { return imgUrl(v.img,350); }).filter(Boolean).join("|")) + '" /></a>' +
             (p.off > 0 ? '<span class="badge-off">-' + p.off + '%</span>' : '') +
             '<button class="wish-btn' + (loved ? " loved" : "") + '" data-wish="' + p.id + '" aria-label="Save ' + esc(p.name) + ' to wishlist">' + ICONS.heart + '</button>' +
           '</div>' +
           '<div class="card-body">' +
-            '<a class="card-name" href="/product/' + ((typeof SLUGS !== "undefined" && SLUGS[p.id]) || p.id) + '" data-open="' + p.id + '">' + esc(p.name) + '</a>' +
-            (p.rating > 0 && p.reviews && p.reviews !== "0" ? '<span class="stars">' + starsHtml(p.rating, p.reviews) + '</span>' : '') +
-            (p.sold ? '<span class="sold-line">' + esc(p.sold) + '</span>' : '') +
-            (wide ? '<span class="stock-pill">● In Stock</span>' : '') +
             '<span class="price-row"><span class="price">' + money(p.price) + '</span>' + (p.off > 0 ? '<span class="price-old">' + money(p.old) + '</span>' : '') + '</span>' +
             (p.link
               ? '<a class="buy-card-btn" style="text-decoration:none" href="' + esc(p.link) + '" target="_blank" rel="sponsored nofollow noopener" data-buy="' + p.id + '"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> Buy Now</a>'
@@ -782,7 +778,7 @@
           var p = byId(id);
           if (!p) return "";
           return '<div class="cart-item">' +
-            '<img src="' + imgUrl(p.img,220) + '" alt="' + esc(p.alt) + '" width="220" height="220" loading="lazy" decoding="async" data-pid="' + p.id + '" />' +
+            '<img src="' + imgUrl(p.img,220) + '" alt="' + esc(p.alt || p.name) + '" title="' + esc(p.name) + '" width="220" height="220" loading="lazy" decoding="async" data-pid="' + p.id + '" />' +
             '<div class="info"><div class="nm">' + esc(p.name) + '</div><div class="pr">' + money(p.price) + '</div>' +
             '<div class="row2">' + (p.link
               ? '<a class="buy-btn" style="margin-top:0;width:auto;padding:0 18px;height:40px;text-decoration:none" href="' + esc(p.link) + '" target="_blank" rel="sponsored nofollow noopener" data-wlink="' + p.id + '">Buy Now</a>'
@@ -830,7 +826,7 @@
           var p = byId(id);
           var sel = cartSelected === id;
           return '<div class="cart-item">' +
-            '<img src="' + imgUrl(p.img,220) + '" alt="' + esc(p.alt) + '" width="220" height="220" loading="lazy" decoding="async" data-pid="' + p.id + '" />' +
+            '<img src="' + imgUrl(p.img,220) + '" alt="' + esc(p.alt || p.name) + '" title="' + esc(p.name) + '" width="220" height="220" loading="lazy" decoding="async" data-pid="' + p.id + '" />' +
             '<div class="info"><div class="nm">' + esc(p.name) + '</div><div class="pr">' + money(p.price) + '</div>' +
             '<label class="pick' + (sel ? " sel" : "") + '"><input type="radio" name="pickOne" data-pick="' + id + '"' + (sel ? " checked" : "") + ' /> Select One for checkout</label>' +
             '<div class="row2"><span class="qty sm"><button data-dec="' + id + '" aria-label="Decrease quantity">−</button><span class="n">' + cart[id] + '</span><button data-inc="' + id + '" aria-label="Increase quantity">+</button></span></div></div>' +
