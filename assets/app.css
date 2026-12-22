@@ -298,6 +298,7 @@
       .cat-tile .ic { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; }
       .cat-tile .ic svg { width: 20px; height: 20px; }
       .cat-tile.on { border-color: var(--orange); color: var(--orange-deep); box-shadow: 0 0 0 1.5px var(--orange); background: #fff7ef; }
+      .cat-tile .cat-count { font-size: 0.62rem; font-weight: 700; color: var(--muted); line-height: 1.2; }
 
       /* ---------- Product detail ---------- */
       .detail-media { position: relative; background: #fff; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid var(--line); }
@@ -512,8 +513,11 @@
         .logo { order: 1; flex: 0 0 auto; }
         .logo-badge { width: 48px; height: 48px; border-radius: 14px; }
         .logo-name { font-size: 1.6rem; }
-        .searchbar.open { order: 2; flex: 1 1 380px; max-width: 580px; margin: 0 auto; }
-        #headSearchBtn, #headFavBtn { order: 3; }
+        /* Desktop (old setup): search bar always visible, no toggle icon.
+           Mobile keeps the icon-toggle so products get the space. */
+        .searchbar, .searchbar.open { display: flex; order: 2; flex: 1 1 380px; max-width: 580px; margin: 0 auto; animation: none; }
+        #headSearchBtn { display: none; }
+        #headFavBtn { order: 3; }
         #bellBtn { order: 4; }
         .topnav {
           order: 5; flex-basis: 100%; display: flex; gap: 6px; align-items: center;

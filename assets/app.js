@@ -543,7 +543,9 @@
       /* ---------------- Views ---------------- */
       function showView(name) {
         state.view = name;
-        var sf = $("searchForm"); if (sf) sf.style.display = name === "detail" ? "none" : "";
+        var sf = $("searchForm");
+        /* Desktop: search bar always visible (old setup). Mobile: icon toggles it. */
+        if (sf) sf.style.display = (name === "detail" && !window.matchMedia("(min-width: 900px)").matches) ? "none" : "";
         ["home", "categories", "deals", "detail", "wishlist", "legal"].forEach(function (v) {
           $("view-" + v).classList.toggle("active", v === name);
         });
@@ -579,9 +581,14 @@
         });
       }
       function renderCatGrid() {
-        $("catGrid").innerHTML = visibleCats().map(function (c) {
+        /* Categories section shows ALL categories (Majid, 22 Dec 2026),
+           including empty ones with an honest "Coming soon" label.
+           Homepage chips/rows still hide empty categories. */
+        $("catGrid").innerHTML = ALL_CATS.map(function (c) {
+          var n = PRODUCTS.filter(function (p) { return p.category === c.key; }).length;
           return '<button class="cat-tile' + (state.category === c.key ? " on" : "") + '" data-cat="' + c.key + '">' +
-            '<span class="ic" style="background:' + c.color + '1f;color:' + c.color + '">' + ICONS[c.icon] + '</span>' + esc(c.label) + '</button>';
+            '<span class="ic" style="background:' + c.color + '1f;color:' + c.color + '">' + ICONS[c.icon] + '</span>' + esc(c.label) +
+            '<span class="cat-count">' + (n ? n + (n === 1 ? " product" : " products") : "Coming soon") + '</span></button>';
         }).join("");
         Array.prototype.forEach.call($("catGrid").querySelectorAll(".cat-tile"), function (b) {
           b.addEventListener("click", function () {
