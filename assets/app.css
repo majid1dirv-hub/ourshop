@@ -152,7 +152,7 @@
       }
       .banner-img img { width: 100%; height: 72px; transition: opacity .45s ease; object-fit: cover; border-radius: 12px; }
       .banner.g1 { background: linear-gradient(115deg, #4c1d95, #7c3aed 55%, #a855f7); } .banner.g2 { background: linear-gradient(115deg, #9a3412, #ea580c 55%, #f59e0b); } .banner.g3 { background: linear-gradient(115deg, #9d174d, #db2777 55%, #f472b6); } .banner.g4 { background: linear-gradient(115deg, #115e59, #0d9488 55%, #2dd4bf); } .banner-dots { display: flex; gap: 6px; justify-content: center; margin-top: 9px; }
-      .banner-dots span { width: 8px; height: 8px; border-radius: 999px; background: var(--line); }
+      .banner-dots { display: flex; gap: 6px; justify-content: center; margin-top: 9px; } .banner-dots span { width: 8px; height: 8px; border-radius: 999px; background: var(--line); }
       .banner-dots span.on { width: 22px; background: var(--orange); }
 
       /* ---------- Category chips ---------- */
