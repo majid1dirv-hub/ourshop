@@ -489,13 +489,12 @@
       .topnav { display: none; }
 
       /* ---------- Footer & Terms of Service ---------- */
-      .site-foot { margin-top: 30px; border-top: 1px solid var(--line); padding: 18px 4px 4px; }
-      .foot-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: left; }
-      .foot-cols h4 { margin: 0 0 6px; font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); }
-      .foot-cols a, .foot-cols button { display: block; border: none; background: none; color: var(--muted); font-weight: 700; font-size: 0.85rem; padding: 5px 0; text-decoration: none; text-align: left; cursor: pointer; }
-      .foot-cols a:hover, .foot-cols button:hover { color: var(--orange-deep); }
-      .site-foot p.foot-note { color: var(--muted); font-weight: 600; font-size: 0.76rem; line-height: 1.5; margin: 14px 0 0; text-align: center; }
-      .site-foot p.foot-note a { color: var(--muted); }
+      .site-foot { margin-top: 30px; border-top: 1px solid var(--line); padding: 20px 10px 8px; text-align: center; }
+      .site-foot p.foot-note { color: var(--muted); font-weight: 600; font-size: 0.76rem; line-height: 1.6; margin: 0 auto; max-width: 560px; }
+      .foot-links { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 12px; }
+      .foot-links a { color: var(--ink); font-weight: 800; font-size: 0.85rem; text-decoration: none; padding: 6px 2px; }
+      .foot-links a:hover { color: var(--orange-deep); }
+      .foot-links span { color: var(--line); font-weight: 700; }
       .legal { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px; box-shadow: var(--shadow-sm); }
       .legal h3 { margin: 20px 0 7px; font-size: 1.02rem; font-weight: 900; }
       .legal h3:first-child { margin-top: 0; }

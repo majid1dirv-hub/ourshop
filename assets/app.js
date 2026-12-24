@@ -1315,7 +1315,7 @@
       $("bellBtn").addEventListener("click", function () { openSheet("notifSheet"); $("bellDot").hidden = true; });
       $("nav-share").addEventListener("click", function () { openShare(null); });
       $("dnavShare").addEventListener("click", function () { openShare(null); });
-      $("footShare").addEventListener("click", function () { openShare(null); });
+      var footShareBtn = $("footShare"); if (footShareBtn) footShareBtn.addEventListener("click", function () { openShare(null); });
       $("detailShare").addEventListener("click", function () { openShare(state.detailId); });
       /* Banner product click also goes straight to AliExpress (Majid, 23 Dec
          2026); falls back to scrolling to products if no affiliate link. */
