@@ -741,3 +741,8 @@
 #wishList .cart-item .row2 { margin-top: auto; display: flex; justify-content: flex-end; }
 #wishList .cart-item .buy-btn { margin-left: auto; }
 @media (min-width: 900px) { #wishList .cart-item img { width: 132px; height: 132px; flex-basis: 132px; } }
+
+.range-vals { display: none !important; }
+.f-color-row .f-swatch { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; padding: 7px 12px 7px 8px; font-weight: 800; font-size: .82rem; cursor: pointer; white-space: nowrap; }
+.f-color-row .f-swatch.on { border-color: var(--orange-deep); box-shadow: 0 0 0 2px rgba(234,88,12,.35); }
+.f-color-row .f-dot { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line); flex: 0 0 auto; }
