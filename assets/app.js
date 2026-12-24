@@ -1090,7 +1090,7 @@
         state.filters = { maxPrice: 100, color: null, rating: 0, ship: false, fast: false, sale: false };
         state.filtersActive = false;
         $("fPrice").value = 100; $("fPriceVal").textContent = "$100+";
-        $("fFast").checked = false; $("fSale").checked = false;
+        $("fSale").checked = false;
         Array.prototype.forEach.call($("fRatings").querySelectorAll(".rate-chip"), function (c) {
           c.classList.toggle("on", c.getAttribute("data-rate") === "0");
         });
@@ -1437,7 +1437,7 @@
         state.filters.maxPrice = parseInt($("fPrice").value, 10);
         state.filters.rating = rateBtn ? parseInt(rateBtn.getAttribute("data-rate"), 10) : 0;
         state.filters.ship = false;
-        state.filters.fast = $("fFast").checked;
+        state.filters.fast = false; var ff=document.getElementById("fFast"); if(ff&&ff.parentElement)ff.parentElement.style.display="none";
         state.filters.sale = $("fSale").checked;
         state.filtersActive = true;
         closeSheets();
