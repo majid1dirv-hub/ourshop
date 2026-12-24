@@ -703,7 +703,7 @@
           var f = state.filters;
           if (state.filtersActive) {
             if (!priceChipMatch(p.price, f.priceChip)) return false;
-            if (f.color && !p.variants.some(function (v) { return v.hex === f.color; })) return false;
+            if (f.color && !p.variants.some(function (v) { return colorFamily(v.name) === f.color; })) return false;
             if (f.rating && p.rating < f.rating) return false;
             if (f.ship && !p.freeShip) return false;
             if (f.fast && !p.fast) return false;
