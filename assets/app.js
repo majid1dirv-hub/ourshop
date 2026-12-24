@@ -497,7 +497,7 @@
         view: "home",
         category: "all",
         query: "",
-        filters: { maxPrice: 100, color: null, rating: 0, ship: false, fast: false, sale: false },
+        filters: { maxPrice: 100, priceChip: "all", color: null, rating: 0, ship: false, fast: false, sale: false },
         filtersActive: false,
         detailId: "bomber",
         detailQty: 1,
@@ -624,9 +624,9 @@
           tiles.push('<button class="cat-tile' + (state.category === c.key ? " on" : "") + '" data-cat="' + c.key + '">' +
             '<span class="ic" style="background:' + c.color + '1f;color:' + c.color + '">' + ICONS[c.icon] + '</span>' +
             '<span class="cat-name">' + esc(c.label) + '</span></button>');
-          if (i % 2 === 1 && i < ALL_CATS.length - 1) tiles.push(exploreMoreCard(c.key, c.label));
+          /* Explore More card removed */
         });
-        tiles.push(exploreMoreCard("all", "All Products"));
+        /* Explore More card removed */
         $("catGrid").innerHTML = tiles.join("");
         Array.prototype.forEach.call($("catGrid").querySelectorAll(".cat-tile"), function (b) {
           b.addEventListener("click", function () {
@@ -660,7 +660,7 @@
             return '<section class="hrow-sec"><div class="hrow-head"><div><h2>' + esc(c.label) + '</h2></div>' +
               '<button class="see-all" data-explore="' + c.key + '">Explore More →</button></div>' +
               '<div class="hrow">' + list.slice(0, 10).map(function (p) { return cardHtml(p, false); }).join("") +
-              exploreMoreCard(c.key, c.label) + '</div></section>';
+              "" + '</div></section>';
           }).join("") || '<div class="empty"><b>No products yet</b>New products are coming soon.</div>';
           bindCards(wrap); bindExplore(wrap);
           return;
@@ -702,7 +702,7 @@
           }
           var f = state.filters;
           if (state.filtersActive) {
-            if (p.price > f.maxPrice) return false;
+            if (!priceChipMatch(p.price, f.priceChip)) return false;
             if (f.color && !p.variants.some(function (v) { return v.hex === f.color; })) return false;
             if (f.rating && p.rating < f.rating) return false;
             if (f.ship && !p.freeShip) return false;
@@ -1087,9 +1087,9 @@
         });
       }
       function resetFilters() {
-        state.filters = { maxPrice: 100, color: null, rating: 0, ship: false, fast: false, sale: false };
+        state.filters = { maxPrice: 100, priceChip: "all", color: null, rating: 0, ship: false, fast: false, sale: false };
         state.filtersActive = false;
-        $("fPrice").value = 100; $("fPriceVal").textContent = "$100+";
+        window.__priceChip = "all"; if (window.__renderPriceChips) window.__renderPriceChips(); /* price chips */
         $("fSale").checked = false;
         Array.prototype.forEach.call($("fRatings").querySelectorAll(".rate-chip"), function (c) {
           c.classList.toggle("on", c.getAttribute("data-rate") === "0");
@@ -1434,7 +1434,7 @@
       $("filterReset").addEventListener("click", function () { resetFilters(); renderProducts(); toast("Filters reset"); });
       $("filterApply").addEventListener("click", function () {
         var rateBtn = $("fRatings").querySelector(".rate-chip.on");
-        state.filters.maxPrice = parseInt($("fPrice").value, 10);
+        state.filters.priceChip = window.__priceChip || "all";
         state.filters.rating = rateBtn ? parseInt(rateBtn.getAttribute("data-rate"), 10) : 0;
         state.filters.ship = false;
         state.filters.fast = false; var ff=document.getElementById("fFast"); if(ff&&ff.parentElement)ff.parentElement.style.display="none";
@@ -1624,3 +1624,18 @@
     document.getElementById('consentAccept').addEventListener('click', function () { _choose('accepted'); });
     document.getElementById('consentReject').addEventListener('click', function () { _choose('rejected'); });
   }
+
+/* 2026-12-24: color families (2 rows) + price chips */
+function colorFamily(name){var n=String(name||"").toLowerCase();var rules=[["burgundy",["burgundy","wine","maroon"]],["navy",["navy"]],["beige",["beige","khaki","cream","oatmeal","ivory"]],["brown",["coffee","chocolate","brown","taupe","camel","tan"]],["gold",["gold"]],["silver",["silver"]],["purple",["purple","violet","lavender","lilac"]],["orange",["orange"]],["yellow",["yellow","mustard"]],["pink",["pink","rose","blush","coral"]],["green",["green","olive","mint","emerald","army"]],["red",["red"]],["blue",["blue"]],["black",["black"]],["white",["white"]],["grey",["grey","gray","charcoal"]]];for(var i=0;i<rules.length;i++){for(var j=0;j<rules[i][1].length;j++){if(n.indexOf(rules[i][1][j])>-1)return rules[i][0];}}return null;}
+function priceChipMatch(price,chip){if(!chip||chip==="all")return true;if(chip==="over100")return price>=100;var lim=parseInt(chip.replace("under",""),10);return !isNaN(lim)&&price<lim;}
+(function(){
+var ROWS=[[["Black","#17171c"],["White","#ffffff"],["Grey","#8f8f96"],["Red","#d92b2b"],["Blue","#2f6fed"],["Green","#1f9d55"],["Pink","#ff8fb2"],["Brown","#7a4a2b"]],[["Beige","#d8c3a5"],["Navy","#26304f"],["Purple","#7c4dff"],["Yellow","#f5c518"],["Orange","#f97316"],["Gold","#c9a227"],["Silver","#c0c4cc"],["Burgundy","#722f37"]]];
+renderFilterColors=function(){var el=$("fColors");if(!el)return;el.innerHTML=ROWS.map(function(row){return '<div class="f-color-row">'+row.map(function(c){var key=c[0].toLowerCase();var on=state.filters.color===key;return '<button type="button" class="f-swatch'+(on?" on":"")+'" data-color="'+key+'" aria-label="'+c[0]+'" title="'+c[0]+'"><span class="f-dot" style="background:'+c[1]+'"></span><span>'+c[0]+'</span></button>';}).join("")+'</div>';}).join("");el.querySelectorAll("[data-color]").forEach(function(b){b.addEventListener("click",function(){var key=b.getAttribute("data-color");state.filters.color=(state.filters.color===key?null:key);renderFilterColors();});});};
+window.__priceChip=state.filters.priceChip||"all";
+var CHIPS=[["all","All"],["under10","Under $10"],["under50","Under $50"],["under100","Under $100"],["under500","Under $500"],["over100","$100+"]];
+window.__renderPriceChips=function(){var el=document.getElementById("priceChips");if(!el)return;el.innerHTML=CHIPS.map(function(c){return '<button type="button" class="price-chip'+(window.__priceChip===c[0]?" on":"")+'" data-chip="'+c[0]+'">'+c[1]+'</button>';}).join("");el.querySelectorAll("[data-chip]").forEach(function(b){b.addEventListener("click",function(){window.__priceChip=b.getAttribute("data-chip");window.__renderPriceChips();});});};
+var range=$("fPrice");
+if(range&&!document.getElementById("priceChips")){range.style.display="none";var val=$("fPriceVal");if(val)val.style.display="none";var box=document.createElement("div");box.id="priceChips";box.className="price-chips";range.parentNode.insertBefore(box,range.nextSibling);}
+window.__renderPriceChips();
+renderFilterColors();
+})();
