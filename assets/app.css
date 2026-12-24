@@ -704,3 +704,19 @@
         .buy-card-btn, .buy-btn { transition: none; }
         .buy-card-btn:hover, .buy-btn:hover, .buy-card-btn:active, .buy-btn:active { transform: none; }
       }
+
+/* Explore More card (Majid, 24 Dec 2026) — between categories + row ends */
+.explore-card{flex:0 0 auto;width:138px;min-width:138px;min-height:80px;scroll-snap-align:start;border:0;border-radius:24px;cursor:pointer;
+  display:flex;flex-direction:row;align-items:center;gap:11px;padding:12px 14px;text-align:left;color:#fff;
+  background:linear-gradient(135deg,#ff7a18,#db2777 60%,#7c3aed);
+  box-shadow:0 12px 24px rgba(219,39,119,.28),inset 0 2px 3px rgba(255,255,255,.4),inset 0 -6px 12px rgba(0,0,0,.16);transition:transform .18s ease}
+.explore-card:active{transform:scale(.97)}
+.explore-card .explore-ic{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.explore-card .explore-ic svg{width:22px;height:22px}
+.explore-card .explore-txt b{display:block;font-size:.92rem;font-weight:900;line-height:1.15}
+.explore-card .explore-txt small{display:block;font-size:.72rem;font-weight:700;opacity:.9;margin-top:2px}
+.hrow .explore-card{align-self:center;min-height:120px}
+.cat-rows{display:block}
+.row-trending .hrow-tag{background:linear-gradient(120deg,#db2777,#ff7a18)}
+@media(max-width:640px){.explore-card{width:132px;min-width:132px}}

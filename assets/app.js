@@ -566,6 +566,35 @@
         window.scrollTo({ top: 0 });
       }
 
+
+      /* Product views / Buy Now clicks -> Supabase product_events.
+         Powers the honest Trending row + admin panel analytics.
+         No personal data: only product slug + event type. */
+      function logProductEvent(p, type) {
+        try {
+          if (!p || !window.fetch) return;
+          var slug = SLUGS[p.id] || p.id;
+          fetch(SUPABASE_URL + "/rest/v1/product_events", {
+            method: "POST", keepalive: true,
+            headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY, "Content-Type": "application/json", "Prefer": "return=minimal" },
+            body: JSON.stringify({ product_slug: slug, event_type: type })
+          }).catch(function () {});
+        } catch (e) {}
+      }
+      var TREND_SCORES = {}; /* slug -> weighted score (buy_click=3, view=1), last 30 days */
+      function loadTrendScores() {
+        if (!window.fetch) return;
+        var since = new Date(Date.now() - 30 * 864e5).toISOString();
+        fetch(SUPABASE_URL + "/rest/v1/product_events?select=product_slug,event_type&created_at=gte." + since + "&limit=5000", {
+          headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY }
+        }).then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
+          (rows || []).forEach(function (e) {
+            TREND_SCORES[e.product_slug] = (TREND_SCORES[e.product_slug] || 0) + (e.event_type === "buy_click" ? 3 : 1);
+          });
+          if (Object.keys(TREND_SCORES).length) renderHomeRows();
+        }).catch(function () {});
+      }
+
       /* ---------------- Rendering: chips & categories ---------------- */
       function catHasProducts(key) { return PRODUCTS.some(function (p) { return p.category === key; }); }
       function visibleCats() { return ALL_CATS.filter(function (c) { return catHasProducts(c.key); }); }
@@ -580,30 +609,65 @@
           b.addEventListener("click", function () { setCategory(b.getAttribute("data-cat")); });
         });
       }
+      function exploreMoreCard(key, label) {
+        return '<button class="explore-card" data-explore="' + key + '" aria-label="Explore more ' + esc(label) + '">' +
+          '<span class="explore-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>' +
+          '<span class="explore-txt"><b>Explore More</b><small>' + esc(label) + '</small></span></button>';
+      }
       function renderCatGrid() {
-        /* Categories section shows ALL categories in one scrollable line
-           (Majid, 22 Dec 2026): icon + name only, no product-count text.
-           Homepage chips/rows still hide empty categories. */
-        $("catGrid").innerHTML = ALL_CATS.map(function (c) {
-          return '<button class="cat-tile' + (state.category === c.key ? " on" : "") + '" data-cat="' + c.key + '">' +
+        /* Categories (Majid, 24 Dec 2026): professional horizontal
+           right-to-left scrolling line like big shopping sites, with an
+           "Explore More" card between categories. Below, each category
+           gets its own horizontal product row with Explore More at the end. */
+        var tiles = [];
+        ALL_CATS.forEach(function (c, i) {
+          tiles.push('<button class="cat-tile' + (state.category === c.key ? " on" : "") + '" data-cat="' + c.key + '">' +
             '<span class="ic" style="background:' + c.color + '1f;color:' + c.color + '">' + ICONS[c.icon] + '</span>' +
-            '<span class="cat-name">' + esc(c.label) + '</span></button>';
-        }).join("");
+            '<span class="cat-name">' + esc(c.label) + '</span></button>');
+          if (i % 2 === 1 && i < ALL_CATS.length - 1) tiles.push(exploreMoreCard(c.key, c.label));
+        });
+        tiles.push(exploreMoreCard("all", "All Products"));
+        $("catGrid").innerHTML = tiles.join("");
         Array.prototype.forEach.call($("catGrid").querySelectorAll(".cat-tile"), function (b) {
           b.addEventListener("click", function () {
-            var key = b.getAttribute("data-cat");
-            if (key === "more") { toast("More categories are coming soon"); return; }
-            state.category = key;
-            renderCatGrid();
-            renderCatProducts();
+            state.category = b.getAttribute("data-cat");
+            renderCatGrid(); renderCatProducts();
+          });
+        });
+        bindExplore($("catGrid"));
+      }
+      function bindExplore(root) {
+        Array.prototype.forEach.call(root.querySelectorAll("[data-explore]"), function (b) {
+          b.addEventListener("click", function () {
+            state.category = b.getAttribute("data-explore");
+            renderCatGrid(); renderCatProducts();
+            var t = $("catProductsTitle");
+            if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
           });
         });
       }
       function renderCatProducts() {
         var wrap = $("catProducts");
         if (!wrap) return;
-        var list = state.category === "all" ? PRODUCTS : PRODUCTS.filter(function (p) { return p.category === state.category; });
-        $("catProductsTitle").textContent = state.category === "all" ? "All Products" : (CAT_LABEL[state.category] || "Products");
+        if (state.category === "all") {
+          /* All: one horizontal scrolling row per category (not only
+             downward scroll), Explore More card at the end of each row. */
+          $("catProductsTitle").textContent = "Shop by Category";
+          wrap.className = "cat-rows";
+          wrap.innerHTML = ALL_CATS.map(function (c) {
+            var list = PRODUCTS.filter(function (p) { return p.category === c.key; });
+            if (!list.length) return "";
+            return '<section class="hrow-sec"><div class="hrow-head"><div><h2>' + esc(c.label) + '</h2></div>' +
+              '<button class="see-all" data-explore="' + c.key + '">Explore More →</button></div>' +
+              '<div class="hrow">' + list.slice(0, 10).map(function (p) { return cardHtml(p, false); }).join("") +
+              exploreMoreCard(c.key, c.label) + '</div></section>';
+          }).join("") || '<div class="empty"><b>No products yet</b>New products are coming soon.</div>';
+          bindCards(wrap); bindExplore(wrap);
+          return;
+        }
+        var list = PRODUCTS.filter(function (p) { return p.category === state.category; });
+        $("catProductsTitle").textContent = CAT_LABEL[state.category] || "Products";
+        wrap.className = "grid";
         wrap.innerHTML = list.length ? list.map(function (p) { return cardHtml(p, false); }).join("")
           : '<div class="empty"><b>No products yet</b>New products in this category are coming soon.</div>';
         bindCards(wrap);
@@ -677,7 +741,7 @@
           el.addEventListener("click", function () { addToCart(el.getAttribute("data-add"), 1); });
         });
         Array.prototype.forEach.call(root.querySelectorAll("[data-buy]"), function (el) {
-          el.addEventListener("click", function (e) { if (el.tagName === "A" && el.getAttribute("href")) { trackEvent("affiliate_outbound_click", byId(el.getAttribute("data-buy")), { link_location: el.getAttribute("data-buy-loc") || "product_card" }); return; } e.preventDefault(); buyNow(el.getAttribute("data-buy"), 1); });
+          el.addEventListener("click", function (e) { if (el.tagName === "A" && el.getAttribute("href")) { logProductEvent(byId(el.getAttribute("data-buy")), "buy_click"); trackEvent("affiliate_outbound_click", byId(el.getAttribute("data-buy")), { link_location: el.getAttribute("data-buy-loc") || "product_card" }); return; } e.preventDefault(); buyNow(el.getAttribute("data-buy"), 1); });
         });
         Array.prototype.forEach.call(root.querySelectorAll("[data-wish]"), function (el) {
           el.addEventListener("click", function () { toggleWish(el.getAttribute("data-wish")); });
@@ -696,7 +760,13 @@
         var foot=PRODUCTS.filter(function(p){return p.category==="footwear"||/boot|sneaker|slipper|shoe/i.test(p.name);});
         var acc=PRODUCTS.filter(function(p){return p.category==="accessories"||/glove|beanie|hat|scarf|earmuff|balaclava|neck|socks|earring/i.test(p.name);});
         var deals=PRODUCTS.slice().sort(function(a,b){return b.off-a.off;}).slice(0,10);
+        var scored = PRODUCTS.map(function(p){ return { p: p, s: TREND_SCORES[SLUGS[p.id] || p.id] || 0 }; })
+          .filter(function(x){ return x.s > 0; }).sort(function(a,b){ return b.s - a.s; }).slice(0,10).map(function(x){ return x.p; });
+        var trendingRow = scored.length >= 3
+          ? rowHtml("row-trending","Trending Now","Most viewed & clicked by shoppers","Trending",scored)
+          : rowHtml("row-trending","New & Popular Picks","Fresh finds shoppers are checking","New Picks",PRODUCTS.slice().sort(function(a,b){ return String(b.added||"").localeCompare(String(a.added||"")); }).slice(0,10));
         wrap.innerHTML=
+          trendingRow+
           rowHtml("row-winter","Trending Winter Fashion","","Top Winter Finds",winter)+
           rowHtml("row-party","Dresses & Party Looks","","Party Season",party)+
           rowHtml("row-foot","Footwear","","Step In Style",foot)+
@@ -881,6 +951,7 @@
 
       /* ---------------- Product detail ---------------- */
       function openDetail(id) {
+        logProductEvent(byId(id), "view");
         var p = byId(id);
         if (!p) return;
         state.prevView = state.view;
@@ -1484,6 +1555,7 @@
       /* Built-in catalogue is already on screen; swap in live Supabase
          products if the backend returns any. */
       loadBackendProducts();
+      loadTrendScores();
     
 
       (function () {
