@@ -998,7 +998,7 @@
         try { var pu = "/product/" + (SLUGS[id] || id) + "/"; if (location.pathname !== pu) history.pushState(null, "", pu); } catch (e) {}
         updatePageMeta(p);
         var dc = $("detailChecked");
-        if (dc) dc.textContent = "Price, rating and sold count are from the retailer\u2019s listing" + (p.added ? " when this product was added on " + p.added : " when this product was added") + " and may change \u2014 the final price is confirmed at checkout.";
+        if (dc) dc.textContent = "Price confirmed at checkout.";
         trackEvent("view_item", p);
         showView("detail");
       }
@@ -1010,7 +1010,7 @@
         $("detailColorName").textContent = sel.name;
         if (sel.price) $("detailPrice").textContent = money(sel.price);
         var hasPhotos = p.variants.some(function (v) { return v.img; });
-        $("detailColorCount").textContent = p.variants.length + (p.variants.length === 1 ? " colour" : " colours") + (hasPhotos ? " — tap to preview each colour photo. Choose your final colour on AliExpress after Buy Now." : " — as shown in the retailer's listing photo");
+        $("detailColorCount").textContent = p.variants.length + (p.variants.length === 1 ? " colour" : " colours");
         $("detailSwatches").innerHTML = p.variants.map(function (v) {
           var on = state.detailColor === v.hex;
           return '<button class="color-chip' + (on ? " on" : "") + '" data-color="' + v.hex + '" aria-pressed="' + on + '" aria-label="Colour ' + esc(v.name) + '">' +
