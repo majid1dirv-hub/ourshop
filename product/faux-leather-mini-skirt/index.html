@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/png" href="data:image/jpeg;base64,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" />
+    <title>Women Faux Leather Mini Skirt Outfit Pick — $18.48 | OurShop</title>
+    <meta name="description" content="Women Faux Leather Mini Skirt at OurShop for $18.48. A sleek faux leather mini skirt with a smooth… Buy Now continues to the retailer for checkout." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#7c3aed" />
+    <link rel="canonical" href="https://ourshop.pages.dev/product/faux-leather-mini-skirt/" />
+    <meta property="og:type" content="product" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="OurShop" />
+    <meta property="og:title" content="Women Faux Leather Mini Skirt Outfit Pick — $18.48 | OurShop" />
+    <meta property="og:description" content="Women Faux Leather Mini Skirt at OurShop for $18.48. A sleek faux leather mini skirt with a smooth… Buy Now continues to the retailer for checkout." />
+    <meta property="og:url" content="https://ourshop.pages.dev/product/faux-leather-mini-skirt/" />
+    <meta property="og:image" content="https://ae-pic-a1.aliexpress-media.com/kf/S202396454ab14290a700f3150585dd77A.jpg_960x960q75.jpg_.avif" />
+    <meta property="og:image:alt" content="Winter fashion picks at OurShop — Seasonal deals, prices confirmed at the retailer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Women Faux Leather Mini Skirt Outfit Pick — $18.48 | OurShop" />
+    <meta name="twitter:description" content="Women Faux Leather Mini Skirt at OurShop for $18.48. A sleek faux leather mini skirt with a smooth… Buy Now continues to the retailer for checkout." />
+    <meta name="twitter:image" content="https://ae-pic-a1.aliexpress-media.com/kf/S202396454ab14290a700f3150585dd77A.jpg_960x960q75.jpg_.avif" />
+    <meta name="twitter:image:alt" content="Winter fashion picks at OurShop — Seasonal deals, prices confirmed at the retailer" />
+    <link rel="preconnect" href="https://ae-pic-a1.aliexpress-media.com" crossorigin />
+    <link rel="preconnect" href="https://xgnrzmqobixmcdvlevzx.supabase.co" crossorigin />
+    <meta property="product:price:amount" content="18.48" />
+    <meta property="product:price:currency" content="USD" />
+    <meta name="pinterest-rich-pin" content="true" />
+    <link rel="preload" as="image" href="https://ae-pic-a1.aliexpress-media.com/kf/S202396454ab14290a700f3150585dd77A.jpg_960x960q75.jpg_.avif" />
+    <link rel="sitemap" type="application/xml" title="OurShop Sitemap" href="/sitemap.xml" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ourshop.pages.dev/#organization",
+      "name": "OurShop",
+      "url": "https://ourshop.pages.dev/",
+      "slogan": "Shop Smart • Live Better"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ourshop.pages.dev/#website",
+      "name": "OurShop",
+      "url": "https://ourshop.pages.dev/",
+      "publisher": {
+        "@id": "https://ourshop.pages.dev/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ourshop.pages.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Fashion",
+          "item": "https://ourshop.pages.dev/category/fashion/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Women Faux Leather Mini Skirt",
+          "item": "https://ourshop.pages.dev/product/faux-leather-mini-skirt/"
+        }
+      ]
+    },
+    {
+      "@type": "Product",
+      "name": "Women Faux Leather Mini Skirt",
+      "image": "https://ae-pic-a1.aliexpress-media.com/kf/S202396454ab14290a700f3150585dd77A.jpg_960x960q75.jpg_.avif",
+      "category": "Fashion",
+      "description": "A sleek faux leather mini skirt with a smooth high-waist fit in classic black. A party-ready winter skirt for knit tops, blazers and ankle boots. Women Faux Leather Mini Skirt at OurShop for $18.48. A sleek faux leather mini skirt with a smooth… Buy Now continues to the retailer for checkout.",
+      "url": "https://ourshop.pages.dev/product/faux-leather-mini-skirt/",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://ourshop.pages.dev/product/faux-leather-mini-skirt/",
+        "priceCurrency": "USD",
+        "price": "18.48"
+      }
+    }
+  ]
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://ae-pic-a1.aliexpress-media.com" crossorigin />
+    <link rel="preload" as="image" fetchpriority="high" href="https://ae-pic-a1.aliexpress-media.com/kf/S1cf641fea9fb47d38d5ca8620b39e42eT.jpg_480x480q75.jpg_.avif" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&display=swap" />
+    <link rel="stylesheet" href="/assets/app.css?v=20261224c" />
+  <link rel="alternate" type="application/rss+xml" title="OurShop RSS Feed" href="https://ourshop.pages.dev/feed.xml">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CDBZGZKLK9"></script>
+</head>
+  <body>
+    <div class="app">
+      <!-- ================= Header ================= -->
+      <header class="topbar">
+        <div class="topbar-row">
+          <div class="logo">
+            <span class="logo-badge">
+              <img src="data:image/jpeg;base64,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" alt="OurShop logo" />
+            </span>
+            <span>
+              <span class="logo-name">OurShop</span>
+              <span class="logo-tag" style="display:block">Shop Smart • Live Better</span>
+            </span>
+          </div>
+          <button class="icon-btn" id="headSearchBtn" aria-label="Search products" aria-expanded="false" aria-controls="searchForm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+          <button class="icon-btn" id="bellBtn" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="dot" id="bellDot">3</span></button>
+        </div>
+        <form class="searchbar" id="searchForm" role="search">
+          <svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="searchInput" placeholder="Search for products…" aria-label="Search for products" autocomplete="off" />
+          <button type="button" class="filter-btn" id="filterBtn" aria-label="Filter products">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.4" fill="currentColor" stroke="none"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2.4" fill="currentColor" stroke="none"/></svg>
+          </button>
+          <button type="submit" class="search-go">Search</button>
+        </form>
+        <nav class="topnav" aria-label="Store navigation">
+          <button data-go="home" data-dnav="home" class="on">Home</button>
+          <button data-go="categories" data-dnav="categories">Categories</button>
+          <button data-go="deals" data-dnav="deals">Deals</button>
+          <button data-go="wishlist" data-dnav="wishlist">Wishlist</button>
+          
+          <button id="dnavShare">Share</button>
+          <button data-go="legal" data-dnav="legal">Terms of Service</button>
+          <span class="spacer"></span>
+          <span class="topnav-note">Shipping options shown at checkout</span>
+        </nav>
+      </header>
+
+      <main>
+        <!-- ================= Home ================= -->
+        <section class="view active" id="view-home">
+          <h1 class="sr-only">Women Faux Leather Mini Skirt — OurShop</h1>
+          <div class="banner" id="heroBanner">
+            <div class="banner-text">
+              <div class="big" id="bannerTitle">Seasonal Deals</div>
+              <div class="up" id="bannerSub">Hand-picked finds — price confirmed at retailer</div>
+              <button class="shop-now" id="shopNowBtn">Shop Now
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+            <div class="banner-img" id="bannerImgWrap"><img id="bannerImg" src="https://ae-pic-a1.aliexpress-media.com/kf/S1cf641fea9fb47d38d5ca8620b39e42eT.jpg_480x480q75.jpg_.avif" alt="Women's puffed bomber jacket — puffer jacket on sale" width="480" height="480" loading="eager" fetchpriority="high" decoding="sync" /></div>
+          </div>
+          <div class="banner-dots" id="bannerDots" aria-hidden="true"></div>
+          <div class="sec-head">
+            <h2 id="productsTitle">Featured Products</h2>
+            <button class="see-all" id="seeAllBtn">See All →</button>
+          </div>
+          <p class="affil-note" id="resultsNote" hidden></p>
+          <div class="hrow" id="productGrid" aria-label="Loading products"><div class="skel-card" aria-hidden="true"><div class="skel-img"></div><div class="skel-line"></div><div class="skel-line short"></div><div class="skel-btn"></div></div><div class="skel-card" aria-hidden="true"><div class="skel-img"></div><div class="skel-line"></div><div class="skel-line short"></div><div class="skel-btn"></div></div><div class="skel-card" aria-hidden="true"><div class="skel-img"></div><div class="skel-line"></div><div class="skel-line short"></div><div class="skel-btn"></div></div><div class="skel-card" aria-hidden="true"><div class="skel-img"></div><div class="skel-line"></div><div class="skel-line short"></div><div class="skel-btn"></div></div></div>
+
+          <div id="homeRows"></div>
+        </section>
+
+        <!-- ================= Categories ================= -->
+        <section class="view" id="view-categories">
+          <div class="view-head">
+            <button class="back-btn" data-go="home" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+            <h2>Categories</h2>
+          </div>
+          <div class="cat-grid" id="catGrid"></div>
+          <div class="sec-head" style="margin-top:18px"><h2 id="catProductsTitle">All Products</h2></div>
+          <div class="grid" id="catProducts"></div>
+        </section>
+
+        <!-- ================= Deals ================= -->
+        <section class="view" id="view-deals">
+          <div class="view-head">
+            <button class="back-btn" data-go="home" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+            <h2>Big Discount Deals</h2>
+          </div>
+          <div class="grid" id="dealsGrid"></div>
+        </section>
+
+        <!-- ================= Product detail ================= -->
+        <section class="view" id="view-detail">
+          <div class="view-head">
+            <button class="back-btn" id="detailBack" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+            <h2>Product</h2>
+            <button class="icon-btn" id="detailWish" aria-label="Add to wishlist" style="background:var(--surface-2);color:#8d84a8;border:1px solid var(--line)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </button>
+            <button class="icon-btn" id="detailShare" aria-label="Share this product" style="background:var(--surface-2);color:var(--orange-deep);border:1px solid var(--line)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+            </button>
+          </div>
+          <div class="detail-media">
+            <img id="detailImg" src="https://ae-pic-a1.aliexpress-media.com/kf/S202396454ab14290a700f3150585dd77A.jpg_960x960q75.jpg_.avif" alt="Women\'s puffed bomber jacket — puffer jacket on sale" width="800" height="800" />
+            <span class="badge-off" id="detailOff"></span>
+          </div>
+          <div class="thumbs" id="detailThumbs" aria-label="Product photos"></div>
+          <div class="detail-body">
+            <h2 id="detailName">Women Faux Leather Mini Skirt</h2>
+            <div class="stars" id="detailStars"></div>
+            <p class="detail-desc" id="detailDesc">A sleek faux leather mini skirt with a smooth high-waist fit in classic black. A party-ready winter skirt for knit tops, blazers and ankle boots.</p>
+            <p class="detail-extra" id="detailExtra"></p>
+            <p class="detail-extra" id="detailChecked">Price, rating and sold count are from the retailer’s listing when this product was added on 2026-12-24 and may change — the final price is confirmed at checkout.</p>
+            <div class="detail-price">
+              <span class="price" id="detailPrice">$18.48</span>
+              <span class="price-old" id="detailOld"></span>
+              <span class="off-pill" id="detailOffPill"></span>
+              <span class="stock-pill" id="detailStock">● Availability confirmed at retailer</span>
+            </div>
+            <p class="opt-label">Colour preview: <span id="detailColorName" style="color:var(--orange-deep)">Black</span></p>
+            <div class="swatches" id="detailSwatches"></div>
+            <p class="detail-extra" id="detailColorCount" style="margin-top:9px"></p>
+            <div class="action-row">
+              
+              <a class="buy-btn" id="detailBuy" href="#" rel="sponsored nofollow noopener" target="_blank" style="text-decoration:none">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg>
+                Choose Size &amp; Buy Now
+              </a>
+            </div>
+            <p class="affiliate-note">Affiliate link: OurShop may earn a commission from qualifying purchases on AliExpress, at no extra cost to you. Checkout, payment, shipping and returns are handled by AliExpress.</p>
+            <p class="detail-note"><b>Good to know:</b> Buy Now takes you straight to this product on the retailer's website, where you finish your order and pick your final colour and size — check the delivery time for your address there before paying. The price shown is from the retailer's listing when this product was added and is confirmed by the retailer at checkout.</p>
+          </div>
+        </section>
+
+        <!-- ================= Wishlist ================= -->
+        <section class="view" id="view-wishlist">
+          <div class="view-head">
+            <button class="back-btn" data-go="home" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+            <h2>My Wishlist</h2>
+            <button class="link-btn" id="wishClear">Clear All</button>
+          </div>
+          <div id="wishList"></div>
+        </section>
+
+        
+
+        <!-- ================= Terms of Service ================= -->
+        <section class="view" id="view-legal">
+          <div class="view-head">
+            <button class="back-btn" data-go="home" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+            <h2>Terms of Service</h2>
+          </div>
+          <div class="legal">
+            <h3>1. About OurShop</h3>
+            <p>OurShop is an online storefront that hand-picks products and deals from trusted third-party retailers and presents them in one place. When you choose to buy, you complete your purchase on the retailer's own website.</p>
+            <h3>2. Prices and availability</h3>
+            <p>Prices, discounts and stock shown on OurShop are provided for guidance. The final price and availability are confirmed by the retailer at checkout, and the retailer's terms apply to your purchase.</p>
+            <h3>3. Orders, payment and delivery</h3>
+            <p>OurShop does not take payment and does not deliver products. Payment, shipping, delivery times, warranties and returns are handled entirely by the retailer you buy from, under that retailer's own policies.</p>
+            <h3>4. Affiliate Disclosure</h3>
+            <p><b>OurShop takes part in affiliate marketing programs.</b> Some links on this site are affiliate links: if you click through and make a purchase on the retailer's website, OurShop may earn a commission from the retailer. This never changes the price you pay — you pay the retailer's normal price, and the commission comes out of the retailer's side, not your pocket.</p>
+            <h3>5. Product information</h3>
+            <p>We work to keep product names, images, ratings and prices accurate, but we cannot guarantee that every detail matches the retailer's live listing. Always check the final details on the retailer's page before paying.</p>
+            <h3>6. Privacy and visitor counting</h3>
+            <p>OurShop counts visits in aggregate to understand how many people use the store and which pages are popular. This uses a random per-tab session ID kept in your browser's session storage, together with the page path, the referring page and your browser type. We do not collect your name, email address or IP address for this counting, and the session ID is cleared when you close the tab.</p>
+            <h3>7. Cookies and analytics</h3>
+            <p>OurShop uses Google Analytics to measure visits in aggregate (for example page views and Buy Now clicks, without collecting your name or payment details) and advertising cookies from our advertising provider, Monetag. You can block or delete cookies in your browser settings; the store will still work.</p>
+            <h3>8. Contact</h3>
+            <p>For orders, payment, shipping, delivery and returns, please contact the retailer you bought from through your order page — OurShop does not process orders. Questions about this website: email us at <a href="mailto:omazy.official@gmail.com">omazy.official@gmail.com</a>.</p>
+            <h3>9. Changes to these terms</h3>
+            <p>These terms may be updated from time to time. The version published on this page is the one that applies.</p>
+          </div>
+        </section>
+
+        <footer class="site-foot">
+          <p class="foot-note">© 2026 OurShop — Shop Smart • Live Better. Prices are confirmed by the retailer at checkout. Buy Now links go to the retailer; OurShop may earn a commission at no extra cost to you. We use Google Analytics and advertising cookies.</p>
+          <nav class="foot-links" aria-label="Legal and help">
+            <a href="/faq/">FAQ</a><span aria-hidden="true">|</span><a href="/privacy/">Privacy Policy</a><span aria-hidden="true">|</span><a href="/terms/">Terms</a>
+          </nav>
+          <noscript><nav aria-label="Products"><ul><li><a href="/product/apres-ski-knit-sweater/">Women Apres-Ski Knit Sweater</a></li><li><a href="/product/black-sequin-mini-dress/">Women Sequin Mini Dress Party</a></li><li><a href="/product/black-sequin-wide-leg-trousers/">Women Sequin Wide Leg Trousers</a></li><li><a href="/product/black-velvet-jumpsuit/">Women Velvet Jumpsuit Party</a></li><li><a href="/product/black-wide-leg-jumpsuit/">Women Black Halter Wide Leg Jumpsuit</a></li><li><a href="/product/bootcut-jeans/">Women Bootcut Jeans</a></li><li><a href="/product/burgundy-long-coat/">Women Burgundy Long Wool Coat</a></li><li><a href="/product/burgundy-long-faux-fur-coat/">Women Burgundy Long Faux Fur Coat</a></li><li><a href="/product/burgundy-velvet-wrap-midi-dress/">Women Burgundy Velvet Wrap Midi Dress</a></li><li><a href="/product/cable-knit-sweater/">Women Cable Knit Sweater</a></li><li><a href="/product/camel-wrap-long-coat/">Women Camel Wrap Long Coat</a></li><li><a href="/product/charcoal-grey-wide-leg-trousers/">Women Charcoal Grey Wide Leg Trousers</a></li><li><a href="/product/chocolate-faux-fur-jacket/">Women Chocolate Brown Cropped Faux Fur Jacket</a></li><li><a href="/product/chocolate-satin-midi-skirt/">Women Chocolate Satin Midi Skirt</a></li><li><a href="/product/christmas-sweater/">Women Christmas Sweater</a></li><li><a href="/product/chunky-chelsea-boots/">Women Chunky Chelsea Boots</a></li><li><a href="/product/cobalt-blue-sweater/">Women Cobalt Blue Merino Wool Sweater</a></li><li><a href="/product/corduroy-wide-leg-pants/">Women Corduroy Wide Leg Pants</a></li><li><a href="/product/cream-knit-co-ord-set/">Women Knit Co-ord Set 3 Piece</a></li><li><a href="/product/crystal-wraparound-sandals/">Women Crystal Wraparound Stiletto Sandals</a></li><li><a href="/product/earmuffs/">Women Winter Earmuffs</a></li><li><a href="/product/emerald-velvet-evening-gown/">Women Emerald Velvet Evening Gown</a></li><li><a href="/product/fair-isle-sweater/">Women Fair Isle Knit Sweater</a></li><li><a href="/product/faux-fur-coat/">Women Faux Fur Coat Long</a></li><li><a href="/product/faux-fur-handbag/">Women Faux Fur Handbag</a></li><li><a href="/product/faux-fur-knee-high-boots/">Women Faux Fur Knee High Boots</a></li><li><a href="/product/faux-leather-gloves/">Women Faux Leather Gloves</a></li><li><a href="/product/faux-leather-wide-leg-pants/">Women Faux Leather Wide Leg Pants</a></li><li><a href="/product/faux-mink-fur-vest/">Women Faux Mink Fur Vest</a></li><li><a href="/product/faux-suede-bomber-jacket/">Women Faux Suede Bomber Jacket</a></li><li><a href="/product/feather-trim-mini-dress/">Women Feather Trim Mini Dress Party</a></li><li><a href="/product/fleece-leggings/">Women Fleece Lined Leggings</a></li><li><a href="/product/fleece-lined-sheer-tights/">Women Fleece-Lined Sheer Tights</a></li><li><a href="/product/fluffy-slippers/">Fashion Women Fluffy Slippers Winter Indoor</a></li><li><a href="/product/gold-earrings-set/">Women Gold Earrings Set</a></li><li><a href="/product/gold-sequin-top/">Women Gold Sequin Party Top</a></li><li><a href="/product/gold-sequin-wide-leg-jumpsuit/">Women Gold Sequin Wide Leg Jumpsuit</a></li><li><a href="/product/gray-bodysuit/">Women Turtleneck Bodysuit Long Sleeve</a></li><li><a href="/product/heated-gloves/">Heated Gloves Winter</a></li><li><a href="/product/herringbone-blazer/">Women Herringbone Blazer</a></li><li><a href="/product/houndstooth-tweed-jacket/">Women Houndstooth Tweed Jacket</a></li><li><a href="/product/jacquard-blazer/">Women Jacquard Blazer</a></li><li><a href="/product/khaki-oversized-long-coat/">Women Khaki Oversized Long Coat</a></li><li><a href="/product/kitten-heel-slingbacks/">Women Kitten Heel Slingbacks</a></li><li><a href="/product/knit-hat/">Women Knit Hat Winter</a></li><li><a href="/product/knit-maxi-dress/">Women Knit Maxi Dress Winter</a></li><li><a href="/product/knit-poncho-cape/">Women Knit Poncho Cape</a></li><li><a href="/product/knitted-balaclava/">Women Knitted Balaclava</a></li><li><a href="/product/knitted-cardigan/">Solid Color Knitted Women Cardigan Korean Single Breasted Jumper</a></li><li><a href="/product/lace-corset-dress/">Women Lace Corset Dress</a></li><li><a href="/product/leg-warmers/">Women Leg Warmers Winter</a></li><li><a href="/product/leopard-ballet-flats/">Women Leopard Ballet Flats</a></li><li><a href="/product/leopard-print-long-coat/">Women Leopard Print Long Coat</a></li><li><a href="/product/long-knit-cardigan-coat/">Women Long Knit Cardigan Coat</a></li><li><a href="/product/metallic-glitter-ankle-boots/">Women Metallic Glitter Ankle Boots</a></li><li><a href="/product/metallic-pleated-midi-skirt/">Women Metallic Pleated Midi Skirt</a></li><li><a href="/product/modest-lace-midi-dress/">Women Cream Modest Lace Midi Dress</a></li><li><a href="/product/neck-warmer/">Winter Fleece Neck Warmer</a></li><li><a href="/product/new-year-eve-dress/">Women New Year Eve Dress</a></li><li><a href="/product/patent-leather-trench-coat/">Women Patent Leather Trench Coat</a></li><li><a href="/product/pearl-evening-clutch/">Women Pearl Beaded Evening Clutch Bag</a></li><li><a href="/product/pearl-necklace-set/">Women Pearl Necklace Set</a></li><li><a href="/product/pearl-rhinestone-headband/">Women Pearl Rhinestone Headband</a></li><li><a href="/product/plaid-midi-skirt/">Women Plaid Midi Skirt Winter</a></li><li><a href="/product/plaid-mini-skirt/">Women Plaid Mini Skirt</a></li><li><a href="/product/plaid-scarf/">Women Plaid Winter Scarf</a></li><li><a href="/product/platform-snow-boots/">Women Platform Snow Boots</a></li><li><a href="/product/pointed-toe-boots/">Women Pointed Toe Knee High Boots</a></li><li><a href="/product/polo-shirt/">Men&#x27;s Business Casual Short Sleeved POLO Shirt</a></li><li><a href="/product/puffer-jacket/">SLTNX Women&#x27;s Bomber Jacket Zip Puffed Varsity</a></li><li><a href="/product/red-statement-scarf/">Women Chunky Knit Winter Scarf</a></li><li><a href="/product/rhinestone-chandelier-earrings/">Women Rhinestone Chandelier Earrings</a></li><li><a href="/product/rhinestone-western-belt/">Women Rhinestone Western Belt</a></li><li><a href="/product/satin-bow-blouse/">Women Satin Bow Blouse</a></li><li><a href="/product/satin-bow-heels/">Women Satin Bow Party Heels</a></li><li><a href="/product/satin-hair-scarf/">Women Satin Silk Hair Scarf</a></li><li><a href="/product/satin-midi-skirt/">Women Satin Midi Skirt</a></li><li><a href="/product/satin-robe/">Women Satin Robe</a></li><li><a href="/product/satin-slip-dress/">Women Burgundy Satin Slip Dress</a></li><li><a href="/product/satin-wrap-midi-dress/">Women Satin Wrap Midi Dress</a></li><li><a href="/product/scarf-neck-sweater/">Women Scarf-Neck Sweater</a></li><li><a href="/product/sequin-maxi-gown/">Women Black Gold Sequin Maxi Gown</a></li><li><a href="/product/sequin-party-blazer/">Women Sequin Party Blazer</a></li><li><a href="/product/shearling-aviator-jacket/">Women Shearling Aviator Jacket</a></li><li><a href="/product/sherpa-half-zip-pullover/">Women Sherpa Half Zip Pullover</a></li><li><a href="/product/silver-fringe-mini-dress/">Women Silver Fringe Mini Dress</a></li><li><a href="/product/silver-mary-jane-heels/">Women Silver Mary Jane Heels</a></li><li><a href="/product/silver-sequin-midi-skirt/">Women Silver Sequin Midi Skirt</a></li><li><a href="/product/silver-sequin-mini-dress/">Women Silver Sequin Mini Dress</a></li><li><a href="/product/sneakers/">Men Casual Sport Shoes Breathable Lightweight Sneakers</a></li><li><a href="/product/suede-shoulder-bag/">Women Suede Shoulder Bag</a></li><li><a href="/product/sweater-dress/">Women Sweater Dress Winter</a></li><li><a href="/product/thermal-leggings/">Women Thermal Leggings</a></li><li><a href="/product/thermal-pajamas/">Women&#x27;s Autumn Winter Thermal Pajamas Sets Coral Velvet Loungewear</a></li><li><a href="/product/thermal-socks/">4 Pairs Merino Wool Thermal Socks</a></li><li><a href="/product/thermal-underwear/">Women Thermal Underwear Set</a></li><li><a href="/product/turtleneck-sweater/">Women Turtleneck Sweater</a></li><li><a href="/product/velvet-blazer/">Women Velvet Blazer</a></li><li><a href="/product/velvet-maxi-dress/">Women Velvet Maxi Dress</a></li><li><a href="/product/velvet-midi-dress/">Women Velvet Midi Dress</a></li><li><a href="/product/velvet-pearl-headband/">Women Velvet Pearl Headband</a></li><li><a href="/product/velvet-wide-leg-pants/">Women Velvet Wide Leg Pants</a></li><li><a href="/product/white-faux-fur-bolero/">Women White Faux Fur Bolero Jacket</a></li><li><a href="/product/winter-beanie/">Men Winter Knitted Hat Plush Warmth Peaked Cap with Earmuff</a></li><li><a href="/product/winter-boots/">Women Winter Boots Waterproof</a></li><li><a href="/product/winter-gloves/">Winter Warm Gloves Touchscreen Fleece Lining</a></li><li><a href="/product/winter-scarf/">Women Winter Scarf</a></li><li><a href="/product/zipper-hoodie/">Zipper Hoodies Men&#x27;s Long Sleeve Hooded Sweatshirt</a></li></ul></nav></noscript>
+        </footer>
+      </main>
+
+      <div class="sticky-buy-bar" id="stickyBuyBar" aria-label="Buy this product">
+        <span class="sticky-price" id="stickyPrice"></span>
+        <a class="buy-btn sticky-buy" id="stickyBuy" href="#" rel="sponsored nofollow noopener" target="_blank" style="text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg> Buy Now</a>
+      </div>
+
+      <!-- ================= Bottom nav ================= -->
+      <nav class="bottom" aria-label="Main">
+        <button data-go="home" class="on" id="nav-home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+          Home
+        </button>
+        <button data-go="categories" id="nav-categories">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          Categories
+        </button>
+        <button data-go="deals" id="nav-deals">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+          Deals
+        </button>
+        <button data-go="wishlist" id="nav-wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          Wishlist
+          <span class="nbadge" id="wishBadge" hidden>0</span>
+        </button>
+        
+        <button id="nav-share">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+          Share
+        </button>
+      </nav>
+    </div>
+
+    <!-- ================= Filter sheet ================= -->
+    <div class="overlay" id="filterSheet" role="dialog" aria-modal="true" aria-label="Filter products">
+      <div class="sheet">
+        <div class="sheet-head">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3H2l8 9.5V19l4 2v-8.5L22 3z"/></svg> Filter Products</h3>
+          <span style="display:flex;gap:6px;align-items:center">
+            <button class="link-btn" id="filterReset">Reset</button>
+            <button class="x-btn" data-close aria-label="Close filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+          </span>
+        </div>
+        <div class="f-group">
+          <span class="f-title">Price Range</span>
+          <input type="range" id="fPrice" min="0" max="100" step="5" value="100" aria-label="Maximum price" />
+          <div class="range-vals"><span>$0</span><span>Up to <b id="fPriceVal">$100+</b></span></div>
+        </div>
+        <div class="f-group">
+          <span class="f-title">Color</span>
+          <div class="f-swatches" id="fColors"></div>
+        </div>
+        <div class="f-group">
+          <span class="f-title">Rating</span>
+          <div class="rate-chips" id="fRatings">
+            <button class="rate-chip on" data-rate="0">All</button>
+            <button class="rate-chip" data-rate="5"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>5+</button>
+            <button class="rate-chip" data-rate="4"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>4+</button>
+            <button class="rate-chip" data-rate="3"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>3+</button>
+          </div>
+        </div>
+        <div class="f-group">
+          
+          <label class="check"><input type="checkbox" id="fFast" /> Fast Delivery</label>
+          <label class="check"><input type="checkbox" id="fSale" /> On Sale</label>
+        </div>
+        <div class="sheet-actions">
+          <button class="btn-ghost" data-close>Cancel</button>
+          <button class="btn-solid" id="filterApply">Apply Filter</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= Share sheet ================= -->
+    <div class="overlay" id="shareSheet" role="dialog" aria-modal="true" aria-label="Share OurShop">
+      <div class="sheet">
+        <div class="sheet-head">
+          <h3 id="shareTitle">Share OurShop</h3>
+          <button class="x-btn" data-close aria-label="Close share panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
+        <p class="share-sub" id="shareSub">Share this amazing store with your friends!</p>
+        <div class="share-grid">
+          <button class="share-opt" id="shareWhats">
+            <span class="ic" style="background:#25d366"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.64-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.1 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.25-1.61.5-.9.5-1.66.35-1.82-.15-.16-.55-.25-.85-.4ZM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.83 9.83 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88Zm8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.87 11.87 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41Z"/></svg></span>
+            WhatsApp
+          </button>
+          <button class="share-opt" id="shareFb">
+            <span class="ic" style="background:#1877f2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.49h-2.8V24C19.62 23.1 24 18.1 24 12.07Z"/></svg></span>
+            Facebook
+          </button>
+          <button class="share-opt" id="shareTw">
+            <span class="ic" style="background:#1da1f2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.95 4.57a10 10 0 0 1-2.82.77 4.96 4.96 0 0 0 2.16-2.72 9.9 9.9 0 0 1-3.12 1.19 4.92 4.92 0 0 0-8.38 4.48A13.94 13.94 0 0 1 1.67 3.15a4.92 4.92 0 0 0 1.52 6.57 4.9 4.9 0 0 1-2.23-.62v.06a4.92 4.92 0 0 0 3.95 4.83 4.93 4.93 0 0 1-2.22.08 4.93 4.93 0 0 0 4.6 3.42 9.87 9.87 0 0 1-6.1 2.1 10.05 10.05 0 0 1-1.18-.07 13.93 13.93 0 0 0 7.55 2.21c9.06 0 14-7.5 14-14 0-.21 0-.42-.01-.64a10.02 10.02 0 0 0 2.45-2.54Z"/></svg></span>
+            Twitter
+          </button>
+          <button class="share-opt" id="shareMore">
+            <span class="ic" style="background:#8d84a8"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span>
+            More
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= Notifications sheet ================= -->
+    <div class="overlay" id="notifSheet" role="dialog" aria-modal="true" aria-label="Notifications">
+      <div class="sheet">
+        <div class="sheet-head">
+          <h3>Notifications</h3>
+          <button class="x-btn" data-close aria-label="Close notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
+        <div class="notif">
+          <span class="ic" style="background:linear-gradient(135deg,#ff7a18,#f5388f)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></span>
+          <span><b>Seasonal deals are live</b><p>Discounts shown are from the retailer’s listing when each product was added — gloves, hoodies, slippers, jackets and more. Final price is confirmed at checkout.</p></span>
+        </div>
+        <div class="notif">
+          <span class="ic" style="background:linear-gradient(135deg,#7b2ff7,#5b1ec4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11"/><path d="M14 9h4l4 4v4c0 .6-.4 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>
+          <span><b>Shipping options</b><p>Shipping options — shown at checkout on the retailer's website.</p></span>
+        </div>
+        <div class="notif">
+          <span class="ic" style="background:linear-gradient(135deg,#f5388f,#7b2ff7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1" fill="currentColor"/></svg></span>
+          <span><b>New: Trending Winter Fashion</b><p>Winter gloves from $4.85, merino wool thermal socks $10.61 and a puffer jacket at $21.39 — all 4.9 rated.</p></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= Retailer checkout modal ================= -->
+    <div class="overlay" id="retailerModal" role="dialog" aria-modal="true" aria-label="Continue to retailer">
+      <div class="sheet modal-card">
+        <span class="big-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m17 17 5-5-5-5"/><path d="M22 12H9"/></svg></span>
+        <h3>Continue to the retailer</h3>
+        <p>You selected <span class="prod" id="retailerProdName">—</span>. Checkout for this item happens on the retailer's own website, where you complete payment and delivery.</p>
+        <p><b>Retailer link coming soon</b> — this product's buy link is being connected and will open here as soon as it is live.</p>
+        <div class="sheet-actions">
+          <button class="btn-solid" data-close style="flex:1">Got it</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="/assets/app.js?v=20261224c"></script>
+  </body>
+</html>
