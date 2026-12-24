@@ -1070,7 +1070,7 @@
         "polo-shirt": "Men's Business Casual Polo Shirt",
         "puffer-jacket": "Women's Bomber Puffer Varsity Jacket",
         "winter-beanie": "Men Winter Knitted Hat with Earmuffs",
-        "zipper-hoodie": "Men's Long Sleeve Zipper Hoodie Sweatshirt",
+        "zipper-hoodie": "Men's Long Sleeve Zipper Hoodie",
         "winter-gloves": "Winter Warm Touchscreen Fleece Gloves",
         "knitted-cardigan": "Women Solid Knitted Cardigan Korean Jumper",
         "thermal-pajamas": "Women Thermal Pajamas Coral Velvet Set",
