@@ -477,7 +477,7 @@
         { key: "footwear", label: "Footwear", icon: "shoe", color: "#db2777" },
         { key: "accessories", label: "Accessories", icon: "glasses", color: "#7c3aed" },
         { key: "electronics", label: "Electronics", icon: "headphones", color: "#4f46e5" },
-        { key: "home", label: "Home & Living", icon: "home", color: "#f59e0b" },
+        { key: "home", label: "Home Living", icon: "home", color: "#f59e0b" },
         { key: "sports", label: "Sports", icon: "ball", color: "#16a34a" },
         { key: "beauty", label: "Beauty", icon: "sparkles", color: "#ec4899" }
       ];
