@@ -712,7 +712,7 @@
           return true;
         });
       }
-      /* Photos: ae-pic URLs end in .jpg_.avif, but AVIF does not open in many mobile browsers. Strip the _.avif suffix so the JPG version is used (e.g. _350x350q75.jpg, verified on the AliExpress CDN); if that fails, onerror retries the .jpg_.webp version. */ function noAvif(u){return u?String(u).replace(/_\.avif$/i,"").replace(/\.avif$/i,".jpg"):u;} function imgUrl(u,size){return u?noAvif(u).replace(/_\d+x\d+q\d+/,"_"+size+"x"+size+"q75"):u;} function imgAltFormat(src){src=String(src||"");return /ae-pic[^/]*\.aliexpress-media\.com/i.test(src)&&/\.jpg$/i.test(src)?src+"_.webp":"";} document.addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="IMG"||t._fmtTried)return;var alt=imgAltFormat(t.getAttribute("src"));if(alt){t._fmtTried=true;e.stopPropagation();t.src=alt;}},true);
+      /* Photos: ae-pic URLs end in .jpg_.avif, but AVIF does not open in many mobile browsers. Strip the _.avif suffix so the JPG version is used (e.g. _350x350q75.jpg, verified on the AliExpress CDN); if that fails, onerror retries the .jpg_.webp version. */ function noAvif(u){return u?String(u).replace(/_\.avif$/i,"").replace(/\.avif$/i,".jpg"):u;} function imgUrl(u,size){return u?noAvif(u).replace(/_\d+x\d+q\d+/,"_"+size+"x"+size+"q75"):u;} function imgAltFormat(src){src=String(src||"");if(/\.avif$/i.test(src))return noAvif(src);return /ae-pic[^/]*\.aliexpress-media\.com/i.test(src)&&/\.jpg$/i.test(src)?src+"_.webp":"";} document.addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="IMG")return;var alt=imgAltFormat(t.getAttribute("src"));if(alt&&t._fmtTried!==alt){t._fmtTried=alt;e.stopPropagation();t.src=alt;}},true);
       function cardHtml(p, wide, eager) {
         var loved = wishlist.indexOf(p.id) !== -1;
         /* Majid's decision (23 Dec 2026): clicking the card picture goes
@@ -1043,7 +1043,7 @@
       }
       function setDetailImage(src) {
         state.detailImgSrc = src;
-        $("detailImg").src = imgUrl(src,750);
+        $("detailImg")._fmtTried = false; $("detailImg").src = imgUrl(src,750);
         var p = byId(state.detailId);
         if (p) {
           var match = null;
