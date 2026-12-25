@@ -24,7 +24,7 @@
           name: "Winter Warm Gloves Touchscreen Fleece Lining",
           img: "https://ae-pic-a1.aliexpress-media.com/kf/A6e952460265549b19897bb7c461fb33ck.jpg_960x960q75.jpg_.avif",
           alt: "Black winter gloves with plush fur cuffs and fleece lining",
-          price: 4.85, old: 9.71, off: 50,
+          price: 4.39, old: 8.76, off: 50,
           rating: 4.9, reviews: "324", reviewsFull: "324",
           sold: "2,000+ sold",
           link: "https://s.click.aliexpress.com/e/_c3IZkrQv",
@@ -1707,3 +1707,187 @@
     document.getElementById('consentAccept').addEventListener('click', function () { _choose('accepted'); });
     document.getElementById('consentReject').addEventListener('click', function () { _choose('rejected'); });
   }
+
+  /* ================= OurShop notifications (25 Dec 2026) =================
+     Professional web-push: soft prompt only after cookie consent, never on
+     first paint, "Not now" remembered 14 days. Subscriptions live in
+     Supabase (push_subscriptions); admin sends from the admin panel via the
+     send-push Edge Function. Bell sheet shows latest site_notifications. */
+  (function () {
+    var VAPID_PUBLIC_KEY = "BAtQq4KyFlE7BUXiLkv_bfU5odv6vODqDtJ-ojdcOxeo5he0EtfLPCE-pZlzUVtRUBItLDqcn4-3sP3Jjzigd7Y";
+    var SB_URL = "https://xgnrzmqobixmcdvlevzx.supabase.co";
+    var SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhnbnJ6bXFvYml4bWNkdmxldnp4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NzkxNTcsImV4cCI6MjExMjE1NTE1N30.LXRyTLurePRoVq30NXufa2uOrk93j8ChEUJk-_GaaKA";
+    var supported = ("serviceWorker" in navigator) && ("PushManager" in window) && ("Notification" in window);
+    function consentOk() { try { return localStorage.getItem("ourshop-consent") === "accepted"; } catch (e) { return false; } }
+    function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+    function showToast(msg) {
+      var t = document.getElementById("toast"); if (!t) return;
+      t.textContent = msg; t.classList.add("show");
+      setTimeout(function () { t.classList.remove("show"); }, 3200);
+    }
+    function rpc(name, body) {
+      return fetch(SB_URL + "/rest/v1/rpc/" + name, {
+        method: "POST",
+        headers: { "apikey": SB_ANON, "Authorization": "Bearer " + SB_ANON, "Content-Type": "application/json" },
+        body: JSON.stringify(body || {})
+      });
+    }
+    function urlB64ToUint8(b64) {
+      var pad = "=".repeat((4 - b64.length % 4) % 4);
+      var raw = atob((b64 + pad).replace(/-/g, "+").replace(/_/g, "/"));
+      var out = new Uint8Array(raw.length);
+      for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+      return out;
+    }
+    function keyB64(buf) {
+      var bytes = new Uint8Array(buf), bin = "";
+      bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+    function subscribe() {
+      return navigator.serviceWorker.register("/sw.js").then(function (reg) {
+        return navigator.serviceWorker.ready.then(function () { return reg; });
+      }).then(function (reg) {
+        return reg.pushManager.getSubscription().then(function (existing) {
+          return existing || reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlB64ToUint8(VAPID_PUBLIC_KEY)
+          });
+        });
+      }).then(function (sub) {
+        return rpc("subscribe_push", {
+          p_endpoint: sub.endpoint,
+          p_p256dh: keyB64(sub.getKey("p256dh")),
+          p_auth: keyB64(sub.getKey("auth")),
+          p_user_agent: navigator.userAgent.slice(0, 200)
+        }).then(function (r) { if (!r.ok) throw new Error("save failed"); return sub; });
+      });
+    }
+    function unsubscribe() {
+      return navigator.serviceWorker.getRegistration("/").then(function (reg) {
+        if (!reg) return null;
+        return reg.pushManager.getSubscription();
+      }).then(function (sub) {
+        if (!sub) return null;
+        var endpoint = sub.endpoint;
+        return sub.unsubscribe().then(function () { return rpc("unsubscribe_push", { p_endpoint: endpoint }); });
+      });
+    }
+    function enableNotifications() {
+      if (!supported) { showToast("Notifications are not supported on this browser yet."); return Promise.resolve(false); }
+      return Notification.requestPermission().then(function (perm) {
+        if (perm !== "granted") {
+          try { localStorage.setItem("ourshop-notif-prompt", String(Date.now() + 30 * 864e5)); } catch (e) {}
+          showToast("No problem — you can enable notifications anytime from the bell icon.");
+          return false;
+        }
+        return subscribe().then(function () {
+          try { localStorage.setItem("ourshop-notif-on", "1"); } catch (e) {}
+          if (window.gtag) window.gtag("event", "notification_subscribe", {});
+          showToast("Notifications on — new deals will reach you first.");
+          renderBellControl();
+          return true;
+        }).catch(function () {
+          showToast("Could not turn on notifications. Please try again.");
+          return false;
+        });
+      });
+    }
+    /* ---- Bell sheet: live notifications + enable/disable control ---- */
+    function renderBellControl() {
+      var sheet = document.querySelector("#notifSheet .sheet");
+      if (!sheet) return;
+      var old = document.getElementById("notifControl");
+      if (old) old.remove();
+      var box = document.createElement("div");
+      box.id = "notifControl";
+      box.style.cssText = "display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#fff4ea,#ffe9f4);border:1px solid #ffd9bd;border-radius:16px;padding:13px 14px;margin:4px 0 8px";
+      var on = supported && Notification.permission === "granted";
+      var label = !supported ? "Push notifications need a supported browser (on iPhone, add OurShop to your Home Screen first)."
+        : on ? "Deal alerts are ON for this device."
+        : Notification.permission === "denied" ? "Notifications are blocked in your browser settings for OurShop."
+        : "Turn on deal alerts — one short message when new products or price drops arrive.";
+      box.innerHTML = '<span style="flex:1;font-size:.88rem;font-weight:700;line-height:1.4">' + esc(label) + "</span>" +
+        (supported && Notification.permission !== "denied"
+          ? '<button id="notifToggle" style="min-height:44px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#ff7a18,#f5388f);color:#fff;font-weight:800;cursor:pointer">' + (on ? "Turn off" : "Enable") + "</button>"
+          : "");
+      var head = sheet.querySelector(".sheet-head");
+      if (head && head.nextSibling) sheet.insertBefore(box, head.nextSibling); else sheet.appendChild(box);
+      var btn = document.getElementById("notifToggle");
+      if (btn) btn.addEventListener("click", function () {
+        if (Notification.permission === "granted") {
+          unsubscribe().then(function () {
+            try { localStorage.removeItem("ourshop-notif-on"); } catch (e) {}
+            showToast("Notifications turned off for this device.");
+            renderBellControl();
+          });
+        } else { enableNotifications(); }
+      });
+    }
+    function loadSiteNotifications() {
+      fetch(SB_URL + "/rest/v1/site_notifications?select=title,body,url,created_at&order=created_at.desc&limit=5", {
+        headers: { "apikey": SB_ANON, "Authorization": "Bearer " + SB_ANON }
+      }).then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
+        if (!rows || !rows.length) return;
+        var sheet = document.querySelector("#notifSheet .sheet");
+        if (!sheet || document.getElementById("liveNotifs")) return;
+        var wrap = document.createElement("div");
+        wrap.id = "liveNotifs";
+        wrap.innerHTML = rows.map(function (n) {
+          var when = new Date(n.created_at).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+          return '<a class="notif" href="' + esc(n.url || "/") + '" style="text-decoration:none;color:inherit">' +
+            '<span class="ic" style="background:linear-gradient(135deg,#ff7a18,#f5388f)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>' +
+            "<span><b>" + esc(n.title) + ' <small style="color:#999;font-weight:600">' + esc(when) + "</small></b><p>" + esc(n.body) + "</p></span></a>";
+        }).join("");
+        var control = document.getElementById("notifControl");
+        if (control && control.nextSibling) sheet.insertBefore(wrap, control.nextSibling);
+        else sheet.appendChild(wrap);
+        var dot = document.getElementById("bellDot");
+        var seen = null; try { seen = localStorage.getItem("ourshop-notif-seen"); } catch (e) {}
+        if (dot && seen !== rows[0].created_at) { dot.textContent = String(rows.length); dot.hidden = false; }
+        var bell = document.getElementById("bellBtn");
+        if (bell) bell.addEventListener("click", function () {
+          try { localStorage.setItem("ourshop-notif-seen", rows[0].created_at); } catch (e) {}
+        });
+      }).catch(function () {});
+    }
+    /* ---- Soft professional prompt (never nags) ---- */
+    function maybePrompt() {
+      if (!supported || Notification.permission !== "default" || !consentOk()) return;
+      var until = 0;
+      try { until = Number(localStorage.getItem("ourshop-notif-prompt") || 0); } catch (e) {}
+      if (Date.now() < until) return;
+      if (document.getElementById("notifPrompt")) return;
+      var card = document.createElement("div");
+      card.id = "notifPrompt";
+      card.setAttribute("role", "region");
+      card.setAttribute("aria-label", "Enable notifications");
+      card.style.cssText = "position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:59;background:#1d1430;color:#fff;border-radius:18px;padding:16px;box-shadow:0 14px 36px rgba(0,0,0,.4);max-width:520px;margin:0 auto";
+      card.innerHTML =
+        '<div style="display:flex;gap:12px;align-items:flex-start">' +
+        '<span style="flex:0 0 auto;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#ff7a18,#f5388f)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>' +
+        '<span style="flex:1"><b style="display:block;font-size:1rem">Never miss a deal</b>' +
+        '<span style="display:block;margin-top:3px;font-size:.88rem;line-height:1.45;color:#e8e2f5">One short notification when new products and price drops arrive. No spam, turn off anytime.</span></span></div>' +
+        '<div style="display:flex;gap:10px;margin-top:14px">' +
+        '<button id="notifEnable" style="flex:1;min-height:46px;border:0;border-radius:999px;background:linear-gradient(135deg,#ff7a18,#f5388f);color:#fff;font-weight:800;cursor:pointer">Enable notifications</button>' +
+        '<button id="notifLater" style="flex:1;min-height:46px;border:1px solid #ffffff66;border-radius:999px;background:transparent;color:#fff;font-weight:800;cursor:pointer">Not now</button></div>';
+      document.body.appendChild(card);
+      document.getElementById("notifEnable").addEventListener("click", function () {
+        card.remove(); enableNotifications();
+      });
+      document.getElementById("notifLater").addEventListener("click", function () {
+        try { localStorage.setItem("ourshop-notif-prompt", String(Date.now() + 14 * 864e5)); } catch (e) {}
+        card.remove();
+      });
+    }
+    function init() {
+      renderBellControl();
+      loadSiteNotifications();
+      if (supported && Notification.permission === "granted" && consentOk()) {
+        subscribe().catch(function () {}); /* keep subscription fresh */
+      }
+      setTimeout(maybePrompt, 20000);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+    else init();
+  })();
