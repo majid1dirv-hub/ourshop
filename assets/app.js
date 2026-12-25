@@ -407,8 +407,8 @@
           img._fbWired = true;
           var apply = function () {
             var p = byId(img.getAttribute("data-pid"));
-            var fb = productFallback(p, img.getAttribute("src"));
-            if (fb && img.getAttribute("src") !== fb) img.src = fb;
+            var fb = noAvif(productFallback(p, img.getAttribute("src")));
+            if (fb && img.getAttribute("src") !== fb) { img._fmtTried = false; img.src = fb; }
           };
           img.addEventListener("error", apply);
           if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) apply();
@@ -712,7 +712,7 @@
           return true;
         });
       }
-      function imgUrl(u,size){return u?String(u).replace(/_\d+x\d+q\d+/,"_"+size+"x"+size+"q75"):u;}
+      /* Photos: ae-pic URLs end in .jpg_.avif, but AVIF does not open in many mobile browsers. Strip the _.avif suffix so the JPG version is used (e.g. _350x350q75.jpg, verified on the AliExpress CDN); if that fails, onerror retries the .jpg_.webp version. */ function noAvif(u){return u?String(u).replace(/_\.avif$/i,"").replace(/\.avif$/i,".jpg"):u;} function imgUrl(u,size){return u?noAvif(u).replace(/_\d+x\d+q\d+/,"_"+size+"x"+size+"q75"):u;} function imgAltFormat(src){src=String(src||"");return /ae-pic[^/]*\.aliexpress-media\.com/i.test(src)&&/\.jpg$/i.test(src)?src+"_.webp":"";} document.addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="IMG"||t._fmtTried)return;var alt=imgAltFormat(t.getAttribute("src"));if(alt){t._fmtTried=true;e.stopPropagation();t.src=alt;}},true);
       function cardHtml(p, wide, eager) {
         var loved = wishlist.indexOf(p.id) !== -1;
         /* Majid's decision (23 Dec 2026): clicking the card picture goes
