@@ -958,7 +958,7 @@
         state.detailId = id;
         state.detailQty = 1;
         state.detailColor = p.variants[0].hex;
-        $("detailImg").src = p.img;
+        $("detailImg")._fmtTried = false; $("detailImg").src = imgUrl(p.img, 750);
         $("detailImg").alt = p.alt;
         $("detailImg").setAttribute("data-pid", p.id);
         wireFallbacks($("detailImg").parentNode);
