@@ -497,7 +497,7 @@
         view: "home",
         category: "all",
         query: "",
-        filters: { maxPrice: 100, priceChip: "all", color: null, rating: 0, ship: false, fast: false, sale: false },
+        filters: { minPrice: 0, maxPrice: 0, color: null, rating: 0, ship: false, fast: false, sale: false },
         filtersActive: false,
         detailId: "bomber",
         detailQty: 1,
@@ -609,24 +609,16 @@
           b.addEventListener("click", function () { setCategory(b.getAttribute("data-cat")); });
         });
       }
-      function exploreMoreCard(key, label) {
-        return '<button class="explore-card" data-explore="' + key + '" aria-label="Explore more ' + esc(label) + '">' +
-          '<span class="explore-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>' +
-          '<span class="explore-txt"><b>Explore More</b><small>' + esc(label) + '</small></span></button>';
-      }
       function renderCatGrid() {
         /* Categories (Majid, 24 Dec 2026): professional horizontal
-           right-to-left scrolling line like big shopping sites, with an
-           "Explore More" card between categories. Below, each category
-           gets its own horizontal product row with Explore More at the end. */
+           scrolling line of category tiles only — no Explore More cards
+           between them (removed same day at his request). */
         var tiles = [];
-        ALL_CATS.forEach(function (c, i) {
+        ALL_CATS.forEach(function (c) {
           tiles.push('<button class="cat-tile' + (state.category === c.key ? " on" : "") + '" data-cat="' + c.key + '">' +
             '<span class="ic" style="background:' + c.color + '1f;color:' + c.color + '">' + ICONS[c.icon] + '</span>' +
             '<span class="cat-name">' + esc(c.label) + '</span></button>');
-          /* Explore More card removed */
         });
-        /* Explore More card removed */
         $("catGrid").innerHTML = tiles.join("");
         Array.prototype.forEach.call($("catGrid").querySelectorAll(".cat-tile"), function (b) {
           b.addEventListener("click", function () {
@@ -651,16 +643,18 @@
         if (!wrap) return;
         if (state.category === "all") {
           /* All: one horizontal scrolling row per category (not only
-             downward scroll), Explore More card at the end of each row. */
+             downward scroll), one professional Explore More button
+             beside each category heading. */
           $("catProductsTitle").textContent = "Shop by Category";
           wrap.className = "cat-rows";
           wrap.innerHTML = ALL_CATS.map(function (c) {
             var list = PRODUCTS.filter(function (p) { return p.category === c.key; });
             if (!list.length) return "";
             return '<section class="hrow-sec"><div class="hrow-head"><div><h2>' + esc(c.label) + '</h2></div>' +
-              '<button class="see-all" data-explore="' + c.key + '">Explore More →</button></div>' +
+              '<button class="see-all explore-btn" data-explore="' + c.key + '" aria-label="Explore more ' + esc(c.label) + '">Explore More' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button></div>' +
               '<div class="hrow">' + list.slice(0, 10).map(function (p) { return cardHtml(p, false); }).join("") +
-              "" + '</div></section>';
+              '</div></section>';
           }).join("") || '<div class="empty"><b>No products yet</b>New products are coming soon.</div>';
           bindCards(wrap); bindExplore(wrap);
           return;
@@ -702,8 +696,9 @@
           }
           var f = state.filters;
           if (state.filtersActive) {
-            if (!priceChipMatch(p.price, f.priceChip)) return false;
-            if (f.color && !p.variants.some(function (v) { return colorFamily(v.name) === f.color; })) return false;
+            if (f.maxPrice && p.price > f.maxPrice) return false;
+            if (f.minPrice && p.price < f.minPrice) return false;
+            if (f.color && !p.variants.some(function (v) { return colorFamily(v) === f.color; })) return false;
             if (f.rating && p.rating < f.rating) return false;
             if (f.ship && !p.freeShip) return false;
             if (f.fast && !p.fast) return false;
@@ -712,7 +707,11 @@
           return true;
         });
       }
-      /* Photos: ae-pic URLs end in .jpg_.avif, but AVIF does not open in many mobile browsers. Strip the _.avif suffix so the JPG version is used (e.g. _350x350q75.jpg, verified on the AliExpress CDN); if that fails, onerror retries the .jpg_.webp version. */ function noAvif(u){return u?String(u).replace(/_\.avif$/i,"").replace(/\.avif$/i,".jpg"):u;} function imgUrl(u,size){return u?noAvif(u).replace(/_\d+x\d+q\d+/,"_"+size+"x"+size+"q75"):u;} function imgAltFormat(src){src=String(src||"");if(/\.avif$/i.test(src))return noAvif(src);return /ae-pic[^/]*\.aliexpress-media\.com/i.test(src)&&/\.jpg$/i.test(src)?src+"_.webp":"";} document.addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="IMG")return;var alt=imgAltFormat(t.getAttribute("src"));if(alt&&t._fmtTried!==alt){t._fmtTried=alt;e.stopPropagation();t.src=alt;}},true);
+      function imgUrl(u,size){return u?String(u).replace(/_\.avif$/i,"").replace(/\.avif$/i,".jpg").replace(/_\d+x\d+q\d+/,"_"+size+"x"+size+"q80"):u;}
+      /* Photo safety (25 Dec 2026): AVIF photos do not open on many mobile
+         browsers, so imgUrl serves JPG/WebP instead. If any photo still
+         fails, retry once without AVIF, then once at original size. */
+      document.addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="IMG"||!t.src)return;var n=+(t.dataset.imgRetry||0);if(n>=2)return;t.dataset.imgRetry=n+1;var src=t.src.replace(/_\.avif($|\?)/i,"$1").replace(/\.avif($|\?)/i,".jpg$1");if(n===1)src=src.replace(/_\d+x\d+q\d+/,"_960x960q75");if(src!==t.src)t.src=src;},true);
       function cardHtml(p, wide, eager) {
         var loved = wishlist.indexOf(p.id) !== -1;
         /* Majid's decision (23 Dec 2026): clicking the card picture goes
@@ -851,11 +850,12 @@
         wrap.innerHTML = wishlist.map(function (id) {
           var p = byId(id);
           if (!p) return "";
-          return '<div class="cart-item">' +
-            '<img src="' + imgUrl(p.img,220) + '" alt="' + esc(p.alt || p.name) + '" title="' + esc(p.name) + '" width="220" height="220" loading="lazy" decoding="async" data-pid="' + p.id + '" />' +
-            '<div class="info"><div class="nm">' + esc(p.name) + '</div><div class="pr">' + money(p.price) + '</div>' +
+          return '<div class="cart-item wish-item">' +
+            '<img src="' + imgUrl(p.img,350) + '" alt="' + esc(p.alt || p.name) + '" title="' + esc(p.name) + '" width="350" height="350" loading="lazy" decoding="async" data-pid="' + p.id + '" />' +
+            '<div class="info"><div class="nm">' + esc(p.name) + '</div>' +
+            '<div class="pr">' + money(p.price) + (p.off > 0 ? ' <span class="wish-old">' + money(p.old) + '</span> <span class="wish-off">-' + p.off + '%</span>' : '') + '</div>' +
             '<div class="row2">' + (p.link
-              ? '<a class="buy-btn" style="margin-top:0;width:auto;padding:0 18px;height:44px;min-height:44px;text-decoration:none" href="' + esc(p.link) + '" target="_blank" rel="sponsored nofollow noopener" data-wlink="' + p.id + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg> Buy Now</a>'
+              ? '<a class="buy-btn wish-buy" href="' + esc(p.link) + '" target="_blank" rel="sponsored nofollow noopener" data-wlink="' + p.id + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg> Buy Now</a>'
               : '') + '</div></div>' +
             '<button class="rm-btn" data-wrm="' + p.id + '" aria-label="Remove from wishlist">' + ICONS.trash + '</button></div>';
         }).join("");
@@ -958,7 +958,7 @@
         state.detailId = id;
         state.detailQty = 1;
         state.detailColor = p.variants[0].hex;
-        $("detailImg")._fmtTried = false; $("detailImg").src = imgUrl(p.img, 750);
+        $("detailImg").src = imgUrl(p.img,750);
         $("detailImg").alt = p.alt;
         $("detailImg").setAttribute("data-pid", p.id);
         wireFallbacks($("detailImg").parentNode);
@@ -1043,7 +1043,7 @@
       }
       function setDetailImage(src) {
         state.detailImgSrc = src;
-        $("detailImg")._fmtTried = false; $("detailImg").src = imgUrl(src,750);
+        $("detailImg").src = imgUrl(src,750);
         var p = byId(state.detailId);
         if (p) {
           var match = null;
@@ -1074,9 +1074,86 @@
       document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheets(); });
 
       /* ---------------- Filters ---------------- */
+      /* Prerendered pages may still carry the old price-slider markup;
+         upgrade it in place to the price chips so every page matches. */
+      function upgradeFilterSheet() {
+        var slider = $("fPrice");
+        if (slider && !$("fPrices")) {
+          var group = slider.closest ? slider.closest(".f-group") : slider.parentNode;
+          if (group) group.innerHTML =
+            '<span class="f-title">Price</span>' +
+            '<div class="price-chips" id="fPrices" role="group" aria-label="Filter by price">' +
+            '<button class="price-chip on" data-min="0" data-max="0">All</button>' +
+            '<button class="price-chip" data-min="0" data-max="10">Under $10</button>' +
+            '<button class="price-chip" data-min="0" data-max="50">Under $50</button>' +
+            '<button class="price-chip" data-min="0" data-max="100">Under $100</button>' +
+            '<button class="price-chip" data-min="0" data-max="500">Under $500</button>' +
+            '<button class="price-chip" data-min="100" data-max="0">$100+</button></div>';
+        }
+        var sale = $("fSale");
+        if (sale && sale.parentNode && sale.parentNode.parentNode &&
+            String(sale.parentNode.parentNode.className).indexOf("check-row") === -1) {
+          var row = document.createElement("div");
+          row.className = "check-row";
+          sale.parentNode.parentNode.insertBefore(row, sale.parentNode);
+          row.appendChild(sale.parentNode);
+        }
+      }
+      upgradeFilterSheet();
+      /* Colour filter (Majid, 24 Dec 2026): never a long grid of shades.
+         Row 1 = permanent main colours, row 2 = the rest — two rows only,
+         each scrolling sideways on mobile. Variants match by family, so
+         "Dark Green" counts as Green, "Coffee" as Brown, and so on. */
+      var COLOR_FAMILIES = [
+        [{ key: "black", label: "Black", hex: "#1d1d21" }, { key: "white", label: "White", hex: "#f4f4f2" },
+         { key: "grey", label: "Grey", hex: "#9a9aa1" }, { key: "red", label: "Red", hex: "#c1272d" },
+         { key: "blue", label: "Blue", hex: "#33549c" }, { key: "green", label: "Green", hex: "#3f7a4e" },
+         { key: "pink", label: "Pink", hex: "#eec3cd" }, { key: "brown", label: "Brown", hex: "#7a5230" }],
+        [{ key: "beige", label: "Beige", hex: "#e3d3b8" }, { key: "navy", label: "Navy", hex: "#26304f" },
+         { key: "purple", label: "Purple", hex: "#7c5cbf" }, { key: "yellow", label: "Yellow", hex: "#f2c230" },
+         { key: "orange", label: "Orange", hex: "#e07b2a" }, { key: "gold", label: "Gold", hex: "#c9a227" },
+         { key: "silver", label: "Silver", hex: "#c9ccd1" }, { key: "wine", label: "Burgundy", hex: "#722f37" }]
+      ];
+      function colorFamily(v) {
+        var nm = String((v && v.name) || "").toLowerCase();
+        if (/burgundy|wine|maroon/.test(nm)) return "wine";
+        if (/navy|dark blue/.test(nm)) return "navy";
+        if (/black/.test(nm)) return "black";
+        if (/silver/.test(nm)) return "silver";
+        if (/gold|champagne/.test(nm)) return "gold";
+        if (/pink|rose|blush/.test(nm)) return "pink";
+        if (/purple|violet|lavender|lilac/.test(nm)) return "purple";
+        if (/white|cream|ivory/.test(nm)) return "white";
+        if (/grey|gray|charcoal/.test(nm)) return "grey";
+        if (/red/.test(nm)) return "red";
+        if (/blue/.test(nm)) return "blue";
+        if (/green|olive|army|mint|emerald|khaki green/.test(nm)) return "green";
+        if (/yellow|mustard/.test(nm)) return "yellow";
+        if (/orange|coral|apricot/.test(nm)) return "orange";
+        if (/beige|khaki|taupe|oatmeal|camel|nude/.test(nm)) return "beige";
+        if (/brown|coffee|chocolate|\btan\b/.test(nm)) return "brown";
+        var m = /^#([0-9a-f]{6})$/i.exec(String((v && v.hex) || ""));
+        if (!m) return "grey";
+        var n = parseInt(m[1], 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+        var mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 510;
+        if (mx - mn < 24) return l > 0.88 ? "white" : (l < 0.16 ? "black" : "grey");
+        var h = 0;
+        if (mx === r) h = ((g - b) / (mx - mn)) % 6; else if (mx === g) h = (b - r) / (mx - mn) + 2; else h = (r - g) / (mx - mn) + 4;
+        h = h * 60; if (h < 0) h += 360;
+        if (h < 15 || h >= 345) return l < 0.3 ? "wine" : "red";
+        if (h < 45) return l > 0.62 ? "beige" : (l < 0.32 ? "brown" : "orange");
+        if (h < 70) return "yellow";
+        if (h < 165) return "green";
+        if (h < 255) return l < 0.28 ? "navy" : "blue";
+        if (h < 290) return "purple";
+        return "pink";
+      }
       function renderFilterColors() {
-        $("fColors").innerHTML = FILTER_COLORS.map(function (c) {
-          return '<button class="swatch' + (state.filters.color === c ? " on" : "") + '" data-fcolor="' + c + '" style="background:' + c + '" aria-label="Filter by color ' + (COLOR_NAMES[c] || c) + '"></button>';
+        $("fColors").innerHTML = COLOR_FAMILIES.map(function (row) {
+          return '<div class="f-swatch-row">' + row.map(function (c) {
+            return '<button class="swatch' + (state.filters.color === c.key ? " on" : "") + '" data-fcolor="' + c.key +
+              '" style="background:' + c.hex + '" aria-label="Filter by color ' + c.label + '" title="' + c.label + '"></button>';
+          }).join("") + '</div>';
         }).join("");
         Array.prototype.forEach.call($("fColors").querySelectorAll("[data-fcolor]"), function (b) {
           b.addEventListener("click", function () {
@@ -1087,9 +1164,11 @@
         });
       }
       function resetFilters() {
-        state.filters = { maxPrice: 100, priceChip: "all", color: null, rating: 0, ship: false, fast: false, sale: false };
+        state.filters = { minPrice: 0, maxPrice: 0, color: null, rating: 0, ship: false, fast: false, sale: false };
         state.filtersActive = false;
-        window.__priceChip = "all"; if (window.__renderPriceChips) window.__renderPriceChips(); /* price chips */
+        Array.prototype.forEach.call($("fPrices").querySelectorAll(".price-chip"), function (c) {
+          c.classList.toggle("on", c.getAttribute("data-min") === "0" && c.getAttribute("data-max") === "0");
+        });
         $("fSale").checked = false;
         Array.prototype.forEach.call($("fRatings").querySelectorAll(".rate-chip"), function (c) {
           c.classList.toggle("on", c.getAttribute("data-rate") === "0");
@@ -1421,9 +1500,11 @@
         renderProducts();
       });
       $("filterBtn").addEventListener("click", function () { openSheet("filterSheet"); });
-      $("fPrice").addEventListener("input", function () {
-        var v = parseInt($("fPrice").value, 10);
-        $("fPriceVal").textContent = v >= 100 ? "$100+" : "$" + v;
+      Array.prototype.forEach.call($("fPrices").querySelectorAll(".price-chip"), function (c) {
+        c.addEventListener("click", function () {
+          Array.prototype.forEach.call($("fPrices").querySelectorAll(".price-chip"), function (x) { x.classList.remove("on"); });
+          c.classList.add("on");
+        });
       });
       Array.prototype.forEach.call($("fRatings").querySelectorAll(".rate-chip"), function (c) {
         c.addEventListener("click", function () {
@@ -1434,7 +1515,9 @@
       $("filterReset").addEventListener("click", function () { resetFilters(); renderProducts(); toast("Filters reset"); });
       $("filterApply").addEventListener("click", function () {
         var rateBtn = $("fRatings").querySelector(".rate-chip.on");
-        state.filters.priceChip = window.__priceChip || "all";
+        var priceBtn = $("fPrices").querySelector(".price-chip.on");
+        state.filters.minPrice = priceBtn ? parseInt(priceBtn.getAttribute("data-min"), 10) || 0 : 0;
+        state.filters.maxPrice = priceBtn ? parseInt(priceBtn.getAttribute("data-max"), 10) || 0 : 0;
         state.filters.rating = rateBtn ? parseInt(rateBtn.getAttribute("data-rate"), 10) : 0;
         state.filters.ship = false;
         state.filters.fast = false; var ff=document.getElementById("fFast"); if(ff&&ff.parentElement)ff.parentElement.style.display="none";
@@ -1624,18 +1707,3 @@
     document.getElementById('consentAccept').addEventListener('click', function () { _choose('accepted'); });
     document.getElementById('consentReject').addEventListener('click', function () { _choose('rejected'); });
   }
-
-/* 2026-12-24: color families (2 rows) + price chips */
-function colorFamily(name){var n=String(name||"").toLowerCase();var rules=[["burgundy",["burgundy","wine","maroon"]],["navy",["navy"]],["beige",["beige","khaki","cream","oatmeal","ivory"]],["brown",["coffee","chocolate","brown","taupe","camel","tan"]],["gold",["gold"]],["silver",["silver"]],["purple",["purple","violet","lavender","lilac"]],["orange",["orange"]],["yellow",["yellow","mustard"]],["pink",["pink","rose","blush","coral"]],["green",["green","olive","mint","emerald","army"]],["red",["red"]],["blue",["blue"]],["black",["black"]],["white",["white"]],["grey",["grey","gray","charcoal"]]];for(var i=0;i<rules.length;i++){for(var j=0;j<rules[i][1].length;j++){if(n.indexOf(rules[i][1][j])>-1)return rules[i][0];}}return null;}
-function priceChipMatch(price,chip){if(!chip||chip==="all")return true;if(chip==="over100")return price>=100;var lim=parseInt(chip.replace("under",""),10);return !isNaN(lim)&&price<lim;}
-(function(){
-var ROWS=[[["Black","#17171c"],["White","#ffffff"],["Grey","#8f8f96"],["Red","#d92b2b"],["Blue","#2f6fed"],["Green","#1f9d55"],["Pink","#ff8fb2"],["Brown","#7a4a2b"]],[["Beige","#d8c3a5"],["Navy","#26304f"],["Purple","#7c4dff"],["Yellow","#f5c518"],["Orange","#f97316"],["Gold","#c9a227"],["Silver","#c0c4cc"],["Burgundy","#722f37"]]];
-renderFilterColors=function(){var el=$("fColors");if(!el)return;el.innerHTML=ROWS.map(function(row){return '<div class="f-color-row">'+row.map(function(c){var key=c[0].toLowerCase();var on=state.filters.color===key;return '<button type="button" class="f-swatch'+(on?" on":"")+'" data-color="'+key+'" aria-label="'+c[0]+'" title="'+c[0]+'"><span class="f-dot" style="background:'+c[1]+'"></span><span>'+c[0]+'</span></button>';}).join("")+'</div>';}).join("");el.querySelectorAll("[data-color]").forEach(function(b){b.addEventListener("click",function(){var key=b.getAttribute("data-color");state.filters.color=(state.filters.color===key?null:key);renderFilterColors();});});};
-window.__priceChip=state.filters.priceChip||"all";
-var CHIPS=[["all","All"],["under10","Under $10"],["under50","Under $50"],["under100","Under $100"],["under500","Under $500"],["over100","$100+"]];
-window.__renderPriceChips=function(){var el=document.getElementById("priceChips");if(!el)return;el.innerHTML=CHIPS.map(function(c){return '<button type="button" class="price-chip'+(window.__priceChip===c[0]?" on":"")+'" data-chip="'+c[0]+'">'+c[1]+'</button>';}).join("");el.querySelectorAll("[data-chip]").forEach(function(b){b.addEventListener("click",function(){window.__priceChip=b.getAttribute("data-chip");window.__renderPriceChips();});});};
-var range=$("fPrice");
-if(range&&!document.getElementById("priceChips")){range.style.display="none";var val=$("fPriceVal");if(val)val.style.display="none";var box=document.createElement("div");box.id="priceChips";box.className="price-chips";range.parentNode.insertBefore(box,range.nextSibling);}
-window.__renderPriceChips();
-renderFilterColors();
-})();
