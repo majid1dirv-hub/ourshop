@@ -416,7 +416,7 @@
       }
       function loadBackendProducts() {
         if (!window.fetch) return;
-        var url = SUPABASE_URL + "/rest/v1/products?select=*,categories(name,slug),product_colours(colour_name,image_url,sort_order,price),product_photos(image_url,label,sort_order)&is_active=eq.true&order=created_at.asc";
+        var url = SUPABASE_URL + "/rest/v1/products?select=id,name,slug,price,was_price,rating,reviews,sold_count,affiliate_url,main_image_url,description,is_featured,created_at,categories(name,slug),product_colours(colour_name,image_url,sort_order,price),product_photos(image_url,label,sort_order)&is_active=eq.true&order=created_at.asc";
         var ctrl = window.AbortController ? new AbortController() : null;
         var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 9000) : null;
         fetch(url, {
