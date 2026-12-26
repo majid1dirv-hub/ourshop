@@ -16,6 +16,7 @@
 ## Products
 
 - [Women Apres-Ski Knit Sweater](https://ourshop.pages.dev/product/apres-ski-knit-sweater/) — $49.41, Fashion
+- [Women Black Gold Sequin Splice Midi Dress](https://ourshop.pages.dev/product/black-gold-sequin-splice-midi-dress/) — $22.29, Winter Fashion
 - [Women Sequin Mini Dress Party](https://ourshop.pages.dev/product/black-sequin-mini-dress/) — $8.45, Fashion
 - [Women Sequin Wide Leg Trousers](https://ourshop.pages.dev/product/black-sequin-wide-leg-trousers/) — $25.79, Fashion
 - [Women Velvet Jumpsuit Party](https://ourshop.pages.dev/product/black-velvet-jumpsuit/) — $20.92, Fashion
@@ -47,9 +48,11 @@
 - [Women Crystal Wraparound Stiletto Sandals](https://ourshop.pages.dev/product/crystal-wraparound-sandals/) — $47.54, Footwear
 - [Women Double-Breasted Long Blazer](https://ourshop.pages.dev/product/double-breasted-long-blazer/) — $58.29, Winter Fashion
 - [Women Winter Earmuffs](https://ourshop.pages.dev/product/earmuffs/) — $3.85, Accessories
+- [Women Emerald One Shoulder Velvet Midi Dress](https://ourshop.pages.dev/product/emerald-one-shoulder-velvet-midi-dress/) — $36.76, Winter Fashion
 - [Women Emerald Sequin Mermaid Maxi Dress](https://ourshop.pages.dev/product/emerald-sequin-mermaid-maxi-dress/) — $71.31, Winter Fashion
 - [Women Emerald Sequin One-Shoulder Jumpsuit](https://ourshop.pages.dev/product/emerald-sequin-one-shoulder-jumpsuit/) — $47.29, Winter Fashion
 - [Women Emerald Velvet Evening Gown](https://ourshop.pages.dev/product/emerald-velvet-evening-gown/) — $84.03, Fashion
+- [Women Emerald Velvet Ruched Slit Midi Dress](https://ourshop.pages.dev/product/emerald-velvet-ruched-slit-midi-dress/) — $18.08, Winter Fashion
 - [Women Emerald Velvet Trouser Suit](https://ourshop.pages.dev/product/emerald-velvet-trouser-suit/) — $20.05, Fashion
 - [Women Fair Isle Knit Sweater](https://ourshop.pages.dev/product/fair-isle-sweater/) — $24.79, Winter Fashion
 - [Women Faux Fox Fur Stole Shawl Wrap](https://ourshop.pages.dev/product/faux-fox-fur-stole-shawl/) — $22.75, Accessories
@@ -70,6 +73,7 @@
 - [Fashion Women Fluffy Slippers Winter Indoor](https://ourshop.pages.dev/product/fluffy-slippers/) — $6.39, Footwear
 - [Women Gold Earrings Set](https://ourshop.pages.dev/product/gold-earrings-set/) — $0.99, Accessories
 - [Women Gold Sequin A-Line Midi Dress](https://ourshop.pages.dev/product/gold-sequin-aline-midi-dress/) — $25.99, Winter Fashion
+- [Women Gold Sequin Halter Backless Mini Dress](https://ourshop.pages.dev/product/gold-sequin-halter-mini-dress/) — $19.05, Winter Fashion
 - [Women Gold Sequin Party Top](https://ourshop.pages.dev/product/gold-sequin-top/) — $17.65, Fashion
 - [Women Gold Sequin Wide Leg Jumpsuit](https://ourshop.pages.dev/product/gold-sequin-wide-leg-jumpsuit/) — $31.79, Fashion
 - [Women Gold Velvet Sequin Wrap Mini Dress](https://ourshop.pages.dev/product/gold-velvet-sequin-wrap-mini-dress/) — $43.98, Winter Fashion
@@ -143,6 +147,7 @@
 - [Women Silver Sequin Maxi Dress](https://ourshop.pages.dev/product/silver-sequin-maxi-dress/) — $69.60, Winter Fashion
 - [Women Silver Sequin Midi Skirt](https://ourshop.pages.dev/product/silver-sequin-midi-skirt/) — $56.74, Fashion
 - [Women Silver Sequin Mini Dress](https://ourshop.pages.dev/product/silver-sequin-mini-dress/) — $25.36, Fashion
+- [Women Silver Sequin Twist Slit Midi Dress](https://ourshop.pages.dev/product/silver-sequin-twist-slit-midi-dress/) — $6.29, Winter Fashion
 - [Women Slouchy Buckle Moto Boots](https://ourshop.pages.dev/product/slouchy-buckle-moto-boots/) — $63.53, Footwear
 - [Men Casual Sport Shoes Breathable Lightweight Sneakers](https://ourshop.pages.dev/product/sneakers/) — $7.89, Footwear
 - [Women Suede Shoulder Bag](https://ourshop.pages.dev/product/suede-shoulder-bag/) — $54.32, Accessories
@@ -164,6 +169,7 @@
 - [Women White Sequin A-Line Mini Dress](https://ourshop.pages.dev/product/white-sequin-aline-mini-dress/) — $13.09, Winter Fashion
 - [Women Wide Leg Corduroy Trousers](https://ourshop.pages.dev/product/wide-leg-corduroy-trousers/) — $22.88, Fashion
 - [Women Wine Red Patent Loafers](https://ourshop.pages.dev/product/wine-red-patent-loafers/) — $17.69, Footwear
+- [Women Wine Red Sequin Halter Mini Dress](https://ourshop.pages.dev/product/wine-red-sequin-halter-mini-dress/) — $28.09, Winter Fashion
 - [Men Winter Knitted Hat Plush Warmth Peaked Cap with Earmuff](https://ourshop.pages.dev/product/winter-beanie/) — $3.59, Accessories
 - [Women Winter Boots Waterproof](https://ourshop.pages.dev/product/winter-boots/) — $9.59, Footwear
 - [Winter Warm Gloves Touchscreen Fleece Lining](https://ourshop.pages.dev/product/winter-gloves/) — $4.39, Winter Fashion
