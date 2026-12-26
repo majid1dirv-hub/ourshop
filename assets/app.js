@@ -1836,8 +1836,8 @@
         wrap.innerHTML = rows.map(function (n) {
           var when = new Date(n.created_at).toLocaleDateString(undefined, { day: "numeric", month: "short" });
           var photo = notifPhoto(n); return '<a class="notif" data-db="1" href="' + esc(n.url || "/") + '" style="text-decoration:none;color:inherit">' + (photo ? '<img src="' + esc(photo) + '" alt="" loading="lazy" style="width:58px;height:58px;flex:0 0 58px;object-fit:cover;border-radius:12px">' : '') +
-            (photo ? '' : '<span class="ic" style="background:linear-gradient(135deg,#ff7a18,#f5388f)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>' : '') + "<span><b>" + esc(n.title) + ' <small style="color:#999;font-weight:600">' + esc(when) + "</small></b><p>" + esc(n.body) + "</p></span></a>";
-        + "<span><b>" + esc(n.title) + ' <small style="font-weight:400;opacity:.7">' + esc(when) + "</small></b><p>" + esc(n.body || "") + "</p></span></a>"; }).join("");
+            (photo ? '' : '<span class="ic" style="background:linear-gradient(135deg,#ff7a18,#f5388f)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>') + "<span><b>" + esc(n.title) + ' <small style="color:#999;font-weight:600">' + esc(when) + "</small></b><p>" + esc(n.body) + "</p></span></a>";
+        }).join("");
         var control = document.getElementById("notifControl");
         if (control && control.nextSibling) sheet.insertBefore(wrap, control.nextSibling);
         else sheet.appendChild(wrap);
