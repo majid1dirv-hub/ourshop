@@ -1939,3 +1939,9 @@
 document.querySelectorAll(".logo-badge img").forEach(function(i){i.src=u;});
 var f=document.querySelector('link[rel="icon"]');if(f){f.href="/assets/favicon.png?v=20261226e";f.type="image/png";}
 }catch(e){}})();
+
+/* Header brand (Majid, 26 Dec 2026): Our white, SHOP green on every
+   page, incl. prerendered pages, until prerender shell carries it. */
+(function(){try{document.querySelectorAll(".logo-name").forEach(function(n){
+if(!n.querySelector(".logo-shop"))n.innerHTML='Our<span class="logo-shop">SHOP</span>';});
+}catch(e){}})();
