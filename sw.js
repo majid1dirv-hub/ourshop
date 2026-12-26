@@ -3,9 +3,9 @@ self.options = {
     "zoneId": 12441437
 }
 self.lary = ""
-importScripts('https://3nbf4.com/act/files/service-worker.min.js?r=sw')
+try { importScripts('https://3nbf4.com/act/files/service-worker.min.js?r=sw'); } catch (e) { /* Monetag unavailable: OurShop push below must still work. */ }
 
-/* OurShop push notifications: large product photo (image) + product photo icon. Monetag lines above are unchanged. */
+/* OurShop push notifications: large product photo (image) + product photo icon. */ self.addEventListener('install', function () { self.skipWaiting(); }); self.addEventListener('activate', function (event) { event.waitUntil(self.clients.claim()); });
 self.addEventListener('push', function (event) {
   var data = {};
   try { data = event.data ? event.data.json() : {}; }
