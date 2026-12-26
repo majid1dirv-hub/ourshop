@@ -1891,3 +1891,88 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
     else init();
   })();
+
+/* ---- Bell notifications from the database (site_notifications) ----
+   Removes the 3 old hardcoded notifications from every page's bell sheet
+   and shows the real published notifications with a 58px product photo. */
+;(function () {
+  var STATIC_TITLES = ['seasonal deals', 'shipping options', 'trending winter fashion'];
+  function bellSheet() {
+    return document.querySelector('#notifSheet .sheet') || document.getElementById('notifSheet');
+  }
+  function cleanStaticNotifs() {
+    var sheet = bellSheet();
+    if (!sheet) return;
+    sheet.querySelectorAll('.notif').forEach(function (el) {
+      if (el.closest('#dbNotifs')) return;
+      var t = (el.textContent || '').toLowerCase();
+      if (STATIC_TITLES.some(function (s) { return t.indexOf(s) > -1; })) el.remove();
+    });
+    var old = document.getElementById('liveNotifs');
+    if (old) old.remove();
+  }
+  window.cleanStaticNotifs = cleanStaticNotifs;
+  function photoFor(n) {
+    var p = n.image_url || n.image || n.icon || n.photo_url || n.photo || n.product_image || '';
+    if (p) return p;
+    try {
+      var m = String(n.url || '').match(/\/product\/([^\/?#]+)/);
+      if (m && typeof PRODUCTS !== 'undefined') {
+        var slug = decodeURIComponent(m[1]);
+        for (var i = 0; i < PRODUCTS.length; i++) {
+          var s = (typeof SLUGS !== 'undefined' && SLUGS[PRODUCTS[i].id]) || '';
+          if (s === slug) return (typeof imgUrl === 'function' ? imgUrl(PRODUCTS[i].img, 300) : PRODUCTS[i].img) || '';
+        }
+      }
+    } catch (e) {}
+    return '';
+  }
+  function renderNotifs(rows) {
+    var sheet = bellSheet();
+    if (!sheet) return;
+    cleanStaticNotifs();
+    var box = document.getElementById('dbNotifs');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'dbNotifs';
+      var control = document.getElementById('notifControl');
+      if (control && control.nextSibling) sheet.insertBefore(box, control.nextSibling);
+      else sheet.appendChild(box);
+    }
+    rows = (rows || []).filter(function (n) {
+      return n && n.is_active !== false && n.active !== false && n.published !== false;
+    });
+    if (!rows.length) {
+      box.innerHTML = '<div class="notif"><span><b>No notifications yet</b><p>New products and offers will appear here.</p></span></div>';
+      return;
+    }
+    box.innerHTML = rows.map(function (n) {
+      var photo = photoFor(n);
+      var img = photo
+        ? '<img src="' + esc(photo) + '" alt="" width="58" height="58" loading="lazy" style="width:58px;height:58px;flex:0 0 58px;object-fit:cover;border-radius:12px">'
+        : '<span class="ic">🔔</span>';
+      return '<a class="notif" href="' + esc(n.url || '/') + '" style="text-decoration:none;color:inherit">' + img +
+        '<span><b>' + esc(n.title || 'OurShop') + '</b><p>' + esc(n.body || '') + '</p></span></a>';
+    }).join('');
+  }
+  function loadDbNotifs() {
+    cleanStaticNotifs();
+    if (typeof SB_URL === 'undefined' || typeof SB_KEY === 'undefined') { renderNotifs([]); return; }
+    fetch(SB_URL + '/rest/v1/site_notifications?select=*&order=created_at.desc&limit=10', {
+      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }
+    })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(renderNotifs)
+      .catch(function () { renderNotifs([]); });
+  }
+  function startDbNotifs() {
+    loadDbNotifs();
+    var sheet = bellSheet();
+    if (sheet && window.MutationObserver) {
+      new MutationObserver(function () { cleanStaticNotifs(); })
+        .observe(sheet, { childList: true, subtree: true });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startDbNotifs);
+  else startDbNotifs();
+})();
