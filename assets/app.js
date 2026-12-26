@@ -427,7 +427,7 @@
           return r.json();
         }).then(function (rows) {
           if (timer) clearTimeout(timer);
-          if (!rows || !rows.length) return; /* empty backend: built-ins stay */ /* empty backend: built-ins stay */
+          if (!rows || !rows.length) return; /* empty backend: built-ins stay */
           var mapped = [];
           rows.forEach(function (row) { if (row && row.name) mapped.push(fromBackend(row)); });
           if (!mapped.length) return;
@@ -645,6 +645,8 @@
           /* All: one horizontal scrolling row per category (not only
              downward scroll), one professional Explore More button
              beside each category heading. */
+          /* Majid 26 Dec 2026: category heading line removed completely. */
+          var _ct=$("catProductsTitle"); if(_ct&&_ct.parentElement)_ct.parentElement.style.display="none";
           wrap.className = "cat-rows";
           wrap.innerHTML = ALL_CATS.map(function (c) {
             var list = PRODUCTS.filter(function (p) { return p.category === c.key; });
@@ -659,6 +661,7 @@
           return;
         }
         var list = PRODUCTS.filter(function (p) { return p.category === state.category; });
+        var _ct2=$("catProductsTitle"); if(_ct2&&_ct2.parentElement)_ct2.parentElement.style.display="";
         $("catProductsTitle").textContent = CAT_LABEL[state.category] || "Products";
         wrap.className = "grid";
         wrap.innerHTML = list.length ? list.map(function (p) { return cardHtml(p, false); }).join("")
@@ -1784,7 +1787,7 @@
           try { localStorage.setItem("ourshop-notif-on", "1"); } catch (e) {}
           if (window.gtag) window.gtag("event", "notification_subscribe", {});
           showToast("Notifications on — new deals will reach you first.");
-          renderBellControl(); if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function () {}); var _bell = document.getElementById("bellBtn"); if (_bell && !_bell.dataset.notifReload) { _bell.dataset.notifReload = "1"; _bell.addEventListener("click", function () { loadSiteNotifications(); }); }
+          renderBellControl();
           return true;
         }).catch(function () {
           showToast("Could not turn on notifications. Please try again.");
@@ -1818,24 +1821,60 @@
           unsubscribe().then(function () {
             try { localStorage.removeItem("ourshop-notif-on"); } catch (e) {}
             showToast("Notifications turned off for this device.");
-            renderBellControl(); if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function () {}); var _bell = document.getElementById("bellBtn"); if (_bell && !_bell.dataset.notifReload) { _bell.dataset.notifReload = "1"; _bell.addEventListener("click", function () { loadSiteNotifications(); }); }
+            renderBellControl();
           });
         } else { enableNotifications(); }
       });
     }
-    function cleanStaticNotifs() { var T = ["seasonal deals", "shipping options", "trending winter fashion"]; document.querySelectorAll("#notifSheet .notif").forEach(function (el) { if (el.closest("#liveNotifs")) return; var t = (el.textContent || "").toLowerCase(); if (T.some(function (s) { return t.indexOf(s) > -1; })) el.remove(); }); } function notifPhoto(n) { var p = n.image_url || n.image || n.icon || n.photo_url || n.photo || n.product_image || ""; if (p) return p; var u = String(n.url || ""); for (var i = 0; i < PRODUCTS.length; i++) { var slug = SLUGS[PRODUCTS[i].id] || ""; if (slug && u.indexOf(slug) > -1 && PRODUCTS[i].img) return imgUrl(PRODUCTS[i].img, 300); } return ""; } function loadSiteNotifications() { cleanStaticNotifs();
-      fetch(SB_URL + "/rest/v1/site_notifications?select=*&order=created_at.desc&limit=20", {
+    function cleanStaticNotifs() {
+      /* Remove old hardcoded sample notifications baked into page HTML;
+         only real notifications from site_notifications are shown. */
+      var sheet = document.querySelector("#notifSheet .sheet");
+      if (!sheet) return;
+      sheet.querySelectorAll(".notif").forEach(function (el) {
+        if (!el.closest("#liveNotifs")) el.remove();
+      });
+    }
+    function notifPhoto(u) {
+      if (!u || typeof u !== "string") return "";
+      var ok = /^https:\/\/(ourshop\.pages\.dev|i\.pinimg\.com|ae-pic-a1\.aliexpress-media\.com|ae01\.alicdn\.com)\//.test(u);
+      if (!ok) return "";
+      return u.replace(/_\d+x\d+q\d+\.jpg_\.avif$/, "_350x350q75.jpg").replace(/\.avif$/, ".jpg");
+    }
+    function loadSiteNotifications() {
+      cleanStaticNotifs();
+      fetch(SB_URL + "/rest/v1/site_notifications?select=title,body,url,image,created_at&order=created_at.desc&limit=5", {
         headers: { "apikey": SB_ANON, "Authorization": "Bearer " + SB_ANON }
       }).then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
-        if (!Array.isArray(rows)) rows = []; var _seen = {}; rows = rows.filter(function (n) { if (n.is_active === false || n.active === false || n.published === false) return false; var k = n.id != null ? "id:" + n.id : [n.title, n.body, n.url, n.created_at].join("|"); if (_seen[k]) return false; _seen[k] = 1; return true; }).slice(0, 5); if (!rows.length) { cleanStaticNotifs(); return; }
+        if (!rows || !rows.length) {
+          var sh = document.querySelector("#notifSheet .sheet");
+          var oldE = document.getElementById("liveNotifs"); if (oldE) oldE.remove();
+          if (sh) {
+            var empty = document.createElement("div");
+            empty.id = "liveNotifs";
+            empty.innerHTML = '<p style="margin:6px 2px;color:#777;font-size:.9rem">No notifications yet. New deals will appear here.</p>';
+            var ctl = document.getElementById("notifControl");
+            if (ctl && ctl.nextSibling) sh.insertBefore(empty, ctl.nextSibling); else sh.appendChild(empty);
+          }
+          return;
+        }
         var sheet = document.querySelector("#notifSheet .sheet");
-        if (!sheet) return; var oldWrap = document.getElementById("liveNotifs"); if (oldWrap) oldWrap.remove(); cleanStaticNotifs();
+        if (!sheet) return;
+        var oldWrap = document.getElementById("liveNotifs");
+        if (oldWrap) oldWrap.remove();
+        var seenKey = {}, deduped = [];
+        rows.forEach(function (n) { var k = n.title + "|" + n.body; if (!seenKey[k]) { seenKey[k] = 1; deduped.push(n); } });
+        rows = deduped;
         var wrap = document.createElement("div");
         wrap.id = "liveNotifs";
         wrap.innerHTML = rows.map(function (n) {
           var when = new Date(n.created_at).toLocaleDateString(undefined, { day: "numeric", month: "short" });
-          var photo = notifPhoto(n); return '<a class="notif" data-db="1" href="' + esc(n.url || "/") + '" style="text-decoration:none;color:inherit">' + (photo ? '<img src="' + esc(photo) + '" alt="" loading="lazy" style="width:58px;height:58px;flex:0 0 58px;object-fit:cover;border-radius:12px">' : '') +
-            (photo ? '' : '<span class="ic" style="background:linear-gradient(135deg,#ff7a18,#f5388f)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>') + "<span><b>" + esc(n.title) + ' <small style="color:#999;font-weight:600">' + esc(when) + "</small></b><p>" + esc(n.body) + "</p></span></a>";
+          var photo = notifPhoto(n.image);
+          var thumb = photo
+            ? '<img src="' + esc(photo) + '" alt="" loading="lazy" style="width:58px;height:58px;flex:0 0 58px;border-radius:14px;object-fit:cover;background:#f3eefc">'
+            : '<span class="ic" style="background:linear-gradient(135deg,#ff7a18,#f5388f)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>';
+          return '<a class="notif" href="' + esc(n.url || "/") + '" style="text-decoration:none;color:inherit">' + thumb +
+            "<span><b>" + esc(n.title) + ' <small style="color:#999;font-weight:600">' + esc(when) + "</small></b><p>" + esc(n.body) + "</p></span></a>";
         }).join("");
         var control = document.getElementById("notifControl");
         if (control && control.nextSibling) sheet.insertBefore(wrap, control.nextSibling);
@@ -1843,9 +1882,9 @@
         var dot = document.getElementById("bellDot");
         var seen = null; try { seen = localStorage.getItem("ourshop-notif-seen"); } catch (e) {}
         if (dot && seen !== rows[0].created_at) { dot.textContent = String(rows.length); dot.hidden = false; }
-        var bell = document.getElementById("bellBtn"); if (bell) bell.dataset.latest = rows[0].created_at;
-        if (bell && !bell.dataset.notifReload) (bell.dataset.notifReload = "1", bell.addEventListener("click", function () { loadSiteNotifications();
-          try { localStorage.setItem("ourshop-notif-seen", bell.dataset.latest || rows[0].created_at); } catch (e) {}
+        var bell = document.getElementById("bellBtn");
+        if (bell) bell.addEventListener("click", function () {
+          try { localStorage.setItem("ourshop-notif-seen", rows[0].created_at); } catch (e) {}
         });
       }).catch(function () {});
     }
@@ -1879,14 +1918,24 @@
       });
     }
     function init() {
-      renderBellControl(); if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function () {}); var _bell = document.getElementById("bellBtn"); if (_bell && !_bell.dataset.notifReload) { _bell.dataset.notifReload = "1"; _bell.addEventListener("click", function () { loadSiteNotifications(); }); }
+      renderBellControl();
       loadSiteNotifications();
-      if (supported && Notification.permission === "granted") {
-        subscribe().catch(function () {}); /* keep subscription fresh */
+      var bell = document.getElementById("bellBtn");
+      if (bell) bell.addEventListener("click", function () { renderBellControl(); loadSiteNotifications(); });
+      if (supported) {
+        navigator.serviceWorker.register("/sw.js").catch(function () {});
+        if (Notification.permission === "granted") subscribe().catch(function () {});
       }
-      if (consentOk()) setTimeout(maybePrompt, 8000); else { var _iv = setInterval(function () { if (consentOk()) { clearInterval(_iv); setTimeout(maybePrompt, 8000); } }, 500); setTimeout(function () { clearInterval(_iv); }, 300000); }
+      setTimeout(maybePrompt, 8000);
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
     else init();
   })();
 
+/* New green shopping-bag icon (Majid, 26 Dec 2026): swap header logo +
+   favicon on every page, incl. prerendered pages with the old embedded
+   logo, until the next prerender makes it permanent in the shell. */
+(function(){try{var u="/assets/logo.png?v=20261226e";
+document.querySelectorAll(".logo-badge img").forEach(function(i){i.src=u;});
+var f=document.querySelector('link[rel="icon"]');if(f){f.href="/assets/favicon.png?v=20261226e";f.type="image/png";}
+}catch(e){}})();
