@@ -645,7 +645,6 @@
           /* All: one horizontal scrolling row per category (not only
              downward scroll), one professional Explore More button
              beside each category heading. */
-          $("catProductsTitle").textContent = "Shop by Category";
           wrap.className = "cat-rows";
           wrap.innerHTML = ALL_CATS.map(function (c) {
             var list = PRODUCTS.filter(function (p) { return p.category === c.key; });
