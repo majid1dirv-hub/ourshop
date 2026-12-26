@@ -427,7 +427,7 @@
           return r.json();
         }).then(function (rows) {
           if (timer) clearTimeout(timer);
-          if (!rows || !rows.length) return; /* empty backend: built-ins stay */
+          if (!rows || !rows.length) return; /* empty backend: built-ins stay */ /* empty backend: built-ins stay */
           var mapped = [];
           rows.forEach(function (row) { if (row && row.name) mapped.push(fromBackend(row)); });
           if (!mapped.length) return;
@@ -1718,7 +1718,7 @@
     var SB_URL = "https://xgnrzmqobixmcdvlevzx.supabase.co";
     var SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhnbnJ6bXFvYml4bWNkdmxldnp4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NzkxNTcsImV4cCI6MjExMjE1NTE1N30.LXRyTLurePRoVq30NXufa2uOrk93j8ChEUJk-_GaaKA";
     var supported = ("serviceWorker" in navigator) && ("PushManager" in window) && ("Notification" in window);
-    function consentOk() { try { return localStorage.getItem("ourshop-consent") === "accepted"; } catch (e) { return false; } }
+    function consentOk() { try { var c = localStorage.getItem("ourshop-consent"); return c === "accepted" || c === "rejected"; } catch (e) { return false; } }
     function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
     function showToast(msg) {
       var t = document.getElementById("toast"); if (!t) return;
@@ -1785,7 +1785,7 @@
           try { localStorage.setItem("ourshop-notif-on", "1"); } catch (e) {}
           if (window.gtag) window.gtag("event", "notification_subscribe", {});
           showToast("Notifications on — new deals will reach you first.");
-          renderBellControl();
+          renderBellControl(); if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function () {}); var _bell = document.getElementById("bellBtn"); if (_bell && !_bell.dataset.notifReload) { _bell.dataset.notifReload = "1"; _bell.addEventListener("click", function () { loadSiteNotifications(); }); }
           return true;
         }).catch(function () {
           showToast("Could not turn on notifications. Please try again.");
@@ -1819,35 +1819,34 @@
           unsubscribe().then(function () {
             try { localStorage.removeItem("ourshop-notif-on"); } catch (e) {}
             showToast("Notifications turned off for this device.");
-            renderBellControl();
+            renderBellControl(); if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function () {}); var _bell = document.getElementById("bellBtn"); if (_bell && !_bell.dataset.notifReload) { _bell.dataset.notifReload = "1"; _bell.addEventListener("click", function () { loadSiteNotifications(); }); }
           });
         } else { enableNotifications(); }
       });
     }
-    function loadSiteNotifications() {
-      fetch(SB_URL + "/rest/v1/site_notifications?select=title,body,url,created_at&order=created_at.desc&limit=5", {
+    function cleanStaticNotifs() { var T = ["seasonal deals", "shipping options", "trending winter fashion"]; document.querySelectorAll("#notifSheet .notif").forEach(function (el) { if (el.closest("#liveNotifs")) return; var t = (el.textContent || "").toLowerCase(); if (T.some(function (s) { return t.indexOf(s) > -1; })) el.remove(); }); } function notifPhoto(n) { var p = n.image_url || n.image || n.icon || n.photo_url || n.photo || n.product_image || ""; if (p) return p; var u = String(n.url || ""); for (var i = 0; i < PRODUCTS.length; i++) { var slug = SLUGS[PRODUCTS[i].id] || ""; if (slug && u.indexOf(slug) > -1 && PRODUCTS[i].img) return imgUrl(PRODUCTS[i].img, 300); } return ""; } function loadSiteNotifications() { cleanStaticNotifs();
+      fetch(SB_URL + "/rest/v1/site_notifications?select=*&order=created_at.desc&limit=20", {
         headers: { "apikey": SB_ANON, "Authorization": "Bearer " + SB_ANON }
       }).then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
-        if (!rows || !rows.length) return;
+        if (!Array.isArray(rows)) rows = []; var _seen = {}; rows = rows.filter(function (n) { if (n.is_active === false || n.active === false || n.published === false) return false; var k = n.id != null ? "id:" + n.id : [n.title, n.body, n.url, n.created_at].join("|"); if (_seen[k]) return false; _seen[k] = 1; return true; }).slice(0, 5); if (!rows.length) { cleanStaticNotifs(); return; }
         var sheet = document.querySelector("#notifSheet .sheet");
-        if (!sheet || document.getElementById("liveNotifs")) return;
+        if (!sheet) return; var oldWrap = document.getElementById("liveNotifs"); if (oldWrap) oldWrap.remove(); cleanStaticNotifs();
         var wrap = document.createElement("div");
         wrap.id = "liveNotifs";
         wrap.innerHTML = rows.map(function (n) {
           var when = new Date(n.created_at).toLocaleDateString(undefined, { day: "numeric", month: "short" });
-          return '<a class="notif" href="' + esc(n.url || "/") + '" style="text-decoration:none;color:inherit">' +
-            '<span class="ic" style="background:linear-gradient(135deg,#ff7a18,#f5388f)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>' +
-            "<span><b>" + esc(n.title) + ' <small style="color:#999;font-weight:600">' + esc(when) + "</small></b><p>" + esc(n.body) + "</p></span></a>";
-        }).join("");
+          var photo = notifPhoto(n); return '<a class="notif" data-db="1" href="' + esc(n.url || "/") + '" style="text-decoration:none;color:inherit">' + (photo ? '<img src="' + esc(photo) + '" alt="" loading="lazy" style="width:58px;height:58px;flex:0 0 58px;object-fit:cover;border-radius:12px">' : '') +
+            (photo ? '' : '<span class="ic" style="background:linear-gradient(135deg,#ff7a18,#f5388f)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>' : '') + "<span><b>" + esc(n.title) + ' <small style="color:#999;font-weight:600">' + esc(when) + "</small></b><p>" + esc(n.body) + "</p></span></a>";
+        + "<span><b>" + esc(n.title) + ' <small style="font-weight:400;opacity:.7">' + esc(when) + "</small></b><p>" + esc(n.body || "") + "</p></span></a>"; }).join("");
         var control = document.getElementById("notifControl");
         if (control && control.nextSibling) sheet.insertBefore(wrap, control.nextSibling);
         else sheet.appendChild(wrap);
         var dot = document.getElementById("bellDot");
         var seen = null; try { seen = localStorage.getItem("ourshop-notif-seen"); } catch (e) {}
         if (dot && seen !== rows[0].created_at) { dot.textContent = String(rows.length); dot.hidden = false; }
-        var bell = document.getElementById("bellBtn");
-        if (bell) bell.addEventListener("click", function () {
-          try { localStorage.setItem("ourshop-notif-seen", rows[0].created_at); } catch (e) {}
+        var bell = document.getElementById("bellBtn"); if (bell) bell.dataset.latest = rows[0].created_at;
+        if (bell && !bell.dataset.notifReload) (bell.dataset.notifReload = "1", bell.addEventListener("click", function () { loadSiteNotifications();
+          try { localStorage.setItem("ourshop-notif-seen", bell.dataset.latest || rows[0].created_at); } catch (e) {}
         });
       }).catch(function () {});
     }
@@ -1881,98 +1880,14 @@
       });
     }
     function init() {
-      renderBellControl();
+      renderBellControl(); if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function () {}); var _bell = document.getElementById("bellBtn"); if (_bell && !_bell.dataset.notifReload) { _bell.dataset.notifReload = "1"; _bell.addEventListener("click", function () { loadSiteNotifications(); }); }
       loadSiteNotifications();
-      if (supported && Notification.permission === "granted" && consentOk()) {
+      if (supported && Notification.permission === "granted") {
         subscribe().catch(function () {}); /* keep subscription fresh */
       }
-      setTimeout(maybePrompt, 20000);
+      if (consentOk()) setTimeout(maybePrompt, 8000); else { var _iv = setInterval(function () { if (consentOk()) { clearInterval(_iv); setTimeout(maybePrompt, 8000); } }, 500); setTimeout(function () { clearInterval(_iv); }, 300000); }
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
     else init();
   })();
 
-/* ---- Bell notifications from the database (site_notifications) ----
-   Removes the 3 old hardcoded notifications from every page's bell sheet
-   and shows the real published notifications with a 58px product photo. */
-;(function () {
-  var STATIC_TITLES = ['seasonal deals', 'shipping options', 'trending winter fashion'];
-  function bellSheet() {
-    return document.querySelector('#notifSheet .sheet') || document.getElementById('notifSheet');
-  }
-  function cleanStaticNotifs() {
-    var sheet = bellSheet();
-    if (!sheet) return;
-    sheet.querySelectorAll('.notif').forEach(function (el) {
-      if (el.closest('#dbNotifs')) return;
-      var t = (el.textContent || '').toLowerCase();
-      if (STATIC_TITLES.some(function (s) { return t.indexOf(s) > -1; })) el.remove();
-    });
-    var old = document.getElementById('liveNotifs');
-    if (old) old.remove();
-  }
-  window.cleanStaticNotifs = cleanStaticNotifs;
-  function photoFor(n) {
-    var p = n.image_url || n.image || n.icon || n.photo_url || n.photo || n.product_image || '';
-    if (p) return p;
-    try {
-      var m = String(n.url || '').match(/\/product\/([^\/?#]+)/);
-      if (m && typeof PRODUCTS !== 'undefined') {
-        var slug = decodeURIComponent(m[1]);
-        for (var i = 0; i < PRODUCTS.length; i++) {
-          var s = (typeof SLUGS !== 'undefined' && SLUGS[PRODUCTS[i].id]) || '';
-          if (s === slug) return (typeof imgUrl === 'function' ? imgUrl(PRODUCTS[i].img, 300) : PRODUCTS[i].img) || '';
-        }
-      }
-    } catch (e) {}
-    return '';
-  }
-  function renderNotifs(rows) {
-    var sheet = bellSheet();
-    if (!sheet) return;
-    cleanStaticNotifs();
-    var box = document.getElementById('dbNotifs');
-    if (!box) {
-      box = document.createElement('div');
-      box.id = 'dbNotifs';
-      var control = document.getElementById('notifControl');
-      if (control && control.nextSibling) sheet.insertBefore(box, control.nextSibling);
-      else sheet.appendChild(box);
-    }
-    rows = (rows || []).filter(function (n) {
-      return n && n.is_active !== false && n.active !== false && n.published !== false;
-    });
-    if (!rows.length) {
-      box.innerHTML = '<div class="notif"><span><b>No notifications yet</b><p>New products and offers will appear here.</p></span></div>';
-      return;
-    }
-    box.innerHTML = rows.map(function (n) {
-      var photo = photoFor(n);
-      var img = photo
-        ? '<img src="' + esc(photo) + '" alt="" width="58" height="58" loading="lazy" style="width:58px;height:58px;flex:0 0 58px;object-fit:cover;border-radius:12px">'
-        : '<span class="ic">🔔</span>';
-      return '<a class="notif" href="' + esc(n.url || '/') + '" style="text-decoration:none;color:inherit">' + img +
-        '<span><b>' + esc(n.title || 'OurShop') + '</b><p>' + esc(n.body || '') + '</p></span></a>';
-    }).join('');
-  }
-  function loadDbNotifs() {
-    cleanStaticNotifs();
-    if (typeof SB_URL === 'undefined' || typeof SB_KEY === 'undefined') { renderNotifs([]); return; }
-    fetch(SB_URL + '/rest/v1/site_notifications?select=*&order=created_at.desc&limit=10', {
-      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }
-    })
-      .then(function (r) { return r.ok ? r.json() : []; })
-      .then(renderNotifs)
-      .catch(function () { renderNotifs([]); });
-  }
-  function startDbNotifs() {
-    loadDbNotifs();
-    var sheet = bellSheet();
-    if (sheet && window.MutationObserver) {
-      new MutationObserver(function () { cleanStaticNotifs(); })
-        .observe(sheet, { childList: true, subtree: true });
-    }
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startDbNotifs);
-  else startDbNotifs();
-})();
