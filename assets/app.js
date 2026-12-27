@@ -1945,3 +1945,20 @@ var f=document.querySelector('link[rel="icon"]');if(f){f.href="/assets/favicon.p
 (function(){try{document.querySelectorAll(".logo-name").forEach(function(n){
 n.innerHTML='Our<span class="logo-shop">Shop</span>';});
 }catch(e){}})();
+
+/* Bottom nav outline icons copied from Majid HTML (27 Dec 2026):
+   outline idle, filled active, green theme; Share in place of Profile. */
+(function(){try{
+var O=' fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"';
+var F=' fill="currentColor" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"';
+var I={
+home:'<path d="M3 10.8c0-.7.3-1.3.8-1.7l6.7-5.7a2.3 2.3 0 0 1 3 0l6.7 5.7c.5.4.8 1 .8 1.7V19a2 2 0 0 1-2 2h-3.5v-4.5a3.5 3.5 0 0 0-7 0V21H5a2 2 0 0 1-2-2z"/>',
+categories:'<rect x="3.5" y="3.5" width="7" height="7" rx="2" stroke-width="1.75"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" stroke-width="1.75"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" stroke-width="1.75"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" stroke-width="1.75"/>',
+deals:'<path d="M12 3.6A3.55 3.55 0 0 1 17.94 6.06A3.55 3.55 0 0 1 20.4 12A3.55 3.55 0 0 1 17.94 17.94A3.55 3.55 0 0 1 12 20.4A3.55 3.55 0 0 1 6.06 17.94A3.55 3.55 0 0 1 3.6 12A3.55 3.55 0 0 1 6.06 6.06A3.55 3.55 0 0 1 12 3.6z"/><path class="pct" d="M9.2 14.8l5.6-5.6M9.4 9.4h.01M14.6 14.6h.01"/>',
+wishlist:'<path d="M19.5 12.6L12 20l-7.5-7.4A5 5 0 1 1 12 6.2a5 5 0 1 1 7.5 6.4z"/>',
+share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>'};
+function svg(n){return '<svg class="i-o" width="21" height="21" viewBox="0 0 24 24"'+O+' aria-hidden="true">'+I[n]+'</svg><svg class="i-f" width="21" height="21" viewBox="0 0 24 24"'+F+' aria-hidden="true">'+I[n]+'</svg>';}
+[['nav-home','home'],['nav-categories','categories'],['nav-deals','deals'],['nav-wishlist','wishlist'],['nav-share','share']].forEach(function(p){
+var b=document.getElementById(p[0]);if(!b)return;var old=b.querySelector('svg');if(old)old.remove();
+b.insertAdjacentHTML('afterbegin',svg(p[1]));});
+}catch(e){}})();

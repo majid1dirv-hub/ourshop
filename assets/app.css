@@ -855,3 +855,13 @@ backdrop-filter:blur(12px) saturate(180%);-webkit-backdrop-filter:blur(12px) sat
 .color-chip.on,.price-chip.on,.rate-chip.on{background:#f0fdf4!important}
 .cat-tile,.mid-cat{border-color:rgba(22,163,74,.35)!important;box-shadow:0 10px 22px rgba(6,95,42,.12),inset 0 2px 3px rgba(255,255,255,.9)!important}
 @media(prefers-color-scheme:dark){.hrow-head .see-all.explore-btn,.cat-tile,.mid-cat{background:linear-gradient(135deg,#0a2e18,#123d22)!important}.off-pill,.winter-tag,.color-chip.on,.price-chip.on,.rate-chip.on{background:#123d22!important}}
+
+/* Bottom nav outline/filled icons, green (Majid HTML, 27 Dec 2026) */
+nav.bottom button{color:#44604e}
+nav.bottom button.on{color:#0b7a34}
+nav.bottom button .i-f{display:none}
+nav.bottom button.on .i-f{display:block}
+nav.bottom button.on .i-o{display:none}
+nav.bottom button svg{width:21px;height:21px}
+nav.bottom button.on .pct{stroke:#fff;fill:none}
+@media(prefers-color-scheme:dark){nav.bottom button{color:#a7c9b2}nav.bottom button.on{color:#22c55e}}
