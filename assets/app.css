@@ -791,7 +791,7 @@
   border:1px solid rgba(255,255,255,.65);
   backdrop-filter:blur(10px) saturate(160%);-webkit-backdrop-filter:blur(10px) saturate(160%);
   box-shadow:0 4px 14px rgba(34,22,56,.18),inset 0 1px 1px rgba(255,255,255,.8),inset 0 -4px 8px rgba(255,255,255,.18)}
-.wish-btn svg{width:17px;height:17px;filter:drop-shadow(0 1px 2px rgba(34,22,56,.25))}
+.wish-btn svg{width:17px;height:17px}
 .wish-btn:active{transform:scale(.93)}
 /* 2) Search: no rounded-rectangle focus outline, theme ring on whole pill */
 .searchbar input:focus,.searchbar input:focus-visible{outline:none !important;box-shadow:none}
@@ -902,5 +902,5 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible),[role="button"]:foc
 .wish-btn.loved{color:#22c55e!important}
 .wish-btn.loved svg{fill:#4ade80!important;stroke:#22c55e!important}
 
-/* Heart outline shadow (Majid, 27 Dec 2026): light shadow so the outline heart stays clearly visible on any photo */
-.wish-btn:not(.loved) svg{filter:drop-shadow(0 1px 2px rgba(6,95,42,.45)) drop-shadow(0 0 3px rgba(255,255,255,.65))}
+/* Heart shadow completely removed (Majid, 27 Dec 2026): no shadow on the heart icon, idle or loved */
+.wish-btn svg,.wish-btn:not(.loved) svg,.wish-btn.loved svg{filter:none!important}
