@@ -840,3 +840,18 @@ box-shadow:inset 0 1px 1px rgba(255,255,255,.8),0 4px 12px rgba(0,0,0,.14)}
 .cart-item.wish-item .rm-btn{background:linear-gradient(145deg,rgba(255,255,255,.45),rgba(230,255,240,.16));
 border:1px solid rgba(255,255,255,.8);color:#065f2a;
 backdrop-filter:blur(12px) saturate(180%);-webkit-backdrop-filter:blur(12px) saturate(180%)}
+
+/* Green Buy Now + remaining colours fix (Majid, 27 Dec 2026) */
+.buy-card-btn,.buy-btn,.sticky-buy,.wish-buy{background:linear-gradient(92deg,#065f2a 0%,#0b9e4a 55%,#22c55e 100%)!important;color:#fff!important;box-shadow:0 6px 16px rgba(11,158,74,.35),inset 0 1px 0 rgba(255,255,255,.30)!important}
+.buy-card-btn:hover,.buy-btn:hover{box-shadow:0 9px 20px rgba(11,158,74,.42),inset 0 1px 0 rgba(255,255,255,.30)!important}
+.buy-card-btn:active,.buy-btn:active{box-shadow:0 3px 9px rgba(11,158,74,.32)!important}
+.row-winter .hrow-tag,.row-party .hrow-tag,.row-foot .hrow-tag,.row-acc .hrow-tag,.row-deals .hrow-tag{background:linear-gradient(120deg,#065f2a,#16a34a)!important}
+.row-party{background:linear-gradient(135deg,#043d1c,#065f2a 60%,#0b9e4a)!important}
+.mid-party,.mid-deals{background:linear-gradient(120deg,#043d1c,#065f2a 55%,#16a34a)!important}
+.mid-deals button{color:#065f2a!important}
+.hrow-head .see-all.explore-btn{border-color:rgba(22,163,74,.45)!important;background:linear-gradient(135deg,#f0fdf4,#dcfce7)!important}
+.hrow-head .see-all.explore-btn:hover{box-shadow:0 7px 18px rgba(22,163,74,.20)!important}
+.off-pill,.winter-tag{background:#dcfce7!important}
+.color-chip.on,.price-chip.on,.rate-chip.on{background:#f0fdf4!important}
+.cat-tile,.mid-cat{border-color:rgba(22,163,74,.35)!important;box-shadow:0 10px 22px rgba(6,95,42,.12),inset 0 2px 3px rgba(255,255,255,.9)!important}
+@media(prefers-color-scheme:dark){.hrow-head .see-all.explore-btn,.cat-tile,.mid-cat{background:linear-gradient(135deg,#0a2e18,#123d22)!important}.off-pill,.winter-tag,.color-chip.on,.price-chip.on,.rate-chip.on{background:#123d22!important}}

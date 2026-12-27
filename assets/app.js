@@ -471,13 +471,13 @@
       };
 
       var CHIP_CATS = [
-        { key: "all", label: "All Products", icon: "grid", color: "#ff7a18" },
+        { key: "all", label: "All Products", icon: "grid", color: "#16a34a" },
         { key: "winter", label: "Winter Fashion", icon: "snowflake", color: "#0ea5e9" },
-        { key: "fashion", label: "Fashion", icon: "shirt", color: "#2563eb" },
-        { key: "footwear", label: "Footwear", icon: "shoe", color: "#db2777" },
-        { key: "accessories", label: "Accessories", icon: "glasses", color: "#7c3aed" },
-        { key: "electronics", label: "Electronics", icon: "headphones", color: "#4f46e5" },
-        { key: "home", label: "Home Living", icon: "home", color: "#f59e0b" },
+        { key: "fashion", label: "Fashion", icon: "shirt", color: "#0b9e4a" },
+        { key: "footwear", label: "Footwear", icon: "shoe", color: "#22c55e" },
+        { key: "accessories", label: "Accessories", icon: "glasses", color: "#065f2a" },
+        { key: "electronics", label: "Electronics", icon: "headphones", color: "#15803d" },
+        { key: "home", label: "Home Living", icon: "home", color: "#4ade80" },
         { key: "sports", label: "Sports", icon: "ball", color: "#16a34a" },
         { key: "beauty", label: "Beauty", icon: "sparkles", color: "#ec4899" }
       ];
@@ -1811,7 +1811,7 @@
         : "Turn on deal alerts — one short message when new products or price drops arrive.";
       box.innerHTML = '<span style="flex:1;font-size:.88rem;font-weight:700;line-height:1.4">' + esc(label) + "</span>" +
         (supported && Notification.permission !== "denied"
-          ? '<button id="notifToggle" style="min-height:44px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#ff7a18,#f5388f);color:#fff;font-weight:800;cursor:pointer">' + (on ? "Turn off" : "Enable") + "</button>"
+          ? '<button id="notifToggle" style="min-height:44px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#065f2a,#22c55e);color:#fff;font-weight:800;cursor:pointer">' + (on ? "Turn off" : "Enable") + "</button>"
           : "");
       var head = sheet.querySelector(".sheet-head");
       if (head && head.nextSibling) sheet.insertBefore(box, head.nextSibling); else sheet.appendChild(box);
@@ -1872,7 +1872,7 @@
           var photo = notifPhoto(n.image);
           var thumb = photo
             ? '<img src="' + esc(photo) + '" alt="" loading="lazy" style="width:58px;height:58px;flex:0 0 58px;border-radius:14px;object-fit:cover;background:#f3eefc">'
-            : '<span class="ic" style="background:linear-gradient(135deg,#ff7a18,#f5388f)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>';
+            : '<span class="ic" style="background:linear-gradient(135deg,#065f2a,#22c55e)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>';
           return '<a class="notif" href="' + esc(n.url || "/") + '" style="text-decoration:none;color:inherit">' + thumb +
             "<span><b>" + esc(n.title) + ' <small style="color:#999;font-weight:600">' + esc(when) + "</small></b><p>" + esc(n.body) + "</p></span></a>";
         }).join("");
@@ -1902,11 +1902,11 @@
       card.style.cssText = "position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:59;background:#1d1430;color:#fff;border-radius:18px;padding:16px;box-shadow:0 14px 36px rgba(0,0,0,.4);max-width:520px;margin:0 auto";
       card.innerHTML =
         '<div style="display:flex;gap:12px;align-items:flex-start">' +
-        '<span style="flex:0 0 auto;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#ff7a18,#f5388f)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>' +
+        '<span style="flex:0 0 auto;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#065f2a,#22c55e)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>' +
         '<span style="flex:1"><b style="display:block;font-size:1rem">Never miss a deal</b>' +
         '<span style="display:block;margin-top:3px;font-size:.88rem;line-height:1.45;color:#e8e2f5">One short notification when new products and price drops arrive. No spam, turn off anytime.</span></span></div>' +
         '<div style="display:flex;gap:10px;margin-top:14px">' +
-        '<button id="notifEnable" style="flex:1;min-height:46px;border:0;border-radius:999px;background:linear-gradient(135deg,#ff7a18,#f5388f);color:#fff;font-weight:800;cursor:pointer">Enable notifications</button>' +
+        '<button id="notifEnable" style="flex:1;min-height:46px;border:0;border-radius:999px;background:linear-gradient(135deg,#065f2a,#22c55e);color:#fff;font-weight:800;cursor:pointer">Enable notifications</button>' +
         '<button id="notifLater" style="flex:1;min-height:46px;border:1px solid #ffffff66;border-radius:999px;background:transparent;color:#fff;font-weight:800;cursor:pointer">Not now</button></div>';
       document.body.appendChild(card);
       document.getElementById("notifEnable").addEventListener("click", function () {
