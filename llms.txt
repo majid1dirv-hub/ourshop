@@ -27,6 +27,7 @@
 - [Women Wine Red Bow Knit Cardigan](https://ourshop.pages.dev/product/bow-knit-cardigan/) — $56.77, Winter Fashion
 - [Women Burgundy Long Wool Coat](https://ourshop.pages.dev/product/burgundy-long-coat/) — $62.73, Winter Fashion
 - [Women Burgundy Long Faux Fur Coat](https://ourshop.pages.dev/product/burgundy-long-faux-fur-coat/) — $78.19, Winter Fashion
+- [Women Burgundy Satin Cowl Neck Midi Dress](https://ourshop.pages.dev/product/burgundy-satin-cowl-midi-dress/) — $20.89, Winter Fashion
 - [Women Burgundy Velvet Off-Shoulder Mini Dress](https://ourshop.pages.dev/product/burgundy-velvet-off-shoulder-mini-dress/) — $21.39, Winter Fashion
 - [Women Burgundy Velvet Pleated Hem Dress](https://ourshop.pages.dev/product/burgundy-velvet-pleated-hem-dress/) — $48.49, Winter Fashion
 - [Women Burgundy Velvet Wrap Midi Dress](https://ourshop.pages.dev/product/burgundy-velvet-wrap-midi-dress/) — $36.99, Fashion
@@ -39,6 +40,7 @@
 - [Women Cherry Pendant Shoulder Bag](https://ourshop.pages.dev/product/cherry-pendant-shoulder-bag/) — $13.34, Accessories
 - [Women Chocolate Brown Cropped Faux Fur Jacket](https://ourshop.pages.dev/product/chocolate-faux-fur-jacket/) — $77.58, Winter Fashion
 - [Women Chocolate Satin Midi Skirt](https://ourshop.pages.dev/product/chocolate-satin-midi-skirt/) — $17.89, Fashion
+- [Women Chocolate Velvet Tie Waist Midi Dress](https://ourshop.pages.dev/product/chocolate-velvet-tie-waist-midi-dress/) — $29.09, Winter Fashion
 - [Women Christmas Sweater](https://ourshop.pages.dev/product/christmas-sweater/) — $28.37, Fashion
 - [Women Chunky Chelsea Boots](https://ourshop.pages.dev/product/chunky-chelsea-boots/) — $49.74, Footwear
 - [Women Cobalt Blue Merino Wool Sweater](https://ourshop.pages.dev/product/cobalt-blue-sweater/) — $23.89, Winter Fashion
@@ -74,6 +76,7 @@
 - [Women Gold Earrings Set](https://ourshop.pages.dev/product/gold-earrings-set/) — $0.99, Accessories
 - [Women Gold Sequin A-Line Midi Dress](https://ourshop.pages.dev/product/gold-sequin-aline-midi-dress/) — $25.99, Winter Fashion
 - [Women Gold Sequin Halter Backless Mini Dress](https://ourshop.pages.dev/product/gold-sequin-halter-mini-dress/) — $19.05, Winter Fashion
+- [Women Gold Sequin Long Midi Skirt](https://ourshop.pages.dev/product/gold-sequin-long-midi-skirt/) — $27.39, Winter Fashion
 - [Women Gold Sequin Party Top](https://ourshop.pages.dev/product/gold-sequin-top/) — $17.65, Fashion
 - [Women Gold Sequin Wide Leg Jumpsuit](https://ourshop.pages.dev/product/gold-sequin-wide-leg-jumpsuit/) — $31.79, Fashion
 - [Women Gold Velvet Sequin Wrap Mini Dress](https://ourshop.pages.dev/product/gold-velvet-sequin-wrap-mini-dress/) — $43.98, Winter Fashion
@@ -103,6 +106,8 @@
 - [Women Metallic Glitter Ankle Boots](https://ourshop.pages.dev/product/metallic-glitter-ankle-boots/) — $46.71, Footwear
 - [Women Metallic Pleated Midi Skirt](https://ourshop.pages.dev/product/metallic-pleated-midi-skirt/) — $18.45, Fashion
 - [Women Cream Modest Lace Midi Dress](https://ourshop.pages.dev/product/modest-lace-midi-dress/) — $50.69, Fashion
+- [Women Navy Satin Bow Sash Midi Dress](https://ourshop.pages.dev/product/navy-satin-bow-sash-midi-dress/) — $25.99, Winter Fashion
+- [Women Navy Sequin Bodycon Midi Dress](https://ourshop.pages.dev/product/navy-sequin-bodycon-midi-dress/) — $27.19, Winter Fashion
 - [Winter Fleece Neck Warmer](https://ourshop.pages.dev/product/neck-warmer/) — $1.59, Accessories
 - [Women New Year Eve Dress](https://ourshop.pages.dev/product/new-year-eve-dress/) — $29.91, Fashion
 - [Women Off-Shoulder Rib Knit Top](https://ourshop.pages.dev/product/off-shoulder-knit-top/) — $13.10, Winter Fashion
@@ -120,6 +125,7 @@
 - [Women Polka Dot Lace Midi Skirt](https://ourshop.pages.dev/product/polka-dot-lace-midi-skirt/) — $25.97, Fashion
 - [Men's Business Casual Short Sleeved POLO Shirt](https://ourshop.pages.dev/product/polo-shirt/) — $4.42, Fashion
 - [SLTNX Women's Bomber Jacket Zip Puffed Varsity](https://ourshop.pages.dev/product/puffer-jacket/) — $47.62, Winter Fashion
+- [Women Red Black Layered Tulle Midi Skirt](https://ourshop.pages.dev/product/red-black-tulle-midi-skirt/) — $34.66, Winter Fashion
 - [Women Red Bow Back Mini Dress](https://ourshop.pages.dev/product/red-bow-back-mini-dress/) — $18.75, Winter Fashion
 - [Women Chunky Knit Winter Scarf](https://ourshop.pages.dev/product/red-statement-scarf/) — $9.95, Accessories
 - [Women Rhinestone Chandelier Earrings](https://ourshop.pages.dev/product/rhinestone-chandelier-earrings/) — $28.39, Accessories
