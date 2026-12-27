@@ -36,6 +36,7 @@
 - [Women Camel Wrap Long Coat](https://ourshop.pages.dev/product/camel-wrap-long-coat/) — $63.56, Winter Fashion
 - [Women Champagne Sequin Long-Sleeve Midi Dress](https://ourshop.pages.dev/product/champagne-sequin-midi-dress/) — $17.19, Winter Fashion
 - [Women Champagne Sequin Mini Skirt](https://ourshop.pages.dev/product/champagne-sequin-mini-skirt/) — $7.72, Fashion
+- [Women Champagne Sequin Tie-Waist Jumpsuit](https://ourshop.pages.dev/product/champagne-sequin-tie-waist-jumpsuit/) — $38.10, Winter Fashion
 - [Women Charcoal Grey Wide Leg Trousers](https://ourshop.pages.dev/product/charcoal-grey-wide-leg-trousers/) — $36.01, Fashion
 - [Women Cherry Pendant Shoulder Bag](https://ourshop.pages.dev/product/cherry-pendant-shoulder-bag/) — $13.34, Accessories
 - [Women Chocolate Brown Cropped Faux Fur Jacket](https://ourshop.pages.dev/product/chocolate-faux-fur-jacket/) — $77.58, Winter Fashion
@@ -43,6 +44,7 @@
 - [Women Chocolate Velvet Tie Waist Midi Dress](https://ourshop.pages.dev/product/chocolate-velvet-tie-waist-midi-dress/) — $29.09, Winter Fashion
 - [Women Christmas Sweater](https://ourshop.pages.dev/product/christmas-sweater/) — $28.37, Fashion
 - [Women Chunky Chelsea Boots](https://ourshop.pages.dev/product/chunky-chelsea-boots/) — $49.74, Footwear
+- [Women Claret Sequin Lace Long-Sleeve Midi Dress](https://ourshop.pages.dev/product/claret-sequin-lace-long-sleeve-midi-dress/) — $35.62, Winter Fashion
 - [Women Cobalt Blue Merino Wool Sweater](https://ourshop.pages.dev/product/cobalt-blue-sweater/) — $23.89, Winter Fashion
 - [Women Corduroy Wide Leg Pants](https://ourshop.pages.dev/product/corduroy-wide-leg-pants/) — $20.25, Fashion
 - [Women Cowl Neck Batwing Knit Midi Dress](https://ourshop.pages.dev/product/cowl-neck-batwing-knit-midi-dress/) — $54.01, Winter Fashion
@@ -53,6 +55,7 @@
 - [Women Emerald One Shoulder Velvet Midi Dress](https://ourshop.pages.dev/product/emerald-one-shoulder-velvet-midi-dress/) — $36.76, Winter Fashion
 - [Women Emerald Sequin Mermaid Maxi Dress](https://ourshop.pages.dev/product/emerald-sequin-mermaid-maxi-dress/) — $71.31, Winter Fashion
 - [Women Emerald Sequin One-Shoulder Jumpsuit](https://ourshop.pages.dev/product/emerald-sequin-one-shoulder-jumpsuit/) — $47.29, Winter Fashion
+- [Women Emerald Tweed Slim-Fit Blazer](https://ourshop.pages.dev/product/emerald-tweed-slim-fit-blazer/) — $33.97, Winter Fashion
 - [Women Emerald Velvet Evening Gown](https://ourshop.pages.dev/product/emerald-velvet-evening-gown/) — $84.03, Fashion
 - [Women Emerald Velvet Ruched Slit Midi Dress](https://ourshop.pages.dev/product/emerald-velvet-ruched-slit-midi-dress/) — $18.08, Winter Fashion
 - [Women Emerald Velvet Trouser Suit](https://ourshop.pages.dev/product/emerald-velvet-trouser-suit/) — $20.05, Fashion
@@ -126,7 +129,9 @@
 - [SLTNX Women's Bomber Jacket Zip Puffed Varsity](https://ourshop.pages.dev/product/puffer-jacket/) — $47.62, Winter Fashion
 - [Women Red Black Layered Tulle Midi Skirt](https://ourshop.pages.dev/product/red-black-tulle-midi-skirt/) — $34.66, Winter Fashion
 - [Women Red Bow Back Mini Dress](https://ourshop.pages.dev/product/red-bow-back-mini-dress/) — $18.75, Winter Fashion
+- [Women Red Sequin Fringe Tiered Midi Skirt](https://ourshop.pages.dev/product/red-sequin-fringe-tiered-midi-skirt/) — $51.69, Winter Fashion
 - [Women Chunky Knit Winter Scarf](https://ourshop.pages.dev/product/red-statement-scarf/) — $9.95, Accessories
+- [Women Red Velvet Sequin Tie-Waist Midi Dress](https://ourshop.pages.dev/product/red-velvet-sequin-tie-waist-midi-dress/) — $48.63, Winter Fashion
 - [Women Rhinestone Chandelier Earrings](https://ourshop.pages.dev/product/rhinestone-chandelier-earrings/) — $28.39, Accessories
 - [Women Rhinestone Western Belt](https://ourshop.pages.dev/product/rhinestone-western-belt/) — $29.14, Accessories
 - [Women Ribbed Knit Pleated Midi Skirt](https://ourshop.pages.dev/product/ribbed-knit-midi-skirt/) — $45.47, Winter Fashion
@@ -167,6 +172,7 @@
 - [Women Velvet Bow Hair Clip](https://ourshop.pages.dev/product/velvet-bow-hair-clip/) — $5.02, Accessories
 - [Women Velvet Maxi Dress](https://ourshop.pages.dev/product/velvet-maxi-dress/) — $20.05, Fashion
 - [Women Velvet Midi Dress](https://ourshop.pages.dev/product/velvet-midi-dress/) — $18.08, Fashion
+- [Women Velvet Off-Shoulder Mermaid Maxi Dress](https://ourshop.pages.dev/product/velvet-off-shoulder-mermaid-maxi-dress/) — $33.59, Winter Fashion
 - [Women Velvet Pearl Headband](https://ourshop.pages.dev/product/velvet-pearl-headband/) — $9.19, Accessories
 - [Women Velvet V-Neck Bodycon Mini Dress](https://ourshop.pages.dev/product/velvet-vneck-bodycon-mini-dress/) — $14.65, Winter Fashion
 - [Women Velvet Wide Leg Pants](https://ourshop.pages.dev/product/velvet-wide-leg-pants/) — $14.76, Fashion
