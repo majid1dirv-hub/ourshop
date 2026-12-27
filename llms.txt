@@ -8,10 +8,6 @@
 - [Fashion](https://ourshop.pages.dev/category/fashion/)
 - [Footwear](https://ourshop.pages.dev/category/footwear/)
 - [Accessories](https://ourshop.pages.dev/category/accessories/)
-- [Electronics](https://ourshop.pages.dev/category/electronics/)
-- [Home & Living](https://ourshop.pages.dev/category/home-living/)
-- [Sports](https://ourshop.pages.dev/category/sports/)
-- [Beauty](https://ourshop.pages.dev/category/beauty/)
 
 ## Products
 
