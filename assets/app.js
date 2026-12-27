@@ -745,7 +745,7 @@
           el.addEventListener("click", function (e) { if (el.tagName === "A" && el.getAttribute("href")) { logProductEvent(byId(el.getAttribute("data-buy")), "buy_click"); trackEvent("affiliate_outbound_click", byId(el.getAttribute("data-buy")), { link_location: el.getAttribute("data-buy-loc") || "product_card" }); return; } e.preventDefault(); buyNow(el.getAttribute("data-buy"), 1); });
         });
         Array.prototype.forEach.call(root.querySelectorAll("[data-wish]"), function (el) {
-          el.addEventListener("click", function () { toggleWish(el.getAttribute("data-wish")); });
+          el.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); toggleWish(el.getAttribute("data-wish")); });
         });
         wireFallbacks(root);
       }
@@ -1537,7 +1537,7 @@
                         $("detailBuy").addEventListener("click", function (e) { var p = byId(state.detailId); if (p && p.link) { trackEvent("affiliate_outbound_click", p, { link_location: "product_detail" }); return; } e.preventDefault(); buyNow(state.detailId, state.detailQty); });
       var _sb = $("stickyBuy");
       if (_sb) _sb.addEventListener("click", function (e) { var p = byId(state.detailId); if (p && p.link) { trackEvent("affiliate_outbound_click", p, { link_location: "sticky_buy" }); return; } e.preventDefault(); });
-      $("detailWish").addEventListener("click", function () { toggleWish(state.detailId); });
+      $("detailWish").addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); toggleWish(state.detailId); });
       $("wishClear").addEventListener("click", function () {
         wishlist = []; saveWish(); updateBadges(); renderProducts(); renderWishlist(); syncDetailWish();
         toast("Wishlist cleared");

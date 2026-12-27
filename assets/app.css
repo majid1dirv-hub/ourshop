@@ -904,3 +904,17 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible),[role="button"]:foc
 
 /* Heart shadow completely removed (Majid, 27 Dec 2026): no shadow on the heart icon, idle or loved */
 .wish-btn svg,.wish-btn:not(.loved) svg,.wish-btn.loved svg{filter:none!important}
+
+/* Desktop header icons + bigger heart (Majid, 27 Dec 2026) */
+.wish-btn{width:39px!important;height:39px!important;min-height:39px!important;z-index:3}
+.wish-btn svg{width:21px!important;height:21px!important}
+@media(min-width:900px){
+  #headSearchBtn{display:grid!important;order:3}
+  #bellBtn{order:4}
+  .searchbar,.searchbar.open{flex:1 1 340px;max-width:520px}
+}
+@media(min-width:700px) and (max-width:899px){
+  .app{max-width:900px}
+  header.topbar{padding-left:26px;padding-right:26px}
+  main{padding-left:26px;padding-right:26px}
+}

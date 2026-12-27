@@ -30,3 +30,31 @@ details.faq-item summary{font-weight:850;cursor:pointer;color:var(--ink);line-he
 details.faq-item summary::marker{color:var(--green)}
 details.faq-item p{margin:10px 0 2px}
 @media(max-width:560px){header{padding:24px 18px}.card{padding:22px 18px;border-radius:20px}h1{font-size:1.55rem}main{padding:18px 12px 6px}}
+
+/* Responsive desktop/tablet + clear header (Majid, 27 Dec 2026) */
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;overflow-x:hidden}
+header .wrap{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+header a{display:inline-flex;align-items:center;min-height:44px;line-height:1.1}
+header p{color:#fff;opacity:1;line-height:1.35;letter-spacing:.01em}
+.card{overflow-wrap:break-word}
+img,svg{max-width:100%}
+@media(min-width:700px){
+  header{padding:34px 32px;border-radius:0 0 34px 34px}
+  header .wrap,main .wrap,footer .wrap{max-width:880px}
+  header a{font-size:1.75rem}
+  header p{font-size:1rem}
+  main{padding:32px 28px 10px}
+  .card{padding:36px 40px;border-radius:28px}
+  h1{font-size:2.1rem}
+  p,li{font-size:1rem}
+}
+@media(min-width:1100px){
+  header .wrap,main .wrap,footer .wrap{max-width:960px}
+  .card{padding:42px 52px}
+}
+@media(max-width:380px){
+  header{padding:22px 16px}
+  header a{font-size:1.35rem}
+  .card{padding:20px 16px}
+}
