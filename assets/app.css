@@ -813,3 +813,30 @@
 .cart-item.wish-item .rm-btn:active{transform:scale(.92)}
 @media(max-width:360px){.cart-item.wish-item img{width:112px;height:112px}}
 @media(min-width:641px){.cart-item.wish-item img{width:140px;height:140px}}
+
+/* Green theme + water glass (Majid, 27 Dec 2026) */
+:root{--bg:#eef7f0;--surface-2:#e7f4ea;--ink:#12291a;--muted:#44604e;--line:#d3e8d8;
+--purple:#0b7a34;--purple-deep:#065f2a;--pink:#12a150;--orange:#12a150;--orange-deep:#0b7a34;
+--grad-btn:linear-gradient(92deg,#065f2a 0%,#0b9e4a 55%,#22c55e 100%);
+--grad-banner:linear-gradient(115deg,#043d1c 0%,#065f2a 40%,#0b9e4a 75%,#22c55e 100%);
+--grad-head:linear-gradient(120deg,#065f2a 0%,#0b9e4a 55%,#16a34a 100%);
+--shadow:0 10px 28px rgba(6,95,42,.16);--shadow-sm:0 4px 14px rgba(6,95,42,.12)}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1f12;--surface:#12291a;--surface-2:#17351f;--ink:#eafff0;--muted:#a7c9b2;--line:#1f4a2c}}
+body{background:radial-gradient(600px 400px at 12% -5%,rgba(34,197,94,.28),transparent 60%),radial-gradient(700px 500px at 95% 10%,rgba(11,158,74,.25),transparent 60%),var(--bg)}
+.app{box-shadow:0 0 60px rgba(6,95,42,.20)}
+/* Logo on green header: whole name white, badge keeps logo visible */
+.logo-badge{background:#fff;border:2px solid rgba(255,255,255,.85)}
+.logo-name,.logo-name .logo-shop{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.searchbar:focus-within{box-shadow:0 0 0 2px rgba(34,197,94,.55),0 6px 18px rgba(0,0,0,.14)}
+/* Water-like glass: translucent, product faintly visible beneath */
+.wish-btn{background:linear-gradient(145deg,rgba(255,255,255,.38),rgba(255,255,255,.10) 55%,rgba(220,255,235,.16));
+border:1px solid rgba(255,255,255,.75);
+backdrop-filter:blur(14px) saturate(190%) brightness(1.06);-webkit-backdrop-filter:blur(14px) saturate(190%) brightness(1.06);
+box-shadow:0 6px 18px rgba(6,60,30,.22),inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -6px 10px rgba(255,255,255,.20),inset 1px 0 6px rgba(255,255,255,.25)}
+.icon-btn{background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(255,255,255,.10));
+border:1px solid rgba(255,255,255,.55);
+backdrop-filter:blur(12px) saturate(180%);-webkit-backdrop-filter:blur(12px) saturate(180%);
+box-shadow:inset 0 1px 1px rgba(255,255,255,.8),0 4px 12px rgba(0,0,0,.14)}
+.cart-item.wish-item .rm-btn{background:linear-gradient(145deg,rgba(255,255,255,.45),rgba(230,255,240,.16));
+border:1px solid rgba(255,255,255,.8);color:#065f2a;
+backdrop-filter:blur(12px) saturate(180%);-webkit-backdrop-filter:blur(12px) saturate(180%)}
