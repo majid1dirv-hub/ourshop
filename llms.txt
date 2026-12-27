@@ -22,7 +22,7 @@
 - [Women Bow Ballet Flats](https://ourshop.pages.dev/product/bow-ballet-flats/) — $22.48, Footwear
 - [Women Wine Red Bow Knit Cardigan](https://ourshop.pages.dev/product/bow-knit-cardigan/) — $56.77, Winter Fashion
 - [Women Burgundy Long Wool Coat](https://ourshop.pages.dev/product/burgundy-long-coat/) — $62.73, Winter Fashion
-- [Women Burgundy Long Faux Fur Coat](https://ourshop.pages.dev/product/burgundy-long-faux-fur-coat/) — $78.19, Winter Fashion
+- [Women Burgundy Long Faux Fur Coat](https://ourshop.pages.dev/product/burgundy-long-faux-fur-coat/) — $80.59, Winter Fashion
 - [Women Burgundy Satin Cowl Neck Midi Dress](https://ourshop.pages.dev/product/burgundy-satin-cowl-midi-dress/) — $20.89, Winter Fashion
 - [Women Burgundy Velvet Off-Shoulder Mini Dress](https://ourshop.pages.dev/product/burgundy-velvet-off-shoulder-mini-dress/) — $21.39, Winter Fashion
 - [Women Burgundy Velvet Pleated Hem Dress](https://ourshop.pages.dev/product/burgundy-velvet-pleated-hem-dress/) — $48.49, Winter Fashion
@@ -46,10 +46,10 @@
 - [Women Cobalt Blue Merino Wool Sweater](https://ourshop.pages.dev/product/cobalt-blue-sweater/) — $23.89, Winter Fashion
 - [Women Corduroy Wide Leg Pants](https://ourshop.pages.dev/product/corduroy-wide-leg-pants/) — $20.25, Fashion
 - [Women Cowl Neck Batwing Knit Midi Dress](https://ourshop.pages.dev/product/cowl-neck-batwing-knit-midi-dress/) — $54.01, Winter Fashion
-- [Women Knit Co-ord Set 3 Piece](https://ourshop.pages.dev/product/cream-knit-co-ord-set/) — $48.39, Fashion
+- [Women Knit Co-ord Set 3 Piece](https://ourshop.pages.dev/product/cream-knit-co-ord-set/) — $43.59, Fashion
 - [Women Crystal Wraparound Stiletto Sandals](https://ourshop.pages.dev/product/crystal-wraparound-sandals/) — $47.54, Footwear
 - [Women Double-Breasted Long Blazer](https://ourshop.pages.dev/product/double-breasted-long-blazer/) — $58.29, Winter Fashion
-- [Women Winter Earmuffs](https://ourshop.pages.dev/product/earmuffs/) — $3.85, Accessories
+- [Women Winter Earmuffs](https://ourshop.pages.dev/product/earmuffs/) — $3.19, Accessories
 - [Women Emerald One Shoulder Velvet Midi Dress](https://ourshop.pages.dev/product/emerald-one-shoulder-velvet-midi-dress/) — $36.76, Winter Fashion
 - [Women Emerald Satin Lantern Sleeve Midi Dress](https://ourshop.pages.dev/product/emerald-satin-lantern-sleeve-midi-dress/) — $19.15, Winter Fashion
 - [Women Emerald Sequin Mermaid Maxi Dress](https://ourshop.pages.dev/product/emerald-sequin-mermaid-maxi-dress/) — $71.31, Winter Fashion
@@ -75,7 +75,7 @@
 - [Women Fleece-Lined Sheer Tights](https://ourshop.pages.dev/product/fleece-lined-sheer-tights/) — $14.84, Accessories
 - [Women Floral Tulle Midi Skirt](https://ourshop.pages.dev/product/floral-tulle-midi-skirt/) — $18.41, Fashion
 - [Fashion Women Fluffy Slippers Winter Indoor](https://ourshop.pages.dev/product/fluffy-slippers/) — $14.64, Footwear
-- [Women Gold Earrings Set](https://ourshop.pages.dev/product/gold-earrings-set/) — $0.99, Accessories
+- [Women Gold Earrings Set](https://ourshop.pages.dev/product/gold-earrings-set/) — $0.97, Accessories
 - [Women Gold Glitter Wrap Slit Maxi Gown](https://ourshop.pages.dev/product/gold-glitter-wrap-slit-maxi-gown/) — $21.75, Winter Fashion
 - [Women Gold Sequin A-Line Midi Dress](https://ourshop.pages.dev/product/gold-sequin-aline-midi-dress/) — $25.99, Winter Fashion
 - [Women Gold Sequin Half Sleeve Maxi Gown](https://ourshop.pages.dev/product/gold-sequin-half-sleeve-maxi-gown/) — $50.86, Winter Fashion
@@ -90,7 +90,7 @@
 - [Women Jacquard Blazer](https://ourshop.pages.dev/product/jacquard-blazer/) — $45.42, Fashion
 - [Women Khaki Oversized Long Coat](https://ourshop.pages.dev/product/khaki-oversized-long-coat/) — $85.01, Winter Fashion
 - [Women Kitten Heel Slingbacks](https://ourshop.pages.dev/product/kitten-heel-slingbacks/) — $18.55, Footwear
-- [Women Knit Cape Shawl Faux Fur Collar](https://ourshop.pages.dev/product/knit-cape-shawl-faux-fur-collar/) — $9.95, Winter Fashion
+- [Women Knit Cape Shawl Faux Fur Collar](https://ourshop.pages.dev/product/knit-cape-shawl-faux-fur-collar/) — $9.92, Winter Fashion
 - [Women Knit Hat Winter](https://ourshop.pages.dev/product/knit-hat/) — $4.19, Accessories
 - [Women Knit Maxi Dress Winter](https://ourshop.pages.dev/product/knit-maxi-dress/) — $27.28, Fashion
 - [Women Knit Poncho Cape](https://ourshop.pages.dev/product/knit-poncho-cape/) — $51.73, Winter Fashion
@@ -166,7 +166,7 @@
 - [Women Sweater Dress Winter](https://ourshop.pages.dev/product/sweater-dress/) — $16.80, Fashion
 - [Women Tailored Wide Leg Trousers](https://ourshop.pages.dev/product/tailored-wide-leg-trousers/) — $55.96, Fashion
 - [Women Thermal Leggings](https://ourshop.pages.dev/product/thermal-leggings/) — $14.67, Fashion
-- [Women's Autumn Winter Thermal Pajamas Sets Coral Velvet Loungewear](https://ourshop.pages.dev/product/thermal-pajamas/) — $11.75, Fashion
+- [Women's Autumn Winter Thermal Pajamas Sets Coral Velvet Loungewear](https://ourshop.pages.dev/product/thermal-pajamas/) — $11.95, Fashion
 - [4 Pairs Merino Wool Thermal Socks](https://ourshop.pages.dev/product/thermal-socks/) — $10.59, Accessories
 - [Women Thermal Underwear Set](https://ourshop.pages.dev/product/thermal-underwear/) — $11.35, Fashion
 - [Women Turtleneck Sweater](https://ourshop.pages.dev/product/turtleneck-sweater/) — $6.55, Fashion
@@ -184,8 +184,8 @@
 - [Women Wine Red Patent Loafers](https://ourshop.pages.dev/product/wine-red-patent-loafers/) — $17.69, Footwear
 - [Women Wine Red Sequin Halter Mini Dress](https://ourshop.pages.dev/product/wine-red-sequin-halter-mini-dress/) — $28.09, Winter Fashion
 - [Men Winter Knitted Hat Plush Warmth Peaked Cap with Earmuff](https://ourshop.pages.dev/product/winter-beanie/) — $3.49, Accessories
-- [Women Winter Boots Waterproof](https://ourshop.pages.dev/product/winter-boots/) — $9.59, Footwear
-- [Winter Warm Gloves Touchscreen Fleece Lining](https://ourshop.pages.dev/product/winter-gloves/) — $4.49, Winter Fashion
+- [Women Winter Boots Waterproof](https://ourshop.pages.dev/product/winter-boots/) — $9.62, Footwear
+- [Winter Warm Gloves Touchscreen Fleece Lining](https://ourshop.pages.dev/product/winter-gloves/) — $4.39, Winter Fashion
 - [Women Winter Scarf](https://ourshop.pages.dev/product/winter-scarf/) — $4.59, Accessories
 - [Zipper Hoodies Men's Long Sleeve Hooded Sweatshirt](https://ourshop.pages.dev/product/zipper-hoodie/) — $17.20, Winter Fashion
 
