@@ -764,8 +764,8 @@
         var scored = PRODUCTS.map(function(p){ return { p: p, s: TREND_SCORES[SLUGS[p.id] || p.id] || 0 }; })
           .filter(function(x){ return x.s > 0; }).sort(function(a,b){ return b.s - a.s; }).slice(0,10).map(function(x){ return x.p; });
         var trendingRow = scored.length >= 3
-          ? rowHtml("row-trending","Trending Now","Most viewed & clicked by shoppers","Trending",scored)
-          : rowHtml("row-trending","New & Popular Picks","Fresh finds shoppers are checking","New Picks",PRODUCTS.slice().sort(function(a,b){ return String(b.added||"").localeCompare(String(a.added||"")); }).slice(0,10));
+          ? rowHtml("row-trending","Trending Now","","Trending",scored)
+          : rowHtml("row-trending","New & Popular Picks","","New Picks",PRODUCTS.slice().sort(function(a,b){ return String(b.added||"").localeCompare(String(a.added||"")); }).slice(0,10));
         wrap.innerHTML=
           trendingRow+
           rowHtml("row-winter","Trending Winter Fashion","","Top Winter Finds",winter)+
@@ -1962,3 +1962,6 @@ function svg(n){return '<svg class="i-o" width="21" height="21" viewBox="0 0 24 
 var b=document.getElementById(p[0]);if(!b)return;var old=b.querySelector('svg');if(old)old.remove();
 b.insertAdjacentHTML('afterbegin',svg(p[1]));});
 }catch(e){}})();
+
+/* Header search/bell filled-on-click state (Majid, 27 Dec 2026) */
+(function(){try{var b=document.getElementById("bellBtn");if(b)b.addEventListener("click",function(){b.classList.toggle("hdr-on");});}catch(e){}})();

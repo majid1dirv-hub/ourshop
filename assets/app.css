@@ -865,3 +865,16 @@ nav.bottom button.on .i-o{display:none}
 nav.bottom button svg{width:21px;height:21px}
 nav.bottom button.on .pct{stroke:#fff;fill:none}
 @media(prefers-color-scheme:dark){nav.bottom button{color:#a7c9b2}nav.bottom button.on{color:#22c55e}}
+
+/* UI round 2 (Majid, 27 Dec 2026) */
+.row-trending .hrow-head .sub{display:none!important}
+.badge-off{background:linear-gradient(120deg,#065f2a,#0b9e4a 60%,#16a34a)!important;color:#fff!important;border:1px solid rgba(255,255,255,.55);box-shadow:0 4px 12px rgba(6,95,42,.35),inset 0 1px 0 rgba(255,255,255,.35);letter-spacing:.01em}
+.cart-item.wish-item .wish-off{background:linear-gradient(120deg,#065f2a,#16a34a)!important}
+.wish-btn{background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(255,255,255,.04) 55%,rgba(220,255,235,.08))!important;border:1px solid rgba(255,255,255,.55)!important;backdrop-filter:blur(18px) saturate(200%) brightness(1.05)!important;-webkit-backdrop-filter:blur(18px) saturate(200%) brightness(1.05)!important;color:#12291a!important}
+.wish-btn svg{fill:none!important;stroke:#12291a;stroke-width:2.1}
+.wish-btn.loved{color:#0b9e4a!important}
+.wish-btn.loved svg{fill:#0b9e4a!important;stroke:#065f2a!important}
+#headSearchBtn,#bellBtn{background:#fff!important;color:#0b7a34!important;border:1px solid rgba(255,255,255,.9)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 4px 14px rgba(0,0,0,.18),inset 0 1px 0 #fff!important}
+#headSearchBtn svg,#bellBtn svg{fill:none;stroke:#0b7a34}
+#headSearchBtn[aria-expanded="true"] svg,#bellBtn.hdr-on svg{fill:#0b9e4a;stroke:#065f2a}
+#headSearchBtn:active,#bellBtn:active{transform:scale(.94)}
