@@ -859,7 +859,7 @@
             '<div class="row2">' + (p.link
               ? '<a class="buy-btn wish-buy" href="' + esc(p.link) + '" target="_blank" rel="sponsored nofollow noopener" data-wlink="' + p.id + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg> Buy Now</a>'
               : '') + '</div></div>' +
-            '<button class="rm-btn" data-wrm="' + p.id + '" aria-label="Remove from wishlist">' + ICONS.trash + '</button></div>';
+            '<button class="rm-btn" data-wrm="' + p.id + '" aria-label="Remove from wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
         }).join("");
         Array.prototype.forEach.call(wrap.querySelectorAll("[data-wlink]"), function (b) {
           b.addEventListener("click", function () { trackEvent("affiliate_outbound_click", byId(b.getAttribute("data-wlink")), { link_location: "wishlist" }); });
