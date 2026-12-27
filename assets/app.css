@@ -892,3 +892,15 @@ nav.bottom button.on .pct{stroke:#fff;fill:none}
 .back-btn:active{transform:scale(.92);background:linear-gradient(135deg,#065f2a,#0b9e4a)!important;color:#fff!important}
 .back-btn:active svg{stroke:#fff}
 @media(prefers-color-scheme:dark){.back-btn{background:#0a2e18!important;color:#22c55e!important;border-color:rgba(34,197,94,.4)!important}.back-btn svg{stroke:#22c55e}.back-btn:hover{background:#123d22!important}}
+
+/* Tap highlight off + lightly green heart (Majid, 27 Dec 2026) */
+*{-webkit-tap-highlight-color:transparent!important}
+a,button,[role="button"],input,select,textarea,label{-webkit-tap-highlight-color:transparent!important}
+a:focus:not(:focus-visible),button:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none!important;box-shadow:none}
+.wish-btn{color:#22c55e!important}
+.wish-btn svg{fill:rgba(74,222,128,.14)!important;stroke:#22c55e!important}
+.wish-btn.loved{color:#22c55e!important}
+.wish-btn.loved svg{fill:#4ade80!important;stroke:#22c55e!important}
+
+/* Heart outline shadow (Majid, 27 Dec 2026): light shadow so the outline heart stays clearly visible on any photo */
+.wish-btn:not(.loved) svg{filter:drop-shadow(0 1px 2px rgba(6,95,42,.45)) drop-shadow(0 0 3px rgba(255,255,255,.65))}
