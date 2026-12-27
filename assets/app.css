@@ -878,3 +878,17 @@ nav.bottom button.on .pct{stroke:#fff;fill:none}
 #headSearchBtn svg,#bellBtn svg{fill:none;stroke:#0b7a34}
 #headSearchBtn[aria-expanded="true"] svg,#bellBtn.hdr-on svg{fill:#0b9e4a;stroke:#065f2a}
 #headSearchBtn:active,#bellBtn:active{transform:scale(.94)}
+
+/* Favourite heart bigger + green outline (Majid, 27 Dec 2026): circle 34->36px and heart 17->19px (1px each side), green outline idle, green filled when loved */
+.wish-btn{width:36px!important;height:36px!important;min-height:36px!important;color:#0b7a34!important}
+.wish-btn svg{width:19px!important;height:19px!important;fill:none!important;stroke:#0b7a34!important;stroke-width:2.1}
+.wish-btn.loved{color:#0b9e4a!important}
+.wish-btn.loved svg{fill:#0b9e4a!important;stroke:#065f2a!important}
+
+/* Professional back arrow (Majid, 27 Dec 2026): shaft + head, green theme */
+.back-btn{background:#fff!important;color:#0b7a34!important;border:1px solid rgba(22,163,74,.35)!important;box-shadow:0 4px 14px rgba(6,95,42,.16),inset 0 1px 0 #fff!important;cursor:pointer;transition:transform .15s ease,background .15s ease,color .15s ease}
+.back-btn svg{width:21px!important;height:21px!important;fill:none;stroke:#0b7a34}
+.back-btn:hover{background:#f0fdf4!important}
+.back-btn:active{transform:scale(.92);background:linear-gradient(135deg,#065f2a,#0b9e4a)!important;color:#fff!important}
+.back-btn:active svg{stroke:#fff}
+@media(prefers-color-scheme:dark){.back-btn{background:#0a2e18!important;color:#22c55e!important;border-color:rgba(34,197,94,.4)!important}.back-btn svg{stroke:#22c55e}.back-btn:hover{background:#123d22!important}}

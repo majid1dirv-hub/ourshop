@@ -1965,3 +1965,11 @@ b.insertAdjacentHTML('afterbegin',svg(p[1]));});
 
 /* Header search/bell filled-on-click state (Majid, 27 Dec 2026) */
 (function(){try{var b=document.getElementById("bellBtn");if(b)b.addEventListener("click",function(){b.classList.toggle("hdr-on");});}catch(e){}})();
+
+/* Professional back arrow (Majid, 27 Dec 2026): replace chevron-only
+   icon with a true arrow (shaft from the middle + arrow head) on every
+   back button, incl. prerendered pages. */
+(function(){try{
+var arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4.5"/><path d="m10.5 18-6-6 6-6"/></svg>';
+document.querySelectorAll(".back-btn").forEach(function(b){b.innerHTML=arrow;});
+}catch(e){}})();
