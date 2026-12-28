@@ -1,0 +1,39 @@
+name: Deploy 3pm batch 2026-12-28
+on:
+  push:
+    branches: [deploy-3pm-2026-12-28]
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Extract zip onto main and push
+        run: |
+          set -eux
+          ZIP="ourshop-3pm-2026-12-28.zip"
+          if [ ! -f "$ZIP" ]; then echo "zip not uploaded yet"; exit 0; fi
+          cp "$ZIP" /tmp/deploy.zip
+          unzip -l /tmp/deploy.zip
+          rm -rf /tmp/extract && mkdir -p /tmp/extract
+          unzip -o /tmp/deploy.zip -d /tmp/extract
+          SRC=/tmp/extract
+          count=$(find /tmp/extract -mindepth 1 -maxdepth 1 | wc -l)
+          if [ "$count" -eq 1 ]; then
+            only=$(find /tmp/extract -mindepth 1 -maxdepth 1)
+            if [ -d "$only" ] && [ -f "$only/index.html" ]; then SRC="$only"; fi
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout main
+          git pull --ff-only origin main
+          rsync -a --exclude='.git/' --exclude='.github/' "$SRC"/ ./
+          rm -f "$ZIP"
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "3pm batch: 6 new NYE party products (2026-12-28)"
+          git push origin main
