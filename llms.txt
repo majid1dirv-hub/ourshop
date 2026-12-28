@@ -16,6 +16,8 @@
 - [Women Sequin Mini Dress Party](https://ourshop.pages.dev/product/black-sequin-mini-dress/) — $8.45, Fashion
 - [Women Sequin Wide Leg Trousers](https://ourshop.pages.dev/product/black-sequin-wide-leg-trousers/) — $25.79, Fashion
 - [Women Velvet Jumpsuit Party](https://ourshop.pages.dev/product/black-velvet-jumpsuit/) — $20.92, Fashion
+- [Women Black Velvet Mermaid Maxi Skirt](https://ourshop.pages.dev/product/black-velvet-mermaid-maxi-skirt/) — $11.45, Winter Fashion
+- [Women Black Velvet V-Neck Long-Sleeve Mini Dress](https://ourshop.pages.dev/product/black-velvet-vneck-long-sleeve-mini-dress/) — $14.65, Winter Fashion
 - [Women Black Halter Wide Leg Jumpsuit](https://ourshop.pages.dev/product/black-wide-leg-jumpsuit/) — $47.02, Fashion
 - [Women Boat Neck Belted Knit Midi Dress](https://ourshop.pages.dev/product/boat-neck-belted-knit-midi-dress/) — $79.11, Winter Fashion
 - [Women Bootcut Jeans](https://ourshop.pages.dev/product/bootcut-jeans/) — $48.09, Fashion
@@ -25,6 +27,7 @@
 - [Women Brown One Shoulder Patchwork Satin Maxi Dress](https://ourshop.pages.dev/product/brown-one-shoulder-patchwork-satin-maxi-dress/) — $31.65, Winter Fashion
 - [Women Burgundy Long Wool Coat](https://ourshop.pages.dev/product/burgundy-long-coat/) — $62.73, Winter Fashion
 - [Women Burgundy Long Faux Fur Coat](https://ourshop.pages.dev/product/burgundy-long-faux-fur-coat/) — $80.59, Winter Fashion
+- [Women Burgundy Rhinestone Off-Shoulder Party Jumpsuit](https://ourshop.pages.dev/product/burgundy-rhinestone-off-shoulder-party-jumpsuit/) — $14.83, Winter Fashion
 - [Women Burgundy Satin Cowl Neck Midi Dress](https://ourshop.pages.dev/product/burgundy-satin-cowl-midi-dress/) — $20.89, Winter Fashion
 - [Women Burgundy Velvet Cowl Neck Party Top](https://ourshop.pages.dev/product/burgundy-velvet-cowl-neck-party-top/) — $24.64, Winter Fashion
 - [Women Burgundy Velvet Off-Shoulder Mini Dress](https://ourshop.pages.dev/product/burgundy-velvet-off-shoulder-mini-dress/) — $21.39, Winter Fashion
@@ -85,6 +88,7 @@
 - [Women Gold Sequin A-Line Midi Dress](https://ourshop.pages.dev/product/gold-sequin-aline-midi-dress/) — $25.99, Winter Fashion
 - [Women Gold Sequin Half Sleeve Maxi Gown](https://ourshop.pages.dev/product/gold-sequin-half-sleeve-maxi-gown/) — $50.86, Winter Fashion
 - [Women Gold Sequin Halter Backless Mini Dress](https://ourshop.pages.dev/product/gold-sequin-halter-mini-dress/) — $19.05, Winter Fashion
+- [Women Gold Sequin Lapel Party Vest](https://ourshop.pages.dev/product/gold-sequin-lapel-party-vest/) — $10.82, Winter Fashion
 - [Women Gold Sequin Party Top](https://ourshop.pages.dev/product/gold-sequin-top/) — $17.65, Fashion
 - [Women Gold Sequin Wide Leg Jumpsuit](https://ourshop.pages.dev/product/gold-sequin-wide-leg-jumpsuit/) — $31.79, Fashion
 - [Women Gold Velvet Sequin Wrap Mini Dress](https://ourshop.pages.dev/product/gold-velvet-sequin-wrap-mini-dress/) — $43.98, Winter Fashion
@@ -166,6 +170,8 @@
 - [Women Sherpa Half Zip Pullover](https://ourshop.pages.dev/product/sherpa-half-zip-pullover/) — $29.89, Winter Fashion
 - [Women Silver Fringe Mini Dress](https://ourshop.pages.dev/product/silver-fringe-mini-dress/) — $11.39, Fashion
 - [Women Silver Mary Jane Heels](https://ourshop.pages.dev/product/silver-mary-jane-heels/) — $31.59, Footwear
+- [Women Silver Sequin Chain Party Top](https://ourshop.pages.dev/product/silver-sequin-chain-party-top/) — $24.13, Winter Fashion
+- [Women Silver Sequin High-Waist Midi Skirt](https://ourshop.pages.dev/product/silver-sequin-high-waist-midi-skirt/) — $13.95, Winter Fashion
 - [Women Silver Sequin Maxi Dress](https://ourshop.pages.dev/product/silver-sequin-maxi-dress/) — $67.59, Winter Fashion
 - [Women Silver Sequin Midi Skirt](https://ourshop.pages.dev/product/silver-sequin-midi-skirt/) — $56.74, Fashion
 - [Women Silver Sequin Mini Dress](https://ourshop.pages.dev/product/silver-sequin-mini-dress/) — $25.36, Fashion
