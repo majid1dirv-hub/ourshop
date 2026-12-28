@@ -1,0 +1,28 @@
+name: deploy-delete-onemix
+on:
+  push:
+    branches: [deploy-delete-onemix]
+    paths: ['.github/workflows/deploy-delete-onemix.yml']
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: deploy-delete-onemix
+          fetch-depth: 0
+      - name: Extract zip, delete product, push main
+        run: |
+          set -eux
+          unzip -o deploy-delete-onemix.zip -d .
+          rm -rf product/lightweight-casual-running-shoes __MACOSX
+          rm -f deploy-delete-onemix.zip
+          rm -rf .github
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Delete Lightweight Casual Running Shoes product"
+          git push origin HEAD:main
