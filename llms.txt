@@ -22,9 +22,11 @@
 - [Women Bow Ballet Flats](https://ourshop.pages.dev/product/bow-ballet-flats/) — $22.48, Footwear
 - [Women Wine Red Bow Knit Cardigan](https://ourshop.pages.dev/product/bow-knit-cardigan/) — $56.77, Winter Fashion
 - [Breathable Carbon Marathon Sneakers Lightweight](https://ourshop.pages.dev/product/breathable-carbon-marathon-sneakers/) — $52.16, Footwear
+- [Women Brown One Shoulder Patchwork Satin Maxi Dress](https://ourshop.pages.dev/product/brown-one-shoulder-patchwork-satin-maxi-dress/) — $31.65, Winter Fashion
 - [Women Burgundy Long Wool Coat](https://ourshop.pages.dev/product/burgundy-long-coat/) — $62.73, Winter Fashion
 - [Women Burgundy Long Faux Fur Coat](https://ourshop.pages.dev/product/burgundy-long-faux-fur-coat/) — $80.59, Winter Fashion
 - [Women Burgundy Satin Cowl Neck Midi Dress](https://ourshop.pages.dev/product/burgundy-satin-cowl-midi-dress/) — $20.89, Winter Fashion
+- [Women Burgundy Velvet Cowl Neck Party Top](https://ourshop.pages.dev/product/burgundy-velvet-cowl-neck-party-top/) — $24.64, Winter Fashion
 - [Women Burgundy Velvet Off-Shoulder Mini Dress](https://ourshop.pages.dev/product/burgundy-velvet-off-shoulder-mini-dress/) — $21.39, Winter Fashion
 - [Women Burgundy Velvet Pleated Hem Dress](https://ourshop.pages.dev/product/burgundy-velvet-pleated-hem-dress/) — $48.49, Winter Fashion
 - [Women Burgundy Velvet Sequin Pencil Midi Dress](https://ourshop.pages.dev/product/burgundy-velvet-sequin-pencil-midi-dress/) — $14.59, Winter Fashion
@@ -91,6 +93,7 @@
 - [Women Herringbone Blazer](https://ourshop.pages.dev/product/herringbone-blazer/) — $28.75, Fashion
 - [Women Houndstooth Tweed Jacket](https://ourshop.pages.dev/product/houndstooth-tweed-jacket/) — $59.99, Winter Fashion
 - [Women Jacquard Blazer](https://ourshop.pages.dev/product/jacquard-blazer/) — $45.42, Fashion
+- [Women Khaki One Shoulder Draped Satin Maxi Dress](https://ourshop.pages.dev/product/khaki-one-shoulder-draped-satin-maxi-dress/) — $44.01, Winter Fashion
 - [Women Khaki Oversized Long Coat](https://ourshop.pages.dev/product/khaki-oversized-long-coat/) — $85.01, Winter Fashion
 - [Women Kitten Heel Slingbacks](https://ourshop.pages.dev/product/kitten-heel-slingbacks/) — $18.55, Footwear
 - [Women Knit Cape Shawl Faux Fur Collar](https://ourshop.pages.dev/product/knit-cape-shawl-faux-fur-collar/) — $9.92, Winter Fashion
@@ -136,6 +139,8 @@
 - [SLTNX Women's Bomber Jacket Zip Puffed Varsity](https://ourshop.pages.dev/product/puffer-jacket/) — $47.62, Winter Fashion
 - [Women Red Black Layered Tulle Midi Skirt](https://ourshop.pages.dev/product/red-black-tulle-midi-skirt/) — $34.66, Winter Fashion
 - [Women Red Bow Back Mini Dress](https://ourshop.pages.dev/product/red-bow-back-mini-dress/) — $18.75, Winter Fashion
+- [Women Red Satin Cowl Neck Tie-Back Romper](https://ourshop.pages.dev/product/red-satin-cowl-tie-back-romper/) — $19.55, Winter Fashion
+- [Women Red Satin Ribbon Halter Backless Gown](https://ourshop.pages.dev/product/red-satin-ribbon-halter-backless-gown/) — $62.80, Winter Fashion
 - [Women Red Sequin Fringe Tiered Midi Skirt](https://ourshop.pages.dev/product/red-sequin-fringe-tiered-midi-skirt/) — $51.69, Winter Fashion
 - [Women Chunky Knit Winter Scarf](https://ourshop.pages.dev/product/red-statement-scarf/) — $9.95, Accessories
 - [Women Red Velvet Sequin Tie-Waist Midi Dress](https://ourshop.pages.dev/product/red-velvet-sequin-tie-waist-midi-dress/) — $48.63, Winter Fashion
@@ -165,6 +170,7 @@
 - [Women Silver Sequin Maxi Dress](https://ourshop.pages.dev/product/silver-sequin-maxi-dress/) — $67.59, Winter Fashion
 - [Women Silver Sequin Midi Skirt](https://ourshop.pages.dev/product/silver-sequin-midi-skirt/) — $56.74, Fashion
 - [Women Silver Sequin Mini Dress](https://ourshop.pages.dev/product/silver-sequin-mini-dress/) — $25.36, Fashion
+- [Women Silver Sequin Slit Mini Party Skirt](https://ourshop.pages.dev/product/silver-sequin-slit-mini-party-skirt/) — $17.99, Winter Fashion
 - [Women Silver Sequin Twist Slit Midi Dress](https://ourshop.pages.dev/product/silver-sequin-twist-slit-midi-dress/) — $6.29, Winter Fashion
 - [Women Slouchy Buckle Moto Boots](https://ourshop.pages.dev/product/slouchy-buckle-moto-boots/) — $63.53, Footwear
 - [Men Casual Sport Shoes Breathable Lightweight Sneakers](https://ourshop.pages.dev/product/sneakers/) — $7.89, Footwear
