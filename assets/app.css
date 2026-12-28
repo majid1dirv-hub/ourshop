@@ -918,3 +918,8 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible),[role="button"]:foc
   header.topbar{padding-left:26px;padding-right:26px}
   main{padding-left:26px;padding-right:26px}
 }
+
+/* Heart inner pure white, sides glass (Majid, 28 Dec 2026) */
+.wish-btn{background:#fff!important;border:2px solid rgba(255,255,255,.55)!important;backdrop-filter:blur(14px) saturate(180%)!important;-webkit-backdrop-filter:blur(14px) saturate(180%)!important;box-shadow:0 4px 14px rgba(6,60,30,.20),0 0 0 3px rgba(255,255,255,.28),inset 0 0 0 2px rgba(255,255,255,.85)!important}
+.wish-btn svg{fill:#fff!important;stroke:#22c55e!important;filter:none!important}
+.wish-btn.loved svg{fill:#4ade80!important;stroke:#22c55e!important}
