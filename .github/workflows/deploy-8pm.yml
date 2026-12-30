@@ -1,0 +1,29 @@
+name: Deploy 8pm 2026-12-30
+on:
+  push:
+    branches: [deploy-8pm-2026-12-30]
+    paths: [ourshop-8pm-2026-12-30.zip]
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Extract zip over main
+        run: |
+          git fetch origin deploy-8pm-2026-12-30
+          git checkout origin/deploy-8pm-2026-12-30 -- ourshop-8pm-2026-12-30.zip
+          unzip -o ourshop-8pm-2026-12-30.zip
+          rm ourshop-8pm-2026-12-30.zip
+          ls product/gold-pleated-halter-evening-dress/index.html product/black-velvet-sweetheart-corset-dress/index.html product/organza-aline-long-dress/index.html product/mens-lapel-collar-knit-shirt/index.html
+          grep -c '<loc>' sitemap.xml
+          grep -c '<item>' feed.xml
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m 'OurShop 8pm batch 30 Dec: 4 new sale products (240 total)'
+          git push origin main
