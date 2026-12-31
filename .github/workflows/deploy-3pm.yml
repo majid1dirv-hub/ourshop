@@ -1,0 +1,32 @@
+name: Deploy 3pm 31 Dec 2026
+on:
+  push:
+    branches:
+      - deploy-3pm-2026-12-31
+    paths:
+      - "ourshop-3pm-2026-12-31.zip"
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: deploy-3pm-2026-12-31
+      - name: Extract zip and push to main
+        run: |
+          set -e
+          unzip -o ourshop-3pm-2026-12-31.zip -d /tmp/site
+          test -f /tmp/site/product/light-blue-sequin-cami-mini-party-dress/index.html
+          test -f /tmp/site/product/burgundy-denim-collar-patchwork-cardigan/index.html
+          test -f /tmp/site/product/pink-lapel-shirt-wide-leg-pants-set/index.html
+          test -f /tmp/site/product/apricot-button-top-wide-leg-pants-set/index.html
+          git fetch origin main
+          git checkout main
+          cp -R /tmp/site/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "OurShop 3pm batch 31 Dec 2026: 4 new sale products (249 total)"
+          git push origin main
