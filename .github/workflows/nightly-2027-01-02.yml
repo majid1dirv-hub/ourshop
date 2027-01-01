@@ -1,0 +1,25 @@
+name: Nightly price update 2027-01-02
+on:
+  push:
+    paths:
+      - 'ourshop-nightly-2027-01-02.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip nightly update and commit
+        run: |
+          set -e
+          unzip -o ourshop-nightly-2027-01-02.zip
+          rm -f ourshop-nightly-2027-01-02.zip
+          rm -f .github/workflows/nightly-2027-01-02.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Nightly price update 2027-01-02 (74 prices)"
+          git push
